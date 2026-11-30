@@ -6,3 +6,4 @@ dist/
 .env.deploy
 .env*
 *.local.php
+/form-config*.php
