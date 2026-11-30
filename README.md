@@ -47,7 +47,8 @@ Strona działa od 2026-11-30 na hostingu współdzielonym cyber_Folks (`s180.cyb
 
 ### Ustawienia w panelu cyber_Folks (DirectAdmin)
 
-1. **Poczta:** skrzynka `kontakt@vereino.org` i `formularz@vereino.org` jako przekierowanie na kontakt@ (adres nadawcy formularza). Zrobione.
+1. **Poczta:** skrzynka `kontakt@vereino.org`. Zrobione. Przekierowanie `formularz@` nie jest już potrzebne.
+   **Formularz wysyła przez SMTP z logowaniem do kontakt@** (`mail.vereino.org:465`, TLS), bo `mail()` na tym hostingu przyjmował wiadomości i ich nie dostarczał. Hasło skrzynki: lokalny `form-config.local.php` (wzór: `deploy/form-config.example.php`, ignorowany przez git), który `npm run deploy` wgrywa jako `vereino-form-config.php` obok `public_html`, poza zasięgiem przeglądarki. Bez tego pliku formularz pokazuje błąd z adresem e-mail. Po zmianie hasła skrzynki popraw plik i wgraj ponownie.
 2. **PHP 8.4:** wybrane w panelu, a `public/.htaccess` powtarza tę linię (`AddHandler application/x-httpd-php84 php`), bo wgranie nadpisuje plik panelu. Po zmianie wersji w panelu popraw tę linię.
 3. **Konto FTP domeny vereino.org** z FTPS. Zaczyna się w katalogu domeny, więc strona trafia do `public_html`; skrypt znajduje go sam. Hasło zna tylko osoba, która wgrywa.
 4. **vereino.pl** to osobna domena, do której konto FTP vereino.org nie sięga. Przekierowanie na `https://vereino.org` ustawia się w panelu (przekierowanie strony, 301) albo wgrywa `deploy/vereino.pl.htaccess` kontem z dostępem do tej domeny (`FTP_ROOT_PL`).
