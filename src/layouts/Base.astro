@@ -16,6 +16,20 @@ interface Props {
 }
 const { title, description, path, noindex = false } = Astro.props
 const canonical = new URL(path, Astro.site).href
+const social = [
+  { href: 'https://www.facebook.com/vereino', label: 'Facebook' },
+  { href: 'https://www.youtube.com/@Vereino', label: 'YouTube' },
+  { href: 'https://www.tiktok.com/@vereinoorg', label: 'TikTok' },
+]
+// Tells search engines that these profiles belong to the same organisation as the site.
+const orgJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Vereino',
+  url: 'https://vereino.org/',
+  email: 'kontakt@vereino.org',
+  sameAs: social.map((s) => s.href),
+})
 const og = new URL('/og.png', Astro.site).href
 const nav = [
   { href: '/#funkcje', label: 'Funkcje' },
@@ -46,6 +60,7 @@ const nav = [
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={orgJsonLd} />
     <slot name="head" />
   </head>
   <body>
@@ -76,8 +91,7 @@ const nav = [
           <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
           <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>
           <li><a href="https://github.com/wladku/Vereino">Kod źródłowy</a></li>
-          <li><a href="https://www.facebook.com/vereino">Facebook</a></li>
-          <li><a href="https://www.youtube.com/@Vereino">YouTube</a></li>
+          {social.map((s) => <li><a href={s.href} rel="me">{s.label}</a></li>)}
         </ul>
       </div>
     </footer>
