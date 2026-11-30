@@ -33,10 +33,10 @@ Strona mówi „mamy” tylko o tym, co działa w aplikacji na gałęzi `main`. 
 Miejsca do uzupełnienia są na stronie zaznaczone na żółto (klasa `todo`):
 
 - [ ] skrzynka **kontakt@vereino.org** i adres nadawcy **formularz@vereino.org** w cyber_Folks; test wysyłki formularza;
-- [ ] link do **kalendarza** z wolnymi terminami (`/kontakt/`);
-- [ ] **polityka prywatności**: data, przegląd prawnika, adres do korespondencji, opis statystyk, jeśli będą;
-- [ ] „Kto za tym stoi”: liczba lat w zarządzie klubu, zdjęcie, nagranie „kim jestem”, zespół po zgodzie osób;
-- [ ] linki do profili (Facebook, YouTube) w stopce;
+- [ ] link do **kalendarza** z wolnymi terminami (`/kontakt/`), gdy powstanie (na razie usunięty);
+- [x] **polityka prywatności**: opublikowana bez przeglądu prawnika (decyzja 2026-11-30); przegląd przy umowie powierzenia z klubami;
+- [ ] „Kto za tym stoi”: zdjęcie, nagranie „kim jestem”, zespół po zgodzie osób (tekst bez liczby lat);
+- [ ] Facebook w stopce, gdy będzie link (YouTube jest);
 - [ ] zrzuty ekranów z klubu demo zamiast rysunków telefonu (opcjonalnie);
 - [ ] „dane w Polsce” zamiast „w Unii Europejskiej” dopiero po potwierdzeniu centrum danych i umowy powierzenia z cyber_Folks.
 
