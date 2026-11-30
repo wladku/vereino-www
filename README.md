@@ -42,7 +42,34 @@ Miejsca do uzupełnienia są na stronie zaznaczone na żółto (klasa `todo`):
 
 ## Wdrożenie
 
-Hosting współdzielony w cyber_Folks (PHP i Apache). Wgrać zawartość `dist/` do katalogu domeny vereino.org. `vereino.pl` i `www` przekierować na `https://vereino.org`. CI w GitHub Actions tylko buduje stronę; automatyczne wgrywanie można dodać później.
+Stan z 2026-11-30: `vereino.org`, `www` i `vereino.pl` wskazują na hosting współdzielony cyber_Folks (`s180.cyber-folks.pl`), który pokazuje ich stronę zastępczą. HTTPS (Let's Encrypt) działa, poczta ma już SPF, DKIM i DMARC. DNS nie trzeba zmieniać. Rekordów `*.staging.vereino.org` (Railway) nie ruszać.
+
+### Raz, w panelu cyber_Folks (DirectAdmin)
+
+1. **Poczta:** skrzynka `kontakt@vereino.org` oraz `formularz@vereino.org` jako przekierowanie na kontakt@ (adres nadawcy formularza).
+2. **PHP:** wersja 8.1 lub nowsza dla vereino.org (formularz używa `mb_substr` i `strict_types`).
+3. **Konto FTP** z dostępem do `domains/vereino.org/public_html` (albo główne konto hostingu) i FTPS. Hasło zna tylko osoba, która wgrywa.
+4. **vereino.pl:** jeśli w panelu jest osobnym folderem `domains/vereino.pl/public_html`, skrypt wgra tam przekierowanie (`FTP_ROOT_PL`). Jeśli jest wskaźnikiem (aliasem) na vereino.org, przekierowuje je już `.htaccess` strony.
+5. **Strona zastępcza:** stary `index.html` od cyber_Folks nadpisze się sam; inne jej pliki w `public_html` można usunąć.
+
+### Każde wgranie
+
+```bash
+npm run build
+npm run deploy -- --dry-run   # lista plików, bez łączenia
+npm run deploy                 # wgrywa dist/ przez FTPS
+```
+
+Dane FTP w pliku `.env.deploy` (jest w `.gitignore`, opis zmiennych na początku `scripts/deploy.mjs`). Skrypt odmawia wgrania, dopóki na stronach są żółte miejsca do uzupełnienia; `--allow-todo` wymusza wgranie.
+
+### Po pierwszym wgraniu
+
+- Wyślij zgłoszenie z formularza i sprawdź, czy przyszło na kontakt@ (także folder spam).
+- Sprawdź przekierowania: `http://vereino.org`, `https://www.vereino.org`, `https://vereino.pl` → `https://vereino.org/`.
+- Dodaj stronę w Google Search Console i zgłoś `https://vereino.org/sitemap.xml`.
+- Sprawdź podgląd linku w debugerze udostępniania Facebooka (obrazek `og.png`).
+
+CI w GitHub Actions tylko buduje stronę. Automatyczne wgrywanie z GitHub Actions można dodać później (dane FTP jako sekrety repo).
 
 ## Licencja
 

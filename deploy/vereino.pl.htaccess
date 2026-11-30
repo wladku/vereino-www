@@ -1,0 +1,3 @@
+# vereino.pl and www.vereino.pl: everything goes to https://vereino.org (D-036).
+RewriteEngine On
+RewriteRule ^ https://vereino.org%{REQUEST_URI} [R=301,L]
