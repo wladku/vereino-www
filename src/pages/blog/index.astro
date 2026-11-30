@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro'
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
 ---
-<Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników małych klubów: obecności, składki, kontakt z rodzicami." path="/blog/">
+<Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników klubów i stowarzyszeń sportowych: obecności, składki, kontakt z rodzicami." path="/blog/">
   <section class="band">
     <div class="wrap stack" style="gap:28px;max-width:860px">
       <span class="eyebrow">Poradniki</span>
