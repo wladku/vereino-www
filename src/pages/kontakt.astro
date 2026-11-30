@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro'
+import ContactForm from '../components/ContactForm.astro'
+---
+<Base title="Umów pokaz Vereino" description="20 minut online. Pokażemy Vereino na przykładzie Twojego klubu: grupy, terminy, obecności i składki." path="/kontakt/">
+  <section class="band">
+    <div class="wrap split" style="align-items:flex-start">
+      <div class="main stack">
+        <span class="eyebrow">Kontakt</span>
+        <h1>Umów pokaz</h1>
+        <p class="lead">20 minut online albo przy kawie, jeśli jesteś blisko Krakowa. Pokażemy aplikację na przykładzie klubu podobnego do Twojego i odpowiemy na pytania zarządu.</p>
+        <p id="form-error" class="card" style="border-color:var(--bib);display:none" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy wypełniłeś imię, kontakt i nazwę klubu, albo napisz na kontakt@vereino.org.</p>
+        <ContactForm source="kontakt" />
+      </div>
+      <aside class="side stack" style="align-items:stretch;max-width:420px">
+        <div class="card">
+          <h2 style="font-size:28px">Wolisz od razu wybrać termin?</h2>
+          <p class="muted">Kalendarz z wolnymi terminami na rozmowę online.</p>
+          <p><span class="todo">LINK DO KALENDARZA (np. Cal.com) przed publikacją</span></p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:28px">Albo napisz</h2>
+          <p><a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a></p>
+          <p class="muted">Odpowiada Władysław Kuć, który zbudował Vereino.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:28px">Co dalej</h2>
+          <ol class="steps">
+            <li><span>Odzywamy się w ciągu 1–2 dni roboczych i ustalamy termin.</span></li>
+            <li><span>Pokaz: 20 minut, bez slajdów, na działającej aplikacji.</span></li>
+            <li><span>Jeśli chcecie spróbować, w 1–2 dni dostajecie środowisko z nazwą i grupami Waszego klubu na przykładowych danych.</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <script>
+    if (new URLSearchParams(location.search).has('blad')) {
+      const el = document.getElementById('form-error')
+      if (el) el.style.display = 'block'
+    }
+  </script>
+</Base>

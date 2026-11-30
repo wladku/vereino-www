@@ -1,0 +1,85 @@
+---
+import '@fontsource/barlow-condensed/700.css'
+import '@fontsource/barlow-condensed/800.css'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/jetbrains-mono/500.css'
+import '@fontsource/jetbrains-mono/700.css'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  noindex?: boolean
+}
+const { title, description, path, noindex = false } = Astro.props
+const canonical = new URL(path, Astro.site).href
+const og = new URL('/og.png', Astro.site).href
+const nav = [
+  { href: '/#funkcje', label: 'Funkcje' },
+  { href: '/pilotaz/', label: 'Pilotaż i cena' },
+  { href: '/bezpieczenstwo-danych/', label: 'Dane i RODO' },
+  { href: '/blog/', label: 'Poradniki' },
+  { href: '/kontakt/', label: 'Kontakt' },
+]
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1e5b3a" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Vereino" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="btn btn-bib" href="#tresc" style="position:absolute;left:-10000px" onfocus="this.style.left='16px'" onblur="this.style.left='-10000px'">Przejdź do treści</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Vereino, strona główna">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f6f8f5" stroke-width="2.5"></circle><line x1="2" y1="17" x2="32" y2="17" stroke="#f6f8f5" stroke-width="2.5"></line><circle cx="17" cy="17" r="4" fill="#ff6a1f"></circle></svg>
+          VEREINO
+        </a>
+        <nav class="nav" aria-label="Główne menu">
+          {nav.map((item) => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <a class="btn btn-bib head-cta" href="/kontakt/">Umów pokaz</a>
+      </div>
+    </header>
+    <main id="tresc">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="stack" style="gap:6px">
+          <strong style="color:#f6f8f5">Vereino</strong>
+          <span>Aplikacja dla małych klubów i akademii.</span>
+          <span>Operator serwisu: Władysław Kuć · <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a></span>
+        </div>
+        <ul aria-label="Linki w stopce">
+          <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+          <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>
+          <li><a href="https://github.com/wladku/Vereino">Kod źródłowy</a></li>
+          <li><span class="todo">Facebook · YouTube: linki po założeniu kont</span></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="mobile-cta"><a class="btn btn-bib" href="/kontakt/">Umów pokaz</a></div>
+  </body>
+</html>

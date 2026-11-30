@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Dane i RODO w Vereino" description="Gdzie są dane klubu, kto za nie odpowiada, co zapisujemy o dzieciach i jak klub może je pobrać albo usunąć." path="/bezpieczenstwo-danych/">
+  <section class="band-pitch">
+    <div class="wrap stack" style="padding-block:clamp(48px,7vw,80px);gap:20px">
+      <span class="eyebrow">Dane i RODO</span>
+      <h1>Dane dzieci pod kontrolą klubu</h1>
+      <p class="lead" style="color:var(--on-pitch)">Klub decyduje, co jest w aplikacji. My przechowujemy dane na zlecenie klubu, zgodnie z umową powierzenia danych.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap prose">
+      <h2>Kto za co odpowiada</h2>
+      <p>Administratorem danych zawodników, rodziców i trenerów jest klub. Vereino przetwarza je na zlecenie klubu: przechowuje, wyświetla uprawnionym osobom i wysyła powiadomienia. Zasady opisuje umowa powierzenia danych, którą podpisujemy z klubem, zanim w aplikacji pojawią się prawdziwe dane. Do tego czasu klub pracuje na danych przykładowych.</p>
+
+      <h2>Gdzie są dane</h2>
+      <p>Na serwerach w Unii Europejskiej. Codziennie robimy zaszyfrowaną kopię zapasową bazy w innym miejscu niż serwer aplikacji.</p>
+
+      <h2>Co zapisujemy, a czego nie</h2>
+      <ul>
+        <li><strong>Badania lekarskie:</strong> tylko datę ważności. Żadnych skanów ani wyników.</li>
+        <li><strong>Zdjęcia dzieci:</strong> tylko za zgodą opiekuna zapisaną w aplikacji.</li>
+        <li><strong>Kontakty opiekunów:</strong> trener widzi telefon i e-mail tylko tych opiekunów, którzy się na to zgodzili, a klub zapisuje każde otwarcie tej listy.</li>
+        <li><strong>Kto widzi kogo:</strong> rodzic widzi swoje dzieci, trener swoje grupy, skarbnik płatności. Kto jeszcze jest powołany na mecz, rodzic widzi tylko za zgodą pozostałych opiekunów.</li>
+      </ul>
+
+      <h2>Pobranie i usunięcie danych</h2>
+      <ul>
+        <li>Klub może wyeksportować dane osoby na jej prośbę (prawo dostępu i przenoszenia).</li>
+        <li>Członek, który odchodzi z klubu, może poprosić o usunięcie danych. Po odejściu dane są anonimizowane po okresie przechowywania (domyślnie 12 miesięcy).</li>
+        <li>Klub może w każdej chwili pobrać swoje dane, także gdy kończy korzystanie z Vereino.</li>
+      </ul>
+
+      <h2>Logowanie</h2>
+      <p>Hasłem albo kontem Google lub Facebook. Rodzic może też potwierdzić obecność z osobistego linku w e-mailu, bez logowania.</p>
+
+      <h2>Otwarty kod</h2>
+      <p>Kod Vereino jest publiczny na <a href="https://github.com/wladku/Vereino">GitHubie</a>. Każdy może sprawdzić, co aplikacja robi z danymi, a klub może ją uruchomić na własnym serwerze.</p>
+
+      <h2>Pytania</h2>
+      <p>Napisz na <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a>. Na pierwszym spotkaniu z klubem omawiamy też umowę powierzenia danych.</p>
+    </div>
+  </section>
+</Base>

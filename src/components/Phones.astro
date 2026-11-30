@@ -1,0 +1,66 @@
+---
+// Three phone screens drawn from the app's own labels (activities, payments, people i18n). Fictional club and names.
+// Replace with screenshots from the demo club when they exist.
+interface Props { which: 'calendar' | 'attendance' | 'dues' | 'match' }
+const { which } = Astro.props
+---
+{which === 'match' && (
+  <div class="phone" role="img" aria-label="Telefon rodzica: sparing w sobotę, zbiórka 8:30, start 9:00, Orlik ul. Szkolna 4 z mapą, potwierdź do czwartku 12:00, przyciski Będzie i Nie będzie">
+    <span class="ph-muted">Kalendarz · Rocznik 2015</span>
+    <div class="ph-card" style="gap:8px">
+      <span class="ph-badge" style="background:#ffe6d8;color:#8a3300">Sparing · wyjazd</span>
+      <strong style="font-size:17px">sobota, 28 listopada</strong>
+      <div style="display:flex;gap:18px;font-family:var(--mono)">
+        <div style="display:flex;flex-direction:column"><span class="ph-muted" style="font-size:11px">ZBIÓRKA</span><span style="font-size:26px;font-weight:700">8:30</span></div>
+        <div style="display:flex;flex-direction:column"><span class="ph-muted" style="font-size:11px">START</span><span style="font-size:26px;font-weight:700">9:00</span></div>
+      </div>
+      <span>Orlik, ul. Szkolna 4 · <u>Otwórz mapę</u></span>
+      <span style="color:#8a3300;font-weight:600">Potwierdź do czw., 26 lis, 12:00</span>
+      <div class="ph-row"><span class="ph-btn on">Będzie</span><span class="ph-btn">Nie będzie</span></div>
+    </div>
+    <div class="ph-card" style="background:#f5f5f5;border-color:#f5f5f5">
+      <strong>Marek Nowak (trener)</strong>
+      <span>Zabieramy stroje wyjazdowe. Kto ma wolne miejsce w aucie, niech dopisze się w Dojazdach.</span>
+    </div>
+  </div>
+)}
+{which === 'calendar' && (
+  <div class="phone" role="img" aria-label="Kalendarz rodzica: treningi we wtorek i czwartek, sparing w sobotę ze zbiórką 8:30 i basen siostry o 12:00">
+    <span class="ph-title">Kalendarz</span>
+    <span class="ph-muted">23–29 listopada · Antek i Ola</span>
+    <div class="ph-card"><div class="ph-row"><strong>wt · Trening</strong><span class="mono">17:00</span></div><span class="ph-muted">Antek · Hala SP 2</span></div>
+    <div class="ph-card"><div class="ph-row"><strong>czw · Trening</strong><span class="mono">17:00</span></div><span class="ph-muted">Antek · Hala SP 2</span></div>
+    <div class="ph-card ph-hl"><div class="ph-row"><strong>sob · Sparing</strong><span class="mono">Zbiórka 8:30</span></div><span class="ph-muted">Antek · Orlik, ul. Szkolna 4</span></div>
+    <div class="ph-card"><div class="ph-row"><strong>sob · Basen</strong><span class="mono">12:00</span></div><span class="ph-muted">Ola · Pływalnia miejska</span></div>
+    <span class="ph-badge" style="background:#ffe6d8;color:#8a3300">Trening w czwartek przeniesiony na 18:00</span>
+  </div>
+)}
+{which === 'attendance' && (
+  <div class="phone" role="img" aria-label="Lista obecności trenera: Potwierdzeni 11, odmowy 1, bez odpowiedzi 1, przy jednym zawodniku znacznik kończących się badań">
+    <span class="ph-title">Lista obecności · wt 17:00</span>
+    <span class="ph-muted">Oczekiwani: 13 · nieobecni: 2</span>
+    <div class="ph-card" style="gap:8px">
+      <div class="ph-row"><span>Antek</span><span class="ph-badge" style="background:#ddefe2;color:#1e5b3a">Obecny</span></div>
+      <div class="ph-row"><span>Bartek</span><span class="ph-badge" style="background:#ddefe2;color:#1e5b3a">Obecny</span></div>
+      <div class="ph-row"><span>Kuba</span><span class="ph-badge">Zgłoszona nieobecność</span></div>
+      <div class="ph-row"><span>Olek <span class="ph-badge" style="background:#ffe6d8;color:#8a3300">badania do 12.12</span></span><span class="ph-badge" style="background:#ddefe2;color:#1e5b3a">Obecny</span></div>
+      <div class="ph-row"><span>Szymon</span><span class="ph-badge">Oczekiwany</span></div>
+    </div>
+    <div class="ph-row"><span class="ph-btn">Wszyscy zadeklarowani obecni</span></div>
+    <div class="ph-row"><span class="ph-btn on">Zapisz</span></div>
+  </div>
+)}
+{which === 'dues' && (
+  <div class="phone" role="img" aria-label="Składki za listopad: 86 opłaconych, 9 zaległych, przelewy dopasowane z wyciągu, gotówka od trenera">
+    <span class="ph-title">Składki · listopad</span>
+    <div class="ph-row" style="gap:8px">
+      <div class="ph-card" style="flex:1;background:#ddefe2;border-color:#ddefe2"><span style="font-size:11px;color:#1e5b3a">OPŁACONE</span><strong class="mono" style="font-size:22px">86</strong></div>
+      <div class="ph-card" style="flex:1;background:#ffe6d8;border-color:#ffe6d8"><span style="font-size:11px;color:#8a3300">ZALEGŁE</span><strong class="mono" style="font-size:22px">9</strong></div>
+    </div>
+    <div class="ph-card" style="gap:6px">
+      <div class="ph-row"><span>Wyciąg MT940 · dopasowane 41</span><span class="mono">✓</span></div>
+      <div class="ph-row"><span>Gotówka od trenera</span><span class="mono">480,00</span></div>
+    </div>
+    <div class="ph-row"><span class="ph-btn">Eksport CSV</span></div>
+  </div>
+)}

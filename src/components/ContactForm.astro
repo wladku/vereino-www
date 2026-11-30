@@ -1,0 +1,60 @@
+---
+// Only what we need to get back to the club (plan section 6). No data about children, no player lists.
+interface Props { source?: string }
+const { source = 'kontakt' } = Astro.props
+---
+<form class="form" method="post" action="/api/zgloszenie.php">
+  <input type="hidden" name="zrodlo" value={source} />
+  <input type="hidden" name="t" value="" data-started />
+  <div class="hp" aria-hidden="true">
+    <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label for="f-imie">Imię
+    <input id="f-imie" name="imie" type="text" autocomplete="given-name" required maxlength="80" />
+  </label>
+  <label for="f-kontakt">Telefon lub e-mail
+    <span class="hint">Oddzwonimy albo odpiszemy, jak wolisz.</span>
+    <input id="f-kontakt" name="kontakt" type="text" autocomplete="email" required maxlength="120" />
+  </label>
+  <label for="f-klub">Klub i miejscowość
+    <input id="f-klub" name="klub" type="text" required maxlength="160" placeholder="np. UKS Orlik, Zielonka" />
+  </label>
+  <label for="f-liczba">Ilu macie zawodników? <span class="hint">(nieobowiązkowe)</span>
+    <select id="f-liczba" name="liczba">
+      <option value="">Wybierz</option>
+      <option>do 60</option>
+      <option>61–100</option>
+      <option>ponad 100</option>
+    </select>
+  </label>
+  <label for="f-sekcje">Sekcje <span class="hint">(nieobowiązkowe)</span>
+    <select id="f-sekcje" name="sekcje">
+      <option value="">Wybierz</option>
+      <option>tylko piłka nożna</option>
+      <option>piłka i inne sekcje</option>
+      <option>bez piłki</option>
+    </select>
+  </label>
+  <label for="f-rola">Twoja rola w klubie <span class="hint">(nieobowiązkowe)</span>
+    <select id="f-rola" name="rola">
+      <option value="">Wybierz</option>
+      <option>trener</option>
+      <option>koordynator</option>
+      <option>zarząd</option>
+      <option>skarbnik</option>
+      <option>inna</option>
+    </select>
+  </label>
+  <label class="check" for="f-zgoda">
+    <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required />
+    <span>Chcę, żeby Vereino skontaktowało się ze mną w sprawie pokazu i pilotażu. Dane z formularza przetwarzamy tylko w tym celu, zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
+  </label>
+  <p class="hint" style="margin:0">Prosimy, nie wpisuj tu danych zawodników ani dzieci.</p>
+  <div class="btns">
+    <button class="btn btn-bib" type="submit">Wyślij zgłoszenie</button>
+  </div>
+</form>
+<script>
+  // Marks when the form was shown: the handler drops submissions faster than a person can type.
+  document.querySelectorAll<HTMLInputElement>('input[data-started]').forEach((el) => { el.value = String(Math.floor(Date.now() / 1000)) })
+</script>

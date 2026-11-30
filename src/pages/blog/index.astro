@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+---
+<Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników małych klubów: obecności, składki, kontakt z rodzicami." path="/blog/">
+  <section class="band">
+    <div class="wrap stack" style="gap:28px;max-width:860px">
+      <span class="eyebrow">Poradniki</span>
+      <h1>Dla trenerów, koordynatorów i skarbników</h1>
+      <p class="lead muted">Krótko i praktycznie, z tego, co usłyszeliśmy w klubach.</p>
+      <div class="post-list">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}/`}>
+            <article class="card">
+              <span class="muted mono" style="font-size:13px">{fmt.format(p.data.date)}</span>
+              <h2 style="font-size:30px">{p.data.title}</h2>
+              <p class="muted">{p.data.description}</p>
+            </article>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

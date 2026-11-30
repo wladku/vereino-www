@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'
+import ContactForm from '../components/ContactForm.astro'
+---
+<Base title="Pilotaż Vereino: 3 miesiące bez opłat" description="Jak klub dołącza do pilotażu Vereino: rozmowa, środowisko z nazwą klubu na przykładowych danych, start od jednej drużyny. Cena po pilotażu podana wprost." path="/pilotaz/">
+  <section class="band-pitch">
+    <div class="wrap stack" style="padding-block:clamp(48px,7vw,80px);gap:20px">
+      <span class="eyebrow">Pilotaż</span>
+      <h1>Sprawdźcie Vereino na swoim klubie</h1>
+      <p class="lead" style="color:var(--on-pitch)">Zapraszamy kluby do pilotażu. Przez 3 miesiące korzystacie bez opłat, a w zamian mówicie nam, co działa, a co trzeba uprościć.</p>
+      <div class="btns"><a class="btn btn-bib" href="#zgloszenie">Zgłoś klub do pilotażu</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split" style="align-items:flex-start">
+      <div class="main stack" style="gap:24px">
+        <h2>Jak to wygląda</h2>
+        <ol class="steps">
+          <li><div class="stack" style="gap:4px"><strong>Rozmowa, 20 minut</strong><span class="muted">Pokazujemy aplikację i pytamy, jak dziś działa Wasz klub: ile dzieci, jakie sekcje, jak zbieracie składki.</span></div></li>
+          <li><div class="stack" style="gap:4px"><strong>Środowisko z nazwą klubu w 1–2 dni</strong><span class="muted">Zakładamy Wasz klub z sekcjami i grupami na przykładowych danych. Trener, rodzic i skarbnik mogą wszystko przeklikać bez ryzyka.</span></div></li>
+          <li><div class="stack" style="gap:4px"><strong>Umowa powierzenia danych</strong><span class="muted">Zanim w aplikacji pojawią się prawdziwe dane dzieci i rodziców, podpisujemy z klubem umowę powierzenia danych.</span></div></li>
+          <li><div class="stack" style="gap:4px"><strong>Start od jednej drużyny</strong><span class="muted">Nie przenosicie od razu całego klubu. Zaczynamy od jednej grupy: rodzice dostają zaproszenia linkiem albo kodem QR, a import z arkusza przenosi resztę, gdy będziecie gotowi.</span></div></li>
+          <li><div class="stack" style="gap:4px"><strong>Krótkie rozmowy w trakcie</strong><span class="muted">Co kilka tygodni pytamy, co przeszkadza. Zgłoszenia z pilotażu trafiają do planu prac.</span></div></li>
+        </ol>
+      </div>
+      <aside class="side stack" style="align-items:stretch;max-width:420px">
+        <div class="card" style="border:2px solid var(--ink)">
+          <h2 style="font-size:30px">Cena, wprost</h2>
+          <ul class="stack" style="padding-left:20px;gap:8px">
+            <li><strong>0 zł przez 3 miesiące</strong> od uruchomienia w klubie.</li>
+            <li>Potem <strong>ok. 49 zł miesięcznie</strong> do 60 zawodników.</li>
+            <li><strong>Ok. 90 zł miesięcznie</strong> do 100 zawodników.</li>
+            <li>Więcej zawodników: wycenimy razem.</li>
+            <li>Kluby z pilotażu mają tę cenę <strong>gwarantowaną przez rok</strong>.</li>
+          </ul>
+          <p class="muted">W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. Bez opłat od rodziców za korzystanie z aplikacji.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:28px">Czego oczekujemy</h2>
+          <p class="muted">Uwag, zgłoszeń i kilku krótkich rozmów. Nie oczekujemy, że klub od razu porzuci swoje narzędzia.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-white" id="zgloszenie">
+    <div class="wrap stack" style="gap:24px">
+      <h2>Zgłoś klub do pilotażu</h2>
+      <p class="muted" style="max-width:60ch">Odezwiemy się w ciągu 1–2 dni roboczych i ustalimy termin rozmowy.</p>
+      <ContactForm source="pilotaz" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro'
+import Phones from '../components/Phones.astro'
+
+// Every feature named here was checked on the app's main branch on 2026-11-30 (rule: say "we have it" only when it works).
+const roles = [
+  { name: 'Rodzic', items: ['kalendarz wszystkich dzieci i sekcji', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie z linku, bez hasła', 'wspólne dojazdy na mecze', 'status składek i wiadomości od trenera'] },
+  { name: 'Trener', items: ['lista obecności na boisku', 'skład ze znacznikiem kończących się badań', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy: w aplikacji i e-mailem', 'konspekty, także na cały cykl, i plik do PZPN'] },
+  { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin przez link i kod QR'] },
+  { name: 'Zarząd i skarbnik', items: ['należności i zaległości', 'wyciąg z banku (CSV, MT940) dopasowany po kodzie płatnika', 'kasa i przekazanie gotówki od trenera', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji'] },
+]
+const faq = [
+  ['Czy rodzice muszą coś instalować?', 'Nie. Vereino działa w przeglądarce telefonu, a rodzic może dodać ikonę klubu na ekran główny. Wystarczy link z zaproszenia albo kod QR.'],
+  ['Czy musimy zamknąć grupę na Messengerze albo WhatsAppie?', 'Nie. Czat zostaje do luźnych rozmów. Terminy, obecności, zmiany i płatności mają jedno miejsce, a ogłoszenia z Vereino przychodzą też e-mailem.'],
+  ['Mamy wszystko w Excelu. Da się przenieść?', 'Tak. Rodziny i zawodników importujemy z arkusza (CSV albo XLSX) przy uruchomieniu klubu.'],
+  ['To tylko dla piłki nożnej?', 'Nie. Klub może mieć wiele sekcji: akademię, basen, taniec, szachy. Rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.'],
+  ['Czy trener musi pisać konspekty?', 'Nie, to opcja. Przydaje się klubom w certyfikacji PZPN: konspekt można podpiąć pod cały cykl treningów.'],
+  ['Czy Vereino jest połączone z systemem PZPN?', 'Nie. Vereino przygotowuje plik z harmonogramem i obecnościami, z którego przepisuje się dane do systemu akademii PZPN.'],
+  ['Co, jeśli znikniecie?', 'Kod Vereino jest otwarty i publiczny, a klub może w każdej chwili pobrać swoje dane. Nie jesteście zakładnikami.'],
+  ['Ile to kosztuje po okresie bez opłat?', 'Około 49 zł miesięcznie dla klubu do 60 zawodników i około 90 zł do 100. Większe kluby: napisz do nas.'],
+]
+---
+<Base title="Vereino · aplikacja dla małych klubów i akademii" description="Terminy, zbiórki, obecności, składki i wiadomości klubu w jednym miejscu. W telefonie trenera i rodzica, bez instalowania aplikacji. Pilotaż: 3 miesiące bez opłat." path="/">
+  <section class="band-pitch hero">
+    <div class="wrap split" style="padding-block:clamp(40px,6vw,64px) clamp(56px,8vw,88px)">
+      <div class="main stack" style="gap:22px">
+        <span class="eyebrow">Aplikacja dla małych klubów i akademii</span>
+        <h1>Sobota, 8:30.<br />Wszyscy wiedzą gdzie.</h1>
+        <p class="lead" style="color:var(--on-pitch)">Terminy, zbiórki, obecności, składki i wiadomości klubu w jednym miejscu. W telefonie trenera i rodzica, bez instalowania aplikacji.</p>
+        <div class="btns">
+          <a class="btn btn-bib" href="/kontakt/">Umów 20-minutowy pokaz</a>
+          <a class="btn btn-ghost" href="#jak-to-dziala">Zobacz, jak to działa</a>
+        </div>
+        <p class="muted" style="font-size:15px">Pilotaż z klubami z Małopolski. 3 miesiące bez opłat.</p>
+      </div>
+      <div class="side"><Phones which="match" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack" style="max-width:760px">
+        <span class="eyebrow">Jak jest dziś</span>
+        <h2>Grupa na Messengerze, Excel i koperta z gotówką</h2>
+        <p class="muted">Tak działa większość małych klubów, z którymi rozmawialiśmy. Działa, dopóki ktoś nie przewinie czatu za daleko.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="tag">8:30 czy 9:30?</span><p>W poście jedna godzina zbiórki, w ankiecie druga. Rodzic sprawdza dzień wcześniej, przewijając historię czatu.</p></div>
+        <div class="card"><span class="tag">Nie ten Orlik</span><p>Adres zamiast pinezki i rodzina jedzie na boisko w sąsiedniej gminie. Pół godziny spóźnienia na mecz.</p></div>
+        <div class="card"><span class="tag">Kto zapłacił?</span><p>Gotówka u trenera, lista na kopercie, przelewy przepisywane ręcznie. Zaległości widać dopiero na koniec miesiąca.</p></div>
+        <div class="card"><span class="tag">4 z 6</span><p>Trener planuje trening dla sześciorga, przychodzi czworo. Nieobecności zgłaszane prywatnie albo wcale.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white">
+    <div class="wrap split">
+      <div class="main stack">
+        <span class="eyebrow">Największa obawa</span>
+        <h2>„Rodzice i tak nie będą klikać”</h2>
+        <p class="lead">Dlatego rodzic klika jak najmniej.</p>
+        <ul class="stack" style="padding-left:20px;gap:10px">
+          <li><strong>Cisza znaczy obecność.</strong> Na zwykły trening rodzic nic nie klika. Zgłasza tylko nieobecność, gdy dziecko jest chore. Na mecz klub może wymagać potwierdzenia z terminem.</li>
+          <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR, a przypomnienie e-mailem ma osobisty link: rodzic potwierdza jednym palcem.</li>
+          <li><strong>Grupa na WhatsAppie zostaje.</strong> Vereino trzyma terminy, obecności i płatności, a czat zostaje do luźnych rozmów.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="card" style="max-width:340px;width:100%;gap:12px;box-shadow:0 20px 40px rgba(16,35,26,.12)" role="img" aria-label="Przypomnienie e-mailem: Potwierdź do czw. 12:00, Sparing, sobota 28 listopada, z przyciskami Będzie i Nie będzie">
+          <span class="muted" style="font-size:13px">E-mail od klubu</span>
+          <strong>Potwierdź do czw., 26 lis, 12:00: Sparing, sob., 28 lis</strong>
+          <span style="font-size:15px">Antek jest powołany na sparing. Zbiórka 8:30, Orlik, ul. Szkolna 4.</span>
+          <div class="btns"><span class="btn btn-ink" style="flex:1">Będzie</span><span class="btn btn-ghost" style="flex:1">Nie będzie</span></div>
+          <span class="muted" style="font-size:13px">Bez logowania: link jest osobisty dla tej rodziny.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="jak-to-dziala">
+    <div class="wrap stack" style="gap:36px">
+      <div class="stack" style="max-width:760px">
+        <span class="eyebrow">Jak jest w Vereino</span>
+        <h2>Jedno źródło prawdy dla całego klubu</h2>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px">
+        <figure class="stack" style="margin:0;align-items:center"><Phones which="calendar" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Rodzic wie, gdzie i kiedy</strong><span class="muted">Godzina zbiórki osobno od startu, miejsce z mapą, każda zmiana ogłoszona w aplikacji i e-mailem.</span></figcaption></figure>
+        <figure class="stack" style="margin:0;align-items:center"><Phones which="attendance" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Trener zna skład przed treningiem</strong><span class="muted">Lista obecności na boisku w kilkanaście sekund, znaczniki kończących się badań, jednostki liczą się same.</span></figcaption></figure>
+        <figure class="stack" style="margin:0;align-items:center"><Phones which="dues" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Skarbnik widzi zaległości od razu</strong><span class="muted">Wyciąg z banku dopasowuje wpłaty po kodzie płatnika, gotówka od trenera ma potwierdzenie, a dane można wyeksportować do CSV.</span></figcaption></figure>
+      </div>
+      <p class="phone-note" style="max-width:none">Ekrany narysowane na podstawie aplikacji, z przykładowym klubem i wymyślonymi nazwiskami.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="funkcje">
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack" style="max-width:760px">
+        <span class="eyebrow">Funkcje</span>
+        <h2>Każdy ma swoje miejsce. W telefonie.</h2>
+        <p class="muted">Wszystko poniżej działa w aplikacji dziś. Płatności online kartą są <span class="status status-plan">w planach</span>.</p>
+      </div>
+      <div class="roles">
+        {roles.map((r) => (
+          <div><h3>{r.name}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-deep">
+    <div class="wrap split">
+      <div class="main stack">
+        <span class="eyebrow">Klub prowadzi Orlik?</span>
+        <h2>Obiekt w tym samym kalendarzu co treningi</h2>
+        <p style="color:var(--on-pitch)">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
+      </div>
+      <div class="side">
+        <div class="grid mono" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:360px">
+          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">GRAFIK</span><strong style="font-size:22px">publiczny</strong></div>
+          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">REZERWACJE</span><strong style="font-size:22px">online</strong></div>
+          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">MURAWA</span><strong style="font-size:22px">przerwy</strong></div>
+          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">RAPORT</span><strong style="font-size:22px">dla gminy</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cena">
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack" style="max-width:760px">
+        <span class="eyebrow">Pilotaż i cena</span>
+        <h2>Najpierw sprawdźcie, potem płaćcie</h2>
+        <p class="muted">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujecie Vereino i mówicie nam, co uprościć.</p>
+      </div>
+      <div class="price">
+        <div><span class="eyebrow">Pierwsze 3 miesiące</span><span class="amount">0 zł</span><span class="per">od uruchomienia w klubie</span></div>
+        <div><span class="eyebrow">Do 60 zawodników</span><span class="amount">ok. 49 zł</span><span class="per">miesięcznie</span></div>
+        <div><span class="eyebrow">Do 100 zawodników</span><span class="amount">ok. 90 zł</span><span class="per">miesięcznie</span></div>
+        <div><span class="eyebrow">Więcej zawodników</span><span class="amount" style="font-size:34px">Napisz</span><span class="per">wycenimy razem</span></div>
+      </div>
+      <p>W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. Kluby z pilotażu mają tę cenę gwarantowaną przez rok. <a href="/pilotaz/">Jak wygląda pilotaż</a></p>
+    </div>
+  </section>
+
+  <section class="band band-white">
+    <div class="wrap grid" style="gap:32px">
+      <div class="stack">
+        <span class="eyebrow">Dane i RODO</span>
+        <h2 style="font-size:clamp(30px,3.6vw,42px)">Dane dzieci pod kontrolą klubu</h2>
+        <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu zapisujemy tylko datę ważności badań. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
+        <p><a href="/bezpieczenstwo-danych/">Jak chronimy dane</a></p>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Otwarty kod</span>
+        <h2 style="font-size:clamp(30px,3.6vw,42px)">Nie jesteście zakładnikami</h2>
+        <p>Kod Vereino jest otwarty i publiczny. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
+        <p><a href="https://github.com/wladku/Vereino">Kod na GitHubie</a></p>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">Kto za tym stoi</span>
+        <h2 style="font-size:clamp(30px,3.6vw,42px)">Zbudowane z klubowej ławki</h2>
+        <p>Władysław Kuć przez <span class="todo">LICZBA</span> lat był wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Widział, ile pracy kosztują listy, składki i ganianie za rodzicami, a gotowe systemy były za drogie albo przeładowane.</p>
+        <p><span class="todo">Zdjęcie Władka, nagranie „kim jestem”, Ola i Kacper po ich zgodzie</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack faq" style="max-width:860px">
+      <h2>Pytania</h2>
+      <div>
+        {faq.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-bib">
+    <div class="wrap split">
+      <div class="main stack">
+        <h2 style="font-size:clamp(36px,5vw,62px)">Pokażemy to na przykładzie Twojego klubu</h2>
+        <p style="font-size:18px">20 minut online. Bez slajdów, na działającej aplikacji.</p>
+      </div>
+      <div class="side" style="flex-direction:column;gap:8px;align-items:stretch;max-width:320px">
+        <a class="btn btn-ink" href="/kontakt/">Umów pokaz</a>
+        <span style="text-align:center;font-size:15px">albo napisz: kontakt@vereino.org</span>
+      </div>
+    </div>
+  </section>
+</Base>
