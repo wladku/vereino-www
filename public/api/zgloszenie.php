@@ -5,7 +5,9 @@
 declare(strict_types=1);
 
 const TO = 'kontakt@vereino.org';
-const FROM = 'formularz@vereino.org';
+// The sender is a real mailbox on this server, also as the envelope sender (-f): the host drops mail sent as
+// the hosting's system user or from an address that is only a forwarder.
+const FROM = 'kontakt@vereino.org';
 const MIN_SECONDS = 4;
 
 function field(string $name, int $max): string {
@@ -54,7 +56,7 @@ foreach ($data as $label => $value) {
 $body .= "Zgoda na kontakt: tak\nCzas: " . date('Y-m-d H:i') . "\n";
 
 $headers = [
-    'From: Vereino <' . FROM . '>',
+    'From: Formularz vereino.org <' . FROM . '>',
     'Content-Type: text/plain; charset=UTF-8',
 ];
 if (filter_var($data['Kontakt'], FILTER_VALIDATE_EMAIL)) {
@@ -62,6 +64,6 @@ if (filter_var($data['Kontakt'], FILTER_VALIDATE_EMAIL)) {
 }
 
 $subject = '=?UTF-8?B?' . base64_encode('Zgłoszenie: ' . $data['Klub i miejscowość']) . '?=';
-$sent = mail(TO, $subject, $body, implode("\r\n", $headers));
+$sent = mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . FROM);
 
 back($sent ? '/dziekujemy/' : '/kontakt/?blad=2');
