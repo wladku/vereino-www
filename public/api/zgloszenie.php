@@ -52,13 +52,15 @@ function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo):
         $send('AUTH LOGIN', 334);
         $send(base64_encode($cfg['user']), 334);
         $send(base64_encode($cfg['password']), 235);
-        $send('MAIL FROM:<' . $cfg['user'] . '>', 250);
+        // A sender other than the recipient: mail from kontakt@ to kontakt@ never showed up in the inbox.
+        $from = $cfg['from'] ?? 'formularz@vereino.org';
+        $send('MAIL FROM:<' . $from . '>', 250);
         $send('RCPT TO:<' . TO . '>', 250);
         $send('DATA', 354);
 
         $headers = [
             'Date: ' . date('r'),
-            'From: =?UTF-8?B?' . base64_encode('Formularz vereino.org') . '?= <' . $cfg['user'] . '>',
+            'From: =?UTF-8?B?' . base64_encode('Formularz vereino.org') . '?= <' . $from . '>',
             'To: <' . TO . '>',
             'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
             'Message-ID: <' . bin2hex(random_bytes(12)) . '@vereino.org>',
