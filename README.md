@@ -37,7 +37,7 @@ Miejsca do uzupełnienia są na stronie zaznaczone na żółto (klasa `todo`):
 - [ ] link do **kalendarza** z wolnymi terminami (`/kontakt/`), gdy powstanie (na razie usunięty);
 - [x] **polityka prywatności**: opublikowana bez przeglądu prawnika (decyzja 2026-11-30); przegląd przy umowie powierzenia z klubami;
 - [ ] „Kto za tym stoi”: zdjęcie, nagranie „kim jestem”, zespół po zgodzie osób (tekst bez liczby lat);
-- [ ] Facebook w stopce, gdy będzie link (YouTube jest);
+- [x] Facebook i YouTube w stopce (2026-11-30);
 - [ ] zrzuty ekranów z klubu demo zamiast rysunków telefonu (opcjonalnie);
 - [ ] „dane w Polsce” zamiast „w Unii Europejskiej” dopiero po potwierdzeniu centrum danych i umowy powierzenia z cyber_Folks.
 
