@@ -5,3 +5,4 @@ dist/
 .DS_Store
 .env.deploy
 .env*
+*.local.php

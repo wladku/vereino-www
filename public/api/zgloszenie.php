@@ -1,14 +1,14 @@
 <?php
 // Form handler for the shared hosting at cyber_Folks: validates the request and e-mails it to kontakt@vereino.org.
 // Nothing is stored on the server. Spam guards: a hidden field people leave empty and a minimum time on the page.
+// Sending goes through authenticated SMTP as kontakt@: the host silently dropped mail sent with PHP's mail().
+// The mailbox password lives in vereino-form-config.php next to public_html, out of reach of the web.
 
 declare(strict_types=1);
 
 const TO = 'kontakt@vereino.org';
-// The sender is a real mailbox on this server, also as the envelope sender (-f): the host drops mail sent as
-// the hosting's system user or from an address that is only a forwarder.
-const FROM = 'kontakt@vereino.org';
 const MIN_SECONDS = 4;
+const CONFIG = __DIR__ . '/../../vereino-form-config.php';
 
 function field(string $name, int $max): string {
     $v = isset($_POST[$name]) ? (string) $_POST[$name] : '';
@@ -19,6 +19,64 @@ function field(string $name, int $max): string {
 function back(string $path): void {
     header('Location: ' . $path, true, 303);
     exit;
+}
+
+/** Reads one SMTP reply (possibly multi-line) and checks its code. */
+function smtp_expect($fp, int $code): void {
+    $line = '';
+    do {
+        $line = fgets($fp, 1024);
+        if ($line === false) {
+            throw new RuntimeException('SMTP: connection closed while waiting for ' . $code);
+        }
+    } while (isset($line[3]) && $line[3] === '-');
+    if ((int) substr($line, 0, 3) !== $code) {
+        throw new RuntimeException('SMTP: expected ' . $code . ', got ' . trim($line));
+    }
+}
+
+function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo): void {
+    $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $fp = stream_socket_client('ssl://' . $cfg['host'] . ':' . (int) $cfg['port'], $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $context);
+    if ($fp === false) {
+        throw new RuntimeException('SMTP: cannot connect: ' . $errstr);
+    }
+    stream_set_timeout($fp, 15);
+    $send = static function (string $line, int $code) use ($fp): void {
+        fwrite($fp, $line . "\r\n");
+        smtp_expect($fp, $code);
+    };
+    try {
+        smtp_expect($fp, 220);
+        $send('EHLO vereino.org', 250);
+        $send('AUTH LOGIN', 334);
+        $send(base64_encode($cfg['user']), 334);
+        $send(base64_encode($cfg['password']), 235);
+        $send('MAIL FROM:<' . $cfg['user'] . '>', 250);
+        $send('RCPT TO:<' . TO . '>', 250);
+        $send('DATA', 354);
+
+        $headers = [
+            'Date: ' . date('r'),
+            'From: =?UTF-8?B?' . base64_encode('Formularz vereino.org') . '?= <' . $cfg['user'] . '>',
+            'To: <' . TO . '>',
+            'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@vereino.org>',
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+        ];
+        if ($replyTo !== null) {
+            $headers[] = 'Reply-To: <' . $replyTo . '>';
+        }
+        // base64 body: no lines starting with a dot, no 8-bit transport needed.
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
+        fwrite($fp, $message . ".\r\n");
+        smtp_expect($fp, 250);
+        fwrite($fp, "QUIT\r\n");
+    } finally {
+        fclose($fp);
+    }
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -54,16 +112,20 @@ foreach ($data as $label => $value) {
     $body .= $label . ': ' . ($value === '' ? '-' : $value) . "\n";
 }
 $body .= "Zgoda na kontakt: tak\nCzas: " . date('Y-m-d H:i') . "\n";
+$body = str_replace("\n", "\r\n", $body);
 
-$headers = [
-    'From: Formularz vereino.org <' . FROM . '>',
-    'Content-Type: text/plain; charset=UTF-8',
-];
-if (filter_var($data['Kontakt'], FILTER_VALIDATE_EMAIL)) {
-    $headers[] = 'Reply-To: ' . $data['Kontakt'];
+$replyTo = filter_var($data['Kontakt'], FILTER_VALIDATE_EMAIL) ? $data['Kontakt'] : null;
+
+try {
+    if (!is_readable(CONFIG)) {
+        throw new RuntimeException('form config missing');
+    }
+    $cfg = require CONFIG;
+    smtp_send($cfg, 'Zgłoszenie: ' . $data['Klub i miejscowość'], $body, $replyTo);
+} catch (Throwable $e) {
+    // The message never contains the password; it goes to the hosting's PHP error log.
+    error_log('vereino form: ' . $e->getMessage());
+    back('/kontakt/?blad=2');
 }
 
-$subject = '=?UTF-8?B?' . base64_encode('Zgłoszenie: ' . $data['Klub i miejscowość']) . '?=';
-$sent = mail(TO, $subject, $body, implode("\r\n", $headers), '-f' . FROM);
-
-back($sent ? '/dziekujemy/' : '/kontakt/?blad=2');
+back('/dziekujemy/');

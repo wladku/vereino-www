@@ -90,6 +90,14 @@ try {
   await client.cd('/')
   await client.uploadFromDir(dist, target)
   console.log(`Wgrano do ${target}`)
+  // The form's mailbox password goes next to public_html, never inside it.
+  const formConfig = join(root, 'form-config.local.php')
+  if (existsSync(formConfig)) {
+    const parent = target.includes('/') ? target.slice(0, target.lastIndexOf('/')) : '.'
+    await client.cd('/')
+    await client.uploadFrom(formConfig, `${parent}/vereino-form-config.php`)
+    console.log(`Konfiguracja formularza wgrana obok ${target} (poza katalogiem strony)`)
+  }
   if (process.env.FTP_ROOT_PL) {
     await client.ensureDir(process.env.FTP_ROOT_PL)
     await client.cd('/')
