@@ -43,15 +43,14 @@ Miejsca do uzupełnienia są na stronie zaznaczone na żółto (klasa `todo`):
 
 ## Wdrożenie
 
-Stan z 2026-11-30: `vereino.org`, `www` i `vereino.pl` wskazują na hosting współdzielony cyber_Folks (`s180.cyber-folks.pl`), który pokazuje ich stronę zastępczą. HTTPS (Let's Encrypt) działa, poczta ma już SPF, DKIM i DMARC. DNS nie trzeba zmieniać. Rekordów `*.staging.vereino.org` (Railway) nie ruszać.
+Strona działa od 2026-11-30 na hostingu współdzielonym cyber_Folks (`s180.cyber-folks.pl`). HTTPS (Let's Encrypt) działa, poczta ma SPF, DKIM i DMARC. DNS nie trzeba zmieniać. Rekordów `*.staging.vereino.org` (Railway) nie ruszać.
 
-### Raz, w panelu cyber_Folks (DirectAdmin)
+### Ustawienia w panelu cyber_Folks (DirectAdmin)
 
-1. **Poczta:** skrzynka `kontakt@vereino.org` oraz `formularz@vereino.org` jako przekierowanie na kontakt@ (adres nadawcy formularza).
-2. **PHP:** wersja 8.1 lub nowsza dla vereino.org (formularz używa `mb_substr` i `strict_types`).
-3. **Konto FTP** z dostępem do `domains/vereino.org/public_html` (albo główne konto hostingu) i FTPS. Hasło zna tylko osoba, która wgrywa.
-4. **vereino.pl:** jeśli w panelu jest osobnym folderem `domains/vereino.pl/public_html`, skrypt wgra tam przekierowanie (`FTP_ROOT_PL`). Jeśli jest wskaźnikiem (aliasem) na vereino.org, przekierowuje je już `.htaccess` strony.
-5. **Strona zastępcza:** stary `index.html` od cyber_Folks nadpisze się sam; inne jej pliki w `public_html` można usunąć.
+1. **Poczta:** skrzynka `kontakt@vereino.org` i `formularz@vereino.org` jako przekierowanie na kontakt@ (adres nadawcy formularza). Zrobione.
+2. **PHP 8.4:** wybrane w panelu, a `public/.htaccess` powtarza tę linię (`AddHandler application/x-httpd-php84 php`), bo wgranie nadpisuje plik panelu. Po zmianie wersji w panelu popraw tę linię.
+3. **Konto FTP domeny vereino.org** z FTPS. Zaczyna się w katalogu domeny, więc strona trafia do `public_html`; skrypt znajduje go sam. Hasło zna tylko osoba, która wgrywa.
+4. **vereino.pl** to osobna domena, do której konto FTP vereino.org nie sięga. Przekierowanie na `https://vereino.org` ustawia się w panelu (przekierowanie strony, 301) albo wgrywa `deploy/vereino.pl.htaccess` kontem z dostępem do tej domeny (`FTP_ROOT_PL`).
 
 ### Każde wgranie
 

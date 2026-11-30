@@ -3,7 +3,7 @@
 //   FTP_HOST=s180.cyber-folks.pl
 //   FTP_USER=...
 //   FTP_PASSWORD=...
-//   FTP_ROOT=domains/vereino.org/public_html        (optional, this is the default)
+//   FTP_ROOT=public_html                            (optional: found by itself, see below)
 //   FTP_ROOT_PL=domains/vereino.pl/public_html      (optional: uploads the redirect for vereino.pl)
 // Usage: npm run deploy            (build first: npm run build)
 //        npm run deploy -- --dry-run   lists what would be uploaded
@@ -62,16 +62,31 @@ if (!existsSync(envFile)) {
 }
 process.loadEnvFile(envFile)
 const { FTP_HOST, FTP_USER, FTP_PASSWORD } = process.env
-const target = process.env.FTP_ROOT || 'domains/vereino.org/public_html'
 if (!FTP_HOST || !FTP_USER || !FTP_PASSWORD) {
   console.error('W .env.deploy brakuje FTP_HOST, FTP_USER albo FTP_PASSWORD.')
   process.exit(1)
 }
 
+// An FTP account of the domain starts in the domain folder (public_html is right there); the main hosting
+// account starts in the home folder (domains/vereino.org/public_html). Never create the web root: if neither
+// exists, the account is not the one we think it is.
+async function findTarget(client) {
+  if (process.env.FTP_ROOT) return process.env.FTP_ROOT
+  for (const candidate of ['public_html', 'domains/vereino.org/public_html']) {
+    try {
+      await client.list(candidate)
+      return candidate
+    } catch {
+      // not here, try the next one
+    }
+  }
+  throw new Error('Nie znaleziono public_html na koncie FTP. Ustaw FTP_ROOT w .env.deploy.')
+}
+
 const client = new Client(30_000)
 try {
   await client.access({ host: FTP_HOST, user: FTP_USER, password: FTP_PASSWORD, secure: true })
-  await client.ensureDir(target)
+  const target = await findTarget(client)
   await client.cd('/')
   await client.uploadFromDir(dist, target)
   console.log(`Wgrano do ${target}`)

@@ -1,4 +1,8 @@
 # vereino.org on the cyber_Folks shared hosting (Apache).
+
+# PHP version chosen in the cyber_Folks panel (the form handler needs 8.1 or newer).
+AddHandler application/x-httpd-php84 php
+
 RewriteEngine On
 
 # One address: https://vereino.org. Plain http and any other host name served from this folder (www, a domain
