@@ -37,8 +37,11 @@ const GA_ID = 'G-66XNYVSJD2'
     accept: function () { write('tak'); loadGa(); hide() },
     reject: function () {
       var was = read() === 'tak'
+      // stop GA from writing again before its cookies are removed
+      window['ga-disable-' + GA_ID] = true
+      gtag('consent', 'update', { analytics_storage: 'denied' })
       write('nie'); dropGaCookies(); hide()
-      if (was) location.reload()
+      if (was) setTimeout(function () { dropGaCookies(); location.reload() }, 300)
     },
     open: function () { var b = document.getElementById('zgoda'); if (b) b.hidden = false },
   }
