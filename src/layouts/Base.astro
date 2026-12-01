@@ -14,23 +14,33 @@ interface Props {
   description: string
   path: string
   noindex?: boolean
+  /** Extra schema.org objects for this page (SoftwareApplication, FAQPage, Article...). */
+  jsonLd?: object[]
 }
-const { title, description, path, noindex = false } = Astro.props
+const { title, description, path, noindex = false, jsonLd = [] } = Astro.props
 const canonical = new URL(path, Astro.site).href
 const social = [
   { href: 'https://www.facebook.com/vereino', label: 'Facebook' },
   { href: 'https://www.youtube.com/@Vereino', label: 'YouTube' },
   { href: 'https://www.tiktok.com/@vereinoorg', label: 'TikTok' },
 ]
-// Tells search engines that these profiles belong to the same organisation as the site.
+// Tells search engines and AI assistants who is behind the site and which profiles belong to it.
 const orgJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': 'https://vereino.org/#organizacja',
   name: 'Vereino',
+  alternateName: 'Vereino, aplikacja dla klubów sportowych',
   url: 'https://vereino.org/',
+  logo: 'https://vereino.org/favicon.svg',
+  image: 'https://vereino.org/og.png',
+  description: 'Vereino to aplikacja internetowa dla klubów sportowych i stowarzyszeń: terminy, obecności, składki i wiadomości klubu w telefonie trenera i rodzica. Kod jest otwarty (AGPL).',
   email: 'kontakt@vereino.org',
-  sameAs: social.map((s) => s.href),
+  areaServed: { '@type': 'Country', name: 'Polska' },
+  founder: { '@type': 'Person', name: 'Władysław Kuć' },
+  sameAs: [...social.map((s) => s.href), 'https://github.com/wladku/Vereino'],
 })
+const extraJsonLd = jsonLd.map((o) => JSON.stringify({ '@context': 'https://schema.org', ...o }))
 const og = new URL('/og.png', Astro.site).href
 const nav = [
   { href: '/#funkcje', label: 'Funkcje' },
@@ -62,6 +72,7 @@ const nav = [
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={orgJsonLd} />
+    {extraJsonLd.map((j) => <script type="application/ld+json" set:html={j} />)}
     <slot name="head" />
   </head>
   <body>
@@ -89,6 +100,7 @@ const nav = [
           <span>Operator serwisu: Władysław Kuć · <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a></span>
         </div>
         <ul aria-label="Linki w stopce">
+          <li><a href="/o-vereino/">Czym jest Vereino</a></li>
           <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
           <li><a href="/polityka-prywatnosci/#statystyki" onclick="if (window.vereinoZgoda) { vereinoZgoda.open(); return false }">Ustawienia cookies</a></li>
           <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>

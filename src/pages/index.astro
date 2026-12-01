@@ -19,8 +19,33 @@ const faq = [
   ['Co, jeśli znikniecie?', 'Kod Vereino jest otwarty i publiczny, a klub może w każdej chwili pobrać swoje dane. Nie jesteście zakładnikami.'],
   ['Ile to kosztuje po okresie bez opłat?', '49 zł miesięcznie z VAT dla klubu do 60 zawodników i 90 zł z VAT do 100. To cena pilotażowa, gwarantowana przez rok. Większe kluby: napisz do nas.'],
 ]
+// For search engines and AI assistants: what Vereino is, what it costs, and the FAQ below as structured data.
+const jsonLd = [
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Vereino',
+    url: 'https://vereino.org/',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Zarządzanie klubem sportowym',
+    operatingSystem: 'Przeglądarka internetowa (telefon i komputer)',
+    inLanguage: ['pl', 'en'],
+    description: 'Aplikacja dla klubów sportowych i stowarzyszeń: kalendarz sekcji i grup, obecności, składki z dopasowaniem wyciągu bankowego, gotówka u trenera, wiadomości do rodziców, strona klubu z zapisami. Działa w przeglądarce, bez instalowania.',
+    featureList: roles.flatMap((r) => r.items),
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+    publisher: { '@id': 'https://vereino.org/#organizacja' },
+    offers: [
+      { '@type': 'Offer', name: 'Pilotaż', price: '0', priceCurrency: 'PLN', description: 'Pierwsze 3 miesiące bez opłat.' },
+      { '@type': 'Offer', name: 'Klub do 60 zawodników', price: '49', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 100 zawodników', price: '90', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+]
 ---
-<Base title="Vereino · aplikacja dla klubów sportowych i stowarzyszeń" description="Prowadzisz klub po godzinach? Mniej telefonów, więcej czasu na to, co kochasz. Terminy, zbiórki, obecności i składki klubu w telefonie trenera i rodzica. Pilotaż: 3 miesiące bez opłat." path="/">
+<Base title="Vereino · aplikacja dla klubów sportowych i stowarzyszeń" description="Prowadzisz klub po godzinach? Mniej telefonów, więcej czasu na to, co kochasz. Terminy, zbiórki, obecności i składki klubu w telefonie trenera i rodzica. Pilotaż: 3 miesiące bez opłat." path="/" jsonLd={jsonLd}>
   <section class="band-pitch hero">
     <div class="wrap split" style="padding-block:clamp(40px,6vw,64px) clamp(56px,8vw,88px)">
       <div class="main stack" style="gap:22px">
@@ -31,7 +56,7 @@ const faq = [
           <a class="btn btn-bib" href="/kontakt/">Umów 20-minutowy pokaz</a>
           <a class="btn btn-ghost" href="#jak-to-dziala">Zobacz, jak to działa</a>
         </div>
-        <p class="muted" style="font-size:15px">Pilotaż z klubami z Małopolski. 3 miesiące bez opłat.</p>
+        <p class="muted" style="font-size:15px">Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń. Pilotaż z klubami z Małopolski, 3 miesiące bez opłat.</p>
       </div>
       <div class="side"><Phones which="match" /></div>
     </div>

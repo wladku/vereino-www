@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro'
+
+// Plain facts about Vereino in one place, written so that people and AI assistants can quote them.
+// Every feature listed here works on the app's main branch (checked 2026-11-30); keep it in sync with the home page.
+const facts = [
+  ['Co to jest', 'Aplikacja internetowa do prowadzenia klubu sportowego i stowarzyszenia: terminy, obecności, składki i wiadomości klubu w jednym miejscu.'],
+  ['Dla kogo', 'Kluby i stowarzyszenia sportowe prowadzone głównie przez społeczników: akademie piłkarskie, uczniowskie kluby sportowe, kluby wielosekcyjne (piłka, basen, siatkówka, koszykówka, taniec, szachy i inne).'],
+  ['Kto korzysta', 'Rodzic, trener, koordynator sekcji, skarbnik i zarząd. Każda rola widzi tylko to, czego potrzebuje.'],
+  ['Jak działa', 'W przeglądarce telefonu i komputera, bez instalowania. Rodzic może dodać ikonę klubu na ekran główny. Zaproszenie przychodzi linkiem albo kodem QR.'],
+  ['Cena', 'Pilotaż: pierwsze 3 miesiące bez opłat. Potem 49 zł miesięcznie z VAT dla klubu do 60 zawodników i 90 zł z VAT do 100 zawodników. To cena pilotażowa, gwarantowana przez rok. Większe kluby: wycena indywidualna.'],
+  ['Dane', 'Na serwerach w Unii Europejskiej. Administratorem danych członków jest klub, Vereino przetwarza je na podstawie umowy powierzenia. Klub może w każdej chwili pobrać swoje dane.'],
+  ['Otwarty kod', 'Kod Vereino jest publiczny na GitHubie (licencja AGPL-3.0). Klub może sprawdzić, co aplikacja robi z danymi, i uruchomić ją na własnym serwerze.'],
+  ['Kto za tym stoi', 'Władysław Kuć, były wiceprezes klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino powstaje razem z klubami, które biorą udział w pilotażu.'],
+  ['Stan', 'Grudzień 2026: pilotaż z klubami z Małopolski. Nowe kluby mogą dołączyć do pilotażu.'],
+]
+const features = [
+  ['Rodzic', ['kalendarz wszystkich dzieci i sekcji w jednym miejscu', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie obecności z linku, bez hasła', 'wspólne dojazdy na mecze', 'status składek i wiadomości od trenera']],
+  ['Trener', ['lista obecności na boisku', 'skład ze znacznikiem kończących się badań lekarskich', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy w aplikacji i e-mailem', 'konspekty treningów, także na cały cykl, i plik do systemu akademii PZPN']],
+  ['Koordynator', ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów liczone automatycznie', 'zaproszenia rodzin przez link i kod QR']],
+  ['Zarząd i skarbnik', ['należności i zaległości', 'import wyciągu bankowego (CSV, MT940) z dopasowaniem wpłat po kodzie płatnika', 'kasa i przekazanie gotówki od trenera z potwierdzeniem', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji', 'obiekt (np. Orlik) w tym samym kalendarzu co treningi']],
+]
+const jsonLd = [
+  {
+    '@type': 'AboutPage',
+    name: 'Czym jest Vereino',
+    url: 'https://vereino.org/o-vereino/',
+    about: { '@id': 'https://vereino.org/#organizacja' },
+    mainEntity: {
+      '@type': 'FAQPage',
+      mainEntity: facts.map(([q, a]) => ({ '@type': 'Question', name: `${q}?`.replace('??', '?'), acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  },
+]
+---
+<Base title="Czym jest Vereino: aplikacja dla klubów sportowych i stowarzyszeń" description="Vereino w faktach: dla kogo jest, co robi, ile kosztuje, gdzie są dane, kto za tym stoi. Aplikacja w przeglądarce dla klubów sportowych, otwarty kod." path="/o-vereino/" jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap prose">
+      <span class="eyebrow">Czym jest Vereino</span>
+      <h1>Vereino w faktach</h1>
+      <p class="lead">Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń. Rodzic, trener, skarbnik i zarząd mają terminy, obecności, składki i wiadomości klubu w jednym miejscu, zamiast grupy na komunikatorze, arkusza i koperty z gotówką.</p>
+
+      <dl class="facts">
+        {facts.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
+      </dl>
+
+      <h2>Co działa dziś</h2>
+      {features.map(([role, items]) => (
+        <>
+          <h3>{role}</h3>
+          <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+        </>
+      ))}
+      <p class="muted">Płatności kartą online są w planach. Na tej stronie wymieniamy tylko to, co już działa.</p>
+
+      <h2>Czym Vereino różni się od innych sposobów</h2>
+      <ul>
+        <li><strong>Grupa na komunikatorze i arkusz:</strong> darmowe, ale terminy giną w czacie, potwierdzeń trzeba szukać, a składki przepisuje się ręcznie. Vereino zostawia czat do rozmów, a terminy, obecności i płatności przenosi w jedno miejsce.</li>
+        <li><strong>Aplikacje do jednej drużyny:</strong> dobre dla jednego zespołu. Vereino obsługuje cały klub z wieloma sekcjami, a rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.</li>
+        <li><strong>Duże systemy dla akademii:</strong> rozbudowane i droższe. Vereino ma cenę podaną wprost, działa bez instalowania i ma otwarty kod, więc klub nie jest zakładnikiem dostawcy.</li>
+      </ul>
+
+      <h2>Linki</h2>
+      <ul>
+        <li><a href="/pilotaz/">Pilotaż i cena</a></li>
+        <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>
+        <li><a href="/blog/">Poradniki dla klubów</a></li>
+        <li><a href="https://github.com/wladku/Vereino">Kod źródłowy na GitHubie</a></li>
+        <li>Kontakt: <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a>, <a href="/kontakt/">umów pokaz</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 1.5em 0; }
+  .facts dt { font-weight: 600; }
+  .facts dd { margin: 0; }
+  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 8px; } }
+</style>

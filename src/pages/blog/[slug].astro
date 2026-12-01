@@ -9,12 +9,26 @@ export async function getStaticPaths() {
 const { post } = Astro.props
 const { Content } = await render(post)
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+const iso = post.data.date.toISOString().slice(0, 10)
+const author = { '@type': 'Person', name: 'Władysław Kuć', description: 'Były wiceprezes klubu z akademią piłkarską i Orlikiem, twórca Vereino.', url: 'https://vereino.org/o-vereino/' }
+const jsonLd = [{
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: iso,
+  dateModified: iso,
+  inLanguage: 'pl',
+  author,
+  publisher: { '@id': 'https://vereino.org/#organizacja' },
+  mainEntityOfPage: new URL(`/blog/${post.id}/`, Astro.site).href,
+  image: new URL('/og.png', Astro.site).href,
+}]
 ---
-<Base title={`${post.data.title} · Vereino`} description={post.data.description} path={`/blog/${post.id}/`}>
+<Base title={`${post.data.title} · Vereino`} description={post.data.description} path={`/blog/${post.id}/`} jsonLd={jsonLd}>
   <article class="band">
     <div class="wrap prose">
       <a href="/blog/" style="font-size:15px">← Wszystkie poradniki</a>
-      <span class="muted mono" style="display:block;font-size:13px">{fmt.format(post.data.date)}</span>
+      <span class="muted mono" style="display:block;font-size:13px"><time datetime={iso}>{fmt.format(post.data.date)}</time> · Władysław Kuć, były wiceprezes klubu z akademią piłkarską</span>
       <h1 style="font-size:clamp(38px,5.5vw,64px)">{post.data.title}</h1>
       <Content />
       <div class="card" style="margin-top:2.5em;border:2px solid var(--ink)">

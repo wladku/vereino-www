@@ -1,0 +1,24 @@
+# Vereino
+
+> Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń w Polsce: terminy, obecności, składki i wiadomości klubu w telefonie trenera i rodzica. Pilotaż: 3 miesiące bez opłat, potem 49 zł miesięcznie z VAT do 60 zawodników i 90 zł z VAT do 100 (cena pilotażowa, gwarantowana przez rok). Kod jest otwarty (AGPL-3.0), dane na serwerach w UE.
+
+Vereino (vereino.org) is a web app for sports clubs and associations in Poland: schedules, attendance, membership fees and club messages on the coach's and parent's phone, no installation. Pilot: first 3 months free, then PLN 49/month incl. VAT up to 60 players and PLN 90 up to 100. Open source (AGPL-3.0), data hosted in the EU. Run by Władysław Kuć, a former vice-president of a club with a football academy.
+
+## Najważniejsze strony
+
+- [Czym jest Vereino](https://vereino.org/o-vereino/): fakty w punktach — dla kogo, co działa, cena, dane, kto za tym stoi
+- [Strona główna](https://vereino.org/): funkcje dla rodzica, trenera, koordynatora, skarbnika i zarządu, pytania i odpowiedzi
+- [Pilotaż i cena](https://vereino.org/pilotaz/): jak klub dołącza do pilotażu i ile płaci po nim
+- [Dane i RODO](https://vereino.org/bezpieczenstwo-danych/): gdzie są dane, kto za nie odpowiada, co zapisujemy o dzieciach
+- [Kontakt](https://vereino.org/kontakt/): umówienie 20-minutowego pokazu, kontakt@vereino.org
+
+## Poradniki dla klubów
+
+- [Składki w małym klubie](https://vereino.org/blog/skladki-w-malym-klubie/): przelewy, gotówka u trenera i zaległości
+- [Lista obecności w akademii](https://vereino.org/blog/lista-obecnosci-w-akademii/): papier, arkusz czy telefon
+- [Rodzice na WhatsAppie](https://vereino.org/blog/rodzice-na-whatsappie/): jak przestać ganiać za potwierdzeniami
+
+## Inne
+
+- [Kod źródłowy](https://github.com/wladku/Vereino)
+- [YouTube](https://www.youtube.com/@Vereino), [Facebook](https://www.facebook.com/vereino), [TikTok](https://www.tiktok.com/@vereinoorg)
