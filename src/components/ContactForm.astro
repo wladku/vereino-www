@@ -45,6 +45,23 @@ const { source = 'kontakt' } = Astro.props
       <option>inna</option>
     </select>
   </label>
+  <label for="f-skad">Skąd o nas wiesz? <span class="hint">(nieobowiązkowe)</span>
+    <select id="f-skad" name="skad" data-skad>
+      <option value="">Wybierz</option>
+      <option>Facebook</option>
+      <option>Instagram</option>
+      <option>TikTok</option>
+      <option>YouTube</option>
+      <option>wyszukiwarka (Google)</option>
+      <option>od znajomego albo z innego klubu</option>
+      <option>turniej, ulotka, plakat</option>
+      <option>rozmowa z Władkiem</option>
+      <option value="inne">inne</option>
+    </select>
+  </label>
+  <label for="f-skad-inne" data-skad-inne hidden>Skąd dokładnie?
+    <input id="f-skad-inne" name="skad_inne" type="text" maxlength="120" />
+  </label>
   <label class="check" for="f-zgoda">
     <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required />
     <span>Chcę, żeby Vereino skontaktowało się ze mną w sprawie pokazu i pilotażu. Dane z formularza przetwarzamy tylko w tym celu, zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
@@ -57,4 +74,9 @@ const { source = 'kontakt' } = Astro.props
 <script>
   // Marks when the form was shown: the handler drops submissions faster than a person can type.
   document.querySelectorAll<HTMLInputElement>('input[data-started]').forEach((el) => { el.value = String(Math.floor(Date.now() / 1000)) })
+  // "inne" reveals a short text field for the exact source.
+  document.querySelectorAll<HTMLSelectElement>('select[data-skad]').forEach((sel) => {
+    const other = sel.closest('form')?.querySelector<HTMLLabelElement>('[data-skad-inne]')
+    sel.addEventListener('change', () => { if (other) other.hidden = sel.value !== 'inne' })
+  })
 </script>

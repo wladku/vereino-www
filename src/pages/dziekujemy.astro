@@ -10,4 +10,8 @@ import Base from '../layouts/Base.astro'
       <p>W międzyczasie możesz przeczytać, <a href="/pilotaz/">jak wygląda pilotaż</a> albo <a href="/bezpieczenstwo-danych/">jak chronimy dane klubu</a>.</p>
     </div>
   </section>
+  <script is:inline>
+    // Counted in Google Analytics only when the visitor accepted statistics (otherwise gtag.js is never loaded).
+    window.addEventListener('load', function () { if (window.__vereinoGa) window.gtag('event', 'generate_lead') })
+  </script>
 </Base>

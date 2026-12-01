@@ -101,7 +101,8 @@ $data = [
     'Zawodników' => field('liczba', 20),
     'Sekcje' => field('sekcje', 40),
     'Rola' => field('rola', 20),
-    'Źródło' => field('zrodlo', 40),
+    'Skąd o nas wie' => trim(field('skad', 60) . ' ' . field('skad_inne', 120)),
+    'Strona formularza' => field('zrodlo', 40),
 ];
 $consent = field('zgoda', 5) === 'tak';
 
