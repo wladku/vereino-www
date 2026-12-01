@@ -1,0 +1,71 @@
+---
+// Google Analytics 4 only after consent (Consent Mode v2, basic): gtag.js is not loaded at all until the
+// visitor accepts statistics. The choice is kept in localStorage; "Ustawienia cookies" in the footer reopens it.
+const GA_ID = 'G-66XNYVSJD2'
+---
+<script is:inline define:vars={{ GA_ID }}>
+  window.dataLayer = window.dataLayer || []
+  function gtag() { dataLayer.push(arguments) }
+  window.gtag = gtag
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  var KEY = 'vereino-zgoda-statystyki'
+  function read() { try { return localStorage.getItem(KEY) } catch (e) { return null } }
+  function write(v) { try { localStorage.setItem(KEY, v) } catch (e) {} }
+  function loadGa() {
+    if (window.__vereinoGa) return
+    window.__vereinoGa = true
+    gtag('consent', 'update', { analytics_storage: 'granted' })
+    gtag('js', new Date())
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 60 * 60 * 24 * 60 })
+    var s = document.createElement('script')
+    s.async = true
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
+    document.head.appendChild(s)
+  }
+  function dropGaCookies() {
+    var host = location.hostname.replace(/^www\./, '')
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim()
+      if (name === '_ga' || name.indexOf('_ga_') === 0) {
+        ;['', '; domain=.' + host, '; domain=' + host].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d
+        })
+      }
+    })
+  }
+  window.vereinoZgoda = {
+    accept: function () { write('tak'); loadGa(); hide() },
+    reject: function () {
+      var was = read() === 'tak'
+      write('nie'); dropGaCookies(); hide()
+      if (was) location.reload()
+    },
+    open: function () { var b = document.getElementById('zgoda'); if (b) b.hidden = false },
+  }
+  function hide() { var b = document.getElementById('zgoda'); if (b) b.hidden = true }
+  if (read() === 'tak') loadGa()
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('zgoda')
+    if (b && !read()) b.hidden = false
+  })
+</script>
+
+<div id="zgoda" class="zgoda" role="dialog" aria-live="polite" aria-label="Zgoda na statystyki" hidden>
+  <div class="zgoda-in">
+    <p>Chcemy wiedzieć, ile osób odwiedza stronę i które treści są przydatne. Użyjemy do tego Google Analytics, ale tylko za Twoją zgodą. Szczegóły w <a href="/polityka-prywatnosci/#statystyki">polityce prywatności</a>.</p>
+    <div class="zgoda-btns">
+      <button type="button" class="btn btn-bib" onclick="vereinoZgoda.accept()">Akceptuję statystyki</button>
+      <button type="button" class="btn btn-ink" onclick="vereinoZgoda.reject()">Odrzuć</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .zgoda { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .zgoda[hidden] { display: none; }
+  .zgoda-in { max-width: 760px; margin: 0 auto; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(16, 35, 26, .25); padding: 16px 18px; display: grid; gap: 12px; }
+  .zgoda-in p { margin: 0; font: 400 16px/1.5 var(--body); }
+  .zgoda-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .zgoda-btns .btn { width: 100%; }
+  @media (max-width: 420px) { .zgoda-btns { grid-template-columns: 1fr; } }
+</style>

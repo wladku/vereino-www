@@ -7,6 +7,7 @@ import '@fontsource/ibm-plex-sans/600.css'
 import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource/jetbrains-mono/700.css'
 import '../styles/global.css'
+import CookieConsent from '../components/CookieConsent.astro'
 
 interface Props {
   title: string
@@ -89,6 +90,7 @@ const nav = [
         </div>
         <ul aria-label="Linki w stopce">
           <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+          <li><a href="/polityka-prywatnosci/#statystyki" onclick="if (window.vereinoZgoda) { vereinoZgoda.open(); return false }">Ustawienia cookies</a></li>
           <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>
           <li><a href="https://github.com/wladku/Vereino">Kod źródłowy</a></li>
           {social.map((s) => <li><a href={s.href} rel="me">{s.label}</a></li>)}
@@ -96,5 +98,6 @@ const nav = [
       </div>
     </footer>
     <div class="mobile-cta"><a class="btn btn-bib" href="/kontakt/">Umów pokaz</a></div>
+    <CookieConsent />
   </body>
 </html>
