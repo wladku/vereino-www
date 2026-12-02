@@ -8,6 +8,7 @@
 // Usage: npm run deploy            (build first: npm run build)
 //        npm run deploy -- --dry-run   lists what would be uploaded
 //        npm run deploy -- --allow-todo  publishes even with yellow placeholders left on pages
+//        npm run deploy -- --config-only uploads only the form and Slack config next to public_html, not the site
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -88,8 +89,12 @@ try {
   await client.access({ host: FTP_HOST, user: FTP_USER, password: FTP_PASSWORD, secure: true })
   const target = await findTarget(client)
   await client.cd('/')
-  await client.uploadFromDir(dist, target)
-  console.log(`Wgrano do ${target}`)
+  if (args.has('--config-only')) {
+    console.log('Tylko konfiguracja: strona bez zmian')
+  } else {
+    await client.uploadFromDir(dist, target)
+    console.log(`Wgrano do ${target}`)
+  }
   // The form's mailbox password goes next to public_html, never inside it.
   const formConfig = join(root, 'form-config.local.php')
   if (existsSync(formConfig)) {
