@@ -98,6 +98,14 @@ try {
     await client.uploadFrom(formConfig, `${parent}/vereino-form-config.php`)
     console.log(`Konfiguracja formularza wgrana obok ${target} (poza katalogiem strony)`)
   }
+  // Optional Slack webhook for new-request alerts, also next to public_html.
+  const slackConfig = join(root, 'slack.local.php')
+  if (existsSync(slackConfig)) {
+    const parent = target.includes('/') ? target.slice(0, target.lastIndexOf('/')) : '.'
+    await client.cd('/')
+    await client.uploadFrom(slackConfig, `${parent}/vereino-slack.php`)
+    console.log(`Konfiguracja Slacka wgrana obok ${target}`)
+  }
   if (process.env.FTP_ROOT_PL) {
     await client.ensureDir(process.env.FTP_ROOT_PL)
     await client.cd('/')

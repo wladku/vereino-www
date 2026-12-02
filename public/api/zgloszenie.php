@@ -9,6 +9,52 @@ declare(strict_types=1);
 const TO = 'kontakt@vereino.org';
 const MIN_SECONDS = 4;
 const CONFIG = __DIR__ . '/../../vereino-form-config.php';
+// Optional Slack incoming webhook (`return ['webhook' => 'https://hooks.slack.com/...'];`), also outside public_html.
+const SLACK_CONFIG = __DIR__ . '/../../vereino-slack.php';
+
+/** Short alert on Slack: no name, phone or e-mail, only what the team needs to know a club wrote. Never fails the form. */
+function notify_slack(array $data): void {
+    if (!is_readable(SLACK_CONFIG)) {
+        return;
+    }
+    $slack = require SLACK_CONFIG;
+    $url = is_array($slack) ? (string) ($slack['webhook'] ?? '') : '';
+    if (!str_starts_with($url, 'https://hooks.slack.com/')) {
+        return;
+    }
+    $parts = array_filter([
+        $data['Rola'] !== '' ? 'rola: ' . $data['Rola'] : '',
+        $data['Zawodników'] !== '' ? 'zawodników: ' . $data['Zawodników'] : '',
+        $data['Sekcje'] !== '' ? $data['Sekcje'] : '',
+        $data['Skąd o nas wie'] !== '' ? 'skąd: ' . $data['Skąd o nas wie'] : '',
+    ]);
+    $text = ':soccer: Nowe zgłoszenie z vereino.org: *' . $data['Klub i miejscowość'] . '*'
+        . ($parts ? ' (' . implode(', ', $parts) . ')' : '')
+        . '. Dane kontaktowe w skrzynce kontakt@vereino.org. Odpowiedz w ciągu 24 h.';
+    $context = stream_context_create(['http' => [
+        'method' => 'POST',
+        'header' => "Content-Type: application/json\r\n",
+        'content' => json_encode(['text' => $text], JSON_UNESCAPED_UNICODE),
+        'timeout' => 5,
+        'ignore_errors' => true,
+    ]]);
+    if (@file_get_contents($url, false, $context) === false) {
+        error_log('vereino form: slack notification failed');
+    }
+}
+
+/** Instant reply to the person who wrote, when they gave an e-mail. Fixed text only, nothing they typed. */
+function confirmation_body(): string {
+    $text = "Dzień dobry,\n\n"
+        . "dziękujemy za zgłoszenie klubu na vereino.org. Odezwiemy się najpóźniej następnego dnia roboczego, "
+        . "żeby umówić 20-minutowy pokaz: online albo przy kawie, jeśli jesteście blisko Krakowa.\n\n"
+        . "Możesz też od razu odpowiedzieć na tę wiadomość i napisać, kiedy Ci pasuje.\n\n"
+        . "Zanim porozmawiamy: jak wygląda pilotaż i ile kosztuje Vereino, przeczytasz na https://vereino.org/pilotaz/\n\n"
+        . "Władysław Kuć\nVereino · https://vereino.org\n\n"
+        . "Ta wiadomość jest automatycznym potwierdzeniem zgłoszenia z formularza na vereino.org. "
+        . "Jeśli to nie Ty wysłałeś(-aś) zgłoszenie, zignoruj ją.\n";
+    return str_replace("\n", "\r\n", $text);
+}
 
 function field(string $name, int $max): string {
     $v = isset($_POST[$name]) ? (string) $_POST[$name] : '';
@@ -35,7 +81,7 @@ function smtp_expect($fp, int $code): void {
     }
 }
 
-function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo): void {
+function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo, string $to = TO, string $fromName = 'Formularz vereino.org'): void {
     $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
     $fp = stream_socket_client('ssl://' . $cfg['host'] . ':' . (int) $cfg['port'], $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $context);
     if ($fp === false) {
@@ -55,13 +101,13 @@ function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo):
         // A sender other than the recipient: mail from kontakt@ to kontakt@ never showed up in the inbox.
         $from = $cfg['from'] ?? 'formularz@vereino.org';
         $send('MAIL FROM:<' . $from . '>', 250);
-        $send('RCPT TO:<' . TO . '>', 250);
+        $send('RCPT TO:<' . $to . '>', 250);
         $send('DATA', 354);
 
         $headers = [
             'Date: ' . date('r'),
-            'From: =?UTF-8?B?' . base64_encode('Formularz vereino.org') . '?= <' . $from . '>',
-            'To: <' . TO . '>',
+            'From: =?UTF-8?B?' . base64_encode($fromName) . '?= <' . $from . '>',
+            'To: <' . $to . '>',
             'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
             'Message-ID: <' . bin2hex(random_bytes(12)) . '@vereino.org>',
             'MIME-Version: 1.0',
@@ -129,6 +175,16 @@ try {
     // The message never contains the password; it goes to the hosting's PHP error log.
     error_log('vereino form: ' . $e->getMessage());
     back('/kontakt/?blad=2');
+}
+
+// The request is safely in the mailbox; what follows only speeds up the answer and never fails the form.
+notify_slack($data);
+if ($replyTo !== null) {
+    try {
+        smtp_send($cfg, 'Dziękujemy za zgłoszenie · Vereino', confirmation_body(), TO, $replyTo, 'Vereino');
+    } catch (Throwable $e) {
+        error_log('vereino form: confirmation failed: ' . $e->getMessage());
+    }
 }
 
 back('/dziekujemy/');
