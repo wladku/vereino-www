@@ -17,7 +17,7 @@ const faq = [
   ['Czy trener musi pisać konspekty?', 'Nie, to opcja. Przydaje się klubom w certyfikacji PZPN: konspekt można podpiąć pod cały cykl treningów.'],
   ['Czy Vereino jest połączone z systemem PZPN?', 'Nie. Vereino przygotowuje plik z harmonogramem i obecnościami, z którego przepisuje się dane do systemu akademii PZPN.'],
   ['Co, jeśli znikniecie?', 'Kod Vereino jest otwarty i publiczny, a klub może w każdej chwili pobrać swoje dane. Nie jesteście zakładnikami.'],
-  ['Ile to kosztuje po okresie bez opłat?', 'Z VAT, miesięcznie: 49 zł do 60 zawodników, 90 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczymy aktywnych zawodników, bez rodziców i trenerów. Ponad 400 zawodników: wycenimy razem.'],
+  ['Ile to kosztuje po okresie bez opłat?', 'Z VAT, miesięcznie: 49 zł do 60 zawodników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczymy aktywnych zawodników, bez rodziców i trenerów. Ponad 400 zawodników: wycenimy razem.'],
 ]
 // For search engines and AI assistants: what Vereino is, what it costs, and the FAQ below as structured data.
 const jsonLd = [
@@ -36,7 +36,8 @@ const jsonLd = [
     offers: [
       { '@type': 'Offer', name: 'Pilotaż', price: '0', priceCurrency: 'PLN', description: 'Pierwsze 3 miesiące bez opłat.' },
       { '@type': 'Offer', name: 'Klub do 60 zawodników', price: '49', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
-      { '@type': 'Offer', name: 'Klub do 150 zawodników', price: '90', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 100 zawodników', price: '90', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 150 zawodników', price: '119', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
       { '@type': 'Offer', name: 'Klub do 250 zawodników', price: '169', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
       { '@type': 'Offer', name: 'Klub do 400 zawodników', price: '239', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
     ],
@@ -162,8 +163,8 @@ const jsonLd = [
       <div class="price">
         <div><span class="eyebrow">Pierwsze 3 miesiące</span><span class="amount">0 zł</span><span class="per">od uruchomienia w klubie</span></div>
         <div><span class="eyebrow">Do 60 zawodników</span><span class="amount">49 zł</span><span class="per">miesięcznie, z VAT</span></div>
-        <div><span class="eyebrow">Do 150 zawodników</span><span class="amount">90 zł</span><span class="per">miesięcznie, z VAT</span></div>
-        <a class="price-link" href="/pilotaz/#cennik"><span class="eyebrow">151–400 zawodników</span><span class="amount">od 169 zł</span><span class="per">169 zł do 250, 239 zł do 400 →</span></a>
+        <div><span class="eyebrow">Do 100 zawodników</span><span class="amount">90 zł</span><span class="per">miesięcznie, z VAT</span></div>
+        <a class="price-link" href="/pilotaz/#cennik"><span class="eyebrow">101–400 zawodników</span><span class="amount">od 119 zł</span><span class="per">119 zł do 150, 169 zł do 250, 239 zł do 400 →</span></a>
       </div>
       <p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 zawodników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p>
     </div>
