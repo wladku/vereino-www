@@ -204,16 +204,14 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   </section>
 
   <section class="band band-white" id="cala-aplikacja">
-    <div class="wrap part">
-      <figure class="clip">
+    <div class="wrap stack" style="gap:18px;max-width:960px">
+      <span class="eyebrow">Cała aplikacja</span>
+      <h2>90 sekund przez całą aplikację</h2>
+      <p class="lead">Kalendarz rodziny, obecności, potwierdzenie z e-maila, wspólne dojazdy, wyciąg z banku, gotówka od trenera, stroje, Orlik z rezerwacjami, konspekty i strona klubu z zapisami. Szczegóły dla każdej roli niżej.</p>
+      <figure class="clip clip-wide">
         <video controls playsinline preload="none" poster="/pokaz/r00.jpg" src="/pokaz/r00.mp4" data-clip="r00"></video>
-        <figcaption>Ekrany: fikcyjny klub demonstracyjny.</figcaption>
+        <figcaption>Ekrany: fikcyjny klub demonstracyjny. Na telefonie obróć ekran albo włącz pełny ekran.</figcaption>
       </figure>
-      <div class="stack" style="gap:14px">
-        <span class="eyebrow">Cała aplikacja</span>
-        <h2>90 sekund przez całą aplikację</h2>
-        <p class="lead">Kalendarz rodziny, obecności, potwierdzenie z e-maila, wspólne dojazdy, wyciąg z banku, gotówka od trenera, stroje, Orlik z rezerwacjami, konspekty i strona klubu z zapisami. Szczegóły dla każdej roli niżej.</p>
-      </div>
     </div>
   </section>
 
@@ -319,6 +317,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   .clip { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .clip video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 18px; display: block; }
   .clip .shot { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line, #ddd); display: block; }
+  .clip-wide video { aspect-ratio: 16 / 9; border-radius: 12px; }
   .clip figcaption { font-size: 13px; color: var(--muted); }
   .mini { font-size: 20px; margin-top: 6px; }
   .feat { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; }
@@ -333,6 +332,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   @media (max-width: 720px) {
     .part { grid-template-columns: minmax(0, 1fr); }
     .clip { max-width: 360px; margin-inline: auto; width: 100%; }
+    .clip-wide { max-width: none; }
   }
 </style>
 
