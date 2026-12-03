@@ -6,13 +6,18 @@ import Base from '../layouts/Base.astro'
     <div class="wrap stack prose">
       <span class="eyebrow">Zgłoszenie wysłane</span>
       <h1>Dziękujemy</h1>
-      <p class="lead">Odezwiemy się najpóźniej następnego dnia roboczego, żeby ustalić termin pokazu.</p>
+      <p class="lead" data-kontakt>Odezwiemy się najpóźniej następnego dnia roboczego, żeby ustalić termin pokazu.</p>
+      <p class="lead" data-pilotaz hidden>Sprawdzimy zgłoszenie i odezwiemy się najpóźniej następnego dnia roboczego. Po potwierdzeniu zakładamy Wasz klub testowy, a trener dostaje zaproszenie e-mailem.</p>
       <p>Jeśli podałeś(-aś) e-mail, wysłaliśmy na niego potwierdzenie. Możesz po prostu na nie odpowiedzieć i napisać, kiedy Ci pasuje.</p>
       <p>W międzyczasie możesz przeczytać, <a href="/pilotaz/">jak wygląda pilotaż</a> albo <a href="/bezpieczenstwo-danych/">jak chronimy dane klubu</a>.</p>
     </div>
   </section>
   <script is:inline>
     // Counted in Google Analytics only when the visitor accepted statistics (otherwise gtag.js is never loaded).
+    if (new URLSearchParams(location.search).has('pilotaz')) {
+      document.querySelector('[data-kontakt]').hidden = true
+      document.querySelector('[data-pilotaz]').hidden = false
+    }
     window.addEventListener('load', function () { if (window.__vereinoGa) window.gtag('event', 'generate_lead') })
   </script>
 </Base>

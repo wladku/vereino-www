@@ -56,6 +56,74 @@ function confirmation_body(): string {
     return str_replace("\n", "\r\n", $text);
 }
 
+/** Instant reply to the coach after a pilot request. Fixed text only, nothing they typed. */
+function pilot_confirmation_body(): string {
+    $text = "Dzień dobry,\n\n"
+        . "dziękujemy za zgłoszenie klubu do pilotażu Vereino. Sprawdzimy zgłoszenie i najpóźniej następnego dnia roboczego "
+        . "napiszemy albo zadzwonimy. Po potwierdzeniu zakładamy klub testowy z nazwą, herbem i grupami Waszego klubu "
+        . "na przykładowych danych, a na ten adres przychodzi zaproszenie z instrukcją pierwszych kroków.\n\n"
+        . "Jak wygląda pilotaż i ile kosztuje Vereino: https://vereino.org/pilotaz/\n\n"
+        . "Władysław Kuć\nVereino · https://vereino.org\n\n"
+        . "Ta wiadomość jest automatycznym potwierdzeniem zgłoszenia z formularza na vereino.org. "
+        . "Jeśli to nie Ty wysłałeś(-aś) zgłoszenie, zignoruj ją albo odpisz, a usuniemy dane.\n";
+    return str_replace("\n", "\r\n", $text);
+}
+
+/**
+ * Pilot request from /pokaz: e-mail to kontakt@ with the ready line for the pilot setup.
+ * Nothing is set up automatically: Władek reads the request and pastes the line into Claude himself.
+ */
+function handle_pilot(): void {
+    $data = [
+        'Klub' => field('klub', 160),
+        'Miejscowość' => field('miejscowosc', 80),
+        'Strona klubu' => field('strona', 200),
+        'Pierwsza drużyna' => field('druzyna', 120),
+        'Trener' => field('trener', 120),
+        'E-mail trenera' => field('email', 120),
+        'Telefon' => field('telefon', 30),
+        'Strona formularza' => field('zrodlo', 40),
+    ];
+    $email = filter_var($data['E-mail trenera'], FILTER_VALIDATE_EMAIL) ? $data['E-mail trenera'] : null;
+    if ($data['Klub'] === '' || $data['Miejscowość'] === '' || $data['Strona klubu'] === '' || $data['Trener'] === ''
+        || $email === null || field('zgoda', 5) !== 'tak') {
+        back('/pokaz/?blad=1#zgloszenie');
+    }
+
+    $line = 'pilotaż: ' . $data['Klub'] . ' (' . $data['Miejscowość'] . '), ' . $data['Strona klubu']
+        . ', trener ' . $data['Trener'] . ', ' . $email . ', data urodzenia 01.01.2000'
+        . ($data['Pierwsza drużyna'] !== '' ? ', start: ' . $data['Pierwsza drużyna'] : '');
+    $body = "Zgłoszenie do pilotażu ze strony vereino.org. Nic nie zostało założone automatycznie.\n\n";
+    foreach ($data as $label => $value) {
+        $body .= $label . ': ' . ($value === '' ? '-' : $value) . "\n";
+    }
+    $body .= "Zgoda na założenie klubu testowego i zaproszenie: tak\nCzas: " . date('Y-m-d H:i') . "\n\n"
+        . "Jeśli akceptujesz, wklej w Claude:\n\n" . $line . "\n";
+    $body = str_replace("\n", "\r\n", $body);
+
+    try {
+        if (!is_readable(CONFIG)) {
+            throw new RuntimeException('form config missing');
+        }
+        $cfg = require CONFIG;
+        smtp_send($cfg, 'Pilotaż: ' . $data['Klub'], $body, $email);
+    } catch (Throwable $e) {
+        error_log('vereino form: ' . $e->getMessage());
+        back('/pokaz/?blad=2#zgloszenie');
+    }
+
+    notify_slack([
+        'Klub i miejscowość' => 'PILOTAŻ: ' . $data['Klub'] . ', ' . $data['Miejscowość'],
+        'Rola' => '', 'Zawodników' => '', 'Sekcje' => '', 'Skąd o nas wie' => '',
+    ]);
+    try {
+        smtp_send($cfg, 'Zgłoszenie do pilotażu · Vereino', pilot_confirmation_body(), TO, $email, 'Vereino');
+    } catch (Throwable $e) {
+        error_log('vereino form: confirmation failed: ' . $e->getMessage());
+    }
+    back('/dziekujemy/?pilotaz=1');
+}
+
 function field(string $name, int $max): string {
     $v = isset($_POST[$name]) ? (string) $_POST[$name] : '';
     $v = trim(preg_replace('/[\r\n\t]+/', ' ', $v) ?? '');
@@ -138,6 +206,10 @@ if (field('www', 200) !== '') {
 $started = (int) field('t', 20);
 if ($started > 0 && time() - $started < MIN_SECONDS) {
     back('/dziekujemy/');
+}
+
+if (field('typ', 20) === 'pilotaz') {
+    handle_pilot();
 }
 
 $data = [

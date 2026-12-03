@@ -1,0 +1,50 @@
+---
+// Pilot request with everything the pilot setup needs (vereino-team pilotaz/README.md, skill vereino-pilotaz):
+// club, its website, the coach who tests and their e-mail. No birth date (the demo account gets 01.01.2000) and
+// no data about children. Władek still starts every setup himself; the form only hands him the ready line.
+interface Props { source?: string }
+const { source = 'pokaz' } = Astro.props
+---
+<form class="form" method="post" action="/api/zgloszenie.php">
+  <input type="hidden" name="typ" value="pilotaz" />
+  <input type="hidden" name="zrodlo" value={source} />
+  <input type="hidden" name="t" value="" data-started />
+  <div class="hp" aria-hidden="true">
+    <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label for="p-klub">Pełna nazwa klubu
+    <input id="p-klub" name="klub" type="text" required maxlength="160" placeholder="np. UKS Orlik Zielonka" />
+  </label>
+  <label for="p-miejsce">Miejscowość
+    <input id="p-miejsce" name="miejscowosc" type="text" required maxlength="80" autocomplete="address-level2" />
+  </label>
+  <label for="p-strona">Strona klubu albo fanpage
+    <span class="hint">Z niej weźmiemy herb, kolory, sekcje i godziny zajęć. Nazwisk z niej nie przepisujemy.</span>
+    <input id="p-strona" name="strona" type="text" required maxlength="200" inputmode="url" placeholder="np. facebook.com/uksorlik" />
+  </label>
+  <label for="p-druzyna">Od której drużyny zaczynacie? <span class="hint">(nieobowiązkowe)</span>
+    <input id="p-druzyna" name="druzyna" type="text" maxlength="120" placeholder="np. Orlik młodszy, rocznik 2016" />
+  </label>
+  <label for="p-trener">Imię i nazwisko trenera, który będzie testował
+    <input id="p-trener" name="trener" type="text" required maxlength="120" autocomplete="name" />
+  </label>
+  <label for="p-email">E-mail trenera
+    <span class="hint">Na ten adres przyjdzie zaproszenie do klubu testowego.</span>
+    <input id="p-email" name="email" type="email" required maxlength="120" autocomplete="email" />
+  </label>
+  <label for="p-tel">Telefon do kontaktu <span class="hint">(nieobowiązkowe)</span>
+    <input id="p-tel" name="telefon" type="tel" maxlength="30" autocomplete="tel" />
+  </label>
+  <label class="check" for="p-zgoda">
+    <input id="p-zgoda" name="zgoda" type="checkbox" value="tak" required />
+    <span>Proszę o założenie klubu testowego na przykładowych danych i wysłanie zaproszenia na podany e-mail. Jeśli wpisuję dane innej osoby, wie o tym. Zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
+  </label>
+  <p class="hint" style="margin:0">Nie wpisuj tu danych zawodników ani dzieci. W klubie testowym wszyscy zawodnicy i rodzice są fikcyjni.</p>
+  <div class="btns">
+    <button class="btn btn-bib" type="submit">Załóżcie nam klub testowy</button>
+  </div>
+</form>
+<script>
+  // Marks when the form was shown: the handler drops submissions faster than a person can type.
+  document.querySelectorAll<HTMLInputElement>('input[data-started]').forEach((el) => { el.value = String(Math.floor(Date.now() / 1000)) })
+</script>

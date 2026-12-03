@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import ContactForm from '../components/ContactForm.astro'
+import PilotForm from '../components/PilotForm.astro'
 
 // Walkthrough for coaches and boards, sent by Władek after a conversation (vereino-team marketing/pokaz-dla-trenerow.md).
 // Not in the menu or the sitemap, noindex. Every item under „Działa dziś” is merged on the app's main branch
@@ -303,8 +303,9 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   <section class="band band-white" id="zgloszenie">
     <div class="wrap stack" style="gap:24px">
       <h2>Zgłoś klub do pilotażu</h2>
-      <p class="muted" style="max-width:60ch">Odezwę się w ciągu 1–2 dni roboczych i ustalimy termin rozmowy.</p>
-      <ContactForm source="pokaz" />
+      <p class="muted" style="max-width:60ch">Podaj dane klubu i trenera, który będzie testował. Sprawdzimy zgłoszenie, odezwiemy się najpóźniej następnego dnia roboczego, a po potwierdzeniu zakładamy klub testowy z Waszą nazwą, herbem i grupami na przykładowych danych.</p>
+      <p id="form-error" class="card" style="border-color:var(--bib);display:none;max-width:560px" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy wypełniłeś(-aś) wszystkie wymagane pola i poprawny e-mail, albo napisz na kontakt@vereino.org.</p>
+      <PilotForm source="pokaz" />
     </div>
   </section>
 </Base>
@@ -337,6 +338,10 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
 </style>
 
 <script>
+  if (new URLSearchParams(location.search).has('blad')) {
+    const el = document.getElementById('form-error')
+    if (el) el.style.display = 'block'
+  }
   // With statistics consent only (gtag exists only after consent): which clips people start.
   document.querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((v) => {
     v.addEventListener('play', () => {
