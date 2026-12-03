@@ -175,7 +175,7 @@ const roadmap = [
   { t: 'Powiadomienia push', d: 'w aplikacji zainstalowanej na telefonie, z ciszą nocną i wyborem tematów' },
   { t: 'Jedno konto rodzica w kilku klubach', d: 'dziecko w dwóch klubach, jeden wspólny kalendarz, dane klubów dalej osobno' },
 ]
-const toc = [...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
+const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
 ---
 <Base title="Vereino w 5 minut: pokaz dla klubu" description="Krótki pokaz Vereino dla trenera, rodzica, skarbnika i zarządu: filmy i pełna lista funkcji." path="/pokaz/" noindex>
   <section class="band-pitch">
@@ -203,8 +203,22 @@ const toc = [...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena'
     </div>
   </section>
 
+  <section class="band band-white" id="cala-aplikacja">
+    <div class="wrap part">
+      <figure class="clip">
+        <video controls playsinline preload="none" poster="/pokaz/r00.jpg" src="/pokaz/r00.mp4" data-clip="r00"></video>
+        <figcaption>Ekrany: fikcyjny klub demonstracyjny.</figcaption>
+      </figure>
+      <div class="stack" style="gap:14px">
+        <span class="eyebrow">Cała aplikacja</span>
+        <h2>90 sekund przez całą aplikację</h2>
+        <p class="lead">Kalendarz rodziny, obecności, potwierdzenie z e-maila, wspólne dojazdy, wyciąg z banku, gotówka od trenera, stroje, Orlik z rezerwacjami, konspekty i strona klubu z zapisami. Szczegóły dla każdej roli niżej.</p>
+      </div>
+    </div>
+  </section>
+
   {parts.map((p, i) => (
-    <section class={i % 2 === 0 ? 'band band-white' : 'band'} id={p.id}>
+    <section class={i % 2 === 1 ? 'band band-white' : 'band'} id={p.id}>
       <div class={p.video || p.image ? 'wrap part' : 'wrap part part-novideo'}>
         {p.video && (
           <figure class="clip">
