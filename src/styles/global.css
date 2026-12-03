@@ -142,6 +142,7 @@ body { padding-bottom: 76px; }
 /* Form */
 .form { display: grid; gap: 16px; max-width: 560px; }
 .form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.form label[hidden] { display: none; }
 .form .hint { font-weight: 400; color: var(--muted); font-size: 14px; }
 .form input, .form select, .form textarea { font: 400 17px/1.4 var(--body); padding: 12px 14px; min-height: 48px; border: 1px solid #b7c4ba; border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
 .form .check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-weight: 400; }

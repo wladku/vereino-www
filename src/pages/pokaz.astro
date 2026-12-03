@@ -1,0 +1,334 @@
+---
+import Base from '../layouts/Base.astro'
+import ContactForm from '../components/ContactForm.astro'
+
+// Walkthrough for coaches and boards, sent by Władek after a conversation (vereino-team marketing/pokaz-dla-trenerow.md).
+// Not in the menu or the sitemap, noindex. Every item under „Działa dziś” is merged on the app's main branch
+// (checked 2026-12-03 against merged PRs); „W drodze” lists open epics without dates.
+type Part = {
+  id: string
+  eyebrow: string
+  title: string
+  lead: string
+  video?: { src: string; poster: string; note?: string }
+  image?: { src: string; alt: string; note?: string }
+  items: { t: string; star?: boolean }[]
+}
+const parts: Part[] = [
+  {
+    id: 'trener',
+    eyebrow: 'Trener',
+    title: 'Trening prowadzisz z telefonu',
+    lead: 'Na zwykły trening rodzic nic nie klika: cisza znaczy obecność. Na mecz potwierdza jednym dotknięciem z e-maila.',
+    video: { src: '/pokaz/r08.mp4', poster: '/pokaz/r08.jpg' },
+    items: [
+      { t: 'Ekran „Dziś” z Twoimi zajęciami i liczbą zapowiedzianych osób' },
+      { t: 'Lista obecności jednym dotknięciem, podsumowanie przed zamknięciem' },
+      { t: 'Wynik meczu wpisany na telefonie' },
+      { t: 'Sparing, wyjazd albo jednorazowe wydarzenie z wpisanym miejscem' },
+      { t: 'Przesunięcie jednego treningu z serii, odwołanie zajęć z powiadomieniem rodziców' },
+      { t: 'Zgłoszenie swojej nieobecności, a koordynator wyznacza zastępstwo' },
+      { t: 'Status badań lekarskich na liście grupy: ważne, kończą się, brak' },
+      { t: 'Konspekt treningu przy zajęciach, PDF w układzie PZPN, wspólna biblioteka konspektów z ocenami', star: true },
+      { t: 'Widok „Do SZSP” dla szkółek z certyfikatem PZPN: obecności w kolejności systemu PZPN i przypomnienia o terminach', star: true },
+      { t: 'Gotówka od rodzica z numerowanym potwierdzeniem i przekazanie jej skarbnikowi', star: true },
+      { t: 'Zakładka „Transport”: kto jedzie z kim na mecz (gdy klub włączy podwózki)' },
+      { t: 'Kod QR grupy, który prowadzi nowych rodziców do formularza zapisu' },
+      { t: 'Kontakt do rodziców, którzy się na to zgodzili' },
+    ],
+  },
+  {
+    id: 'rodzic',
+    eyebrow: 'Rodzic',
+    title: 'Wszystkie dzieci i sekcje w jednym kalendarzu',
+    lead: 'Piłka, basen, taniec: rodzic widzi zajęcia wszystkich swoich dzieci w jednym miejscu i od razu wie o każdej zmianie.',
+    video: { src: '/pokaz/r05.mp4', poster: '/pokaz/r05.jpg' },
+    items: [
+      { t: 'Jeden kalendarz wszystkich dzieci ze wszystkich sekcji, widok dnia, tygodnia i miesiąca', star: true },
+      { t: 'Potwierdzenie obecności z osobistego linku w e-mailu, bez konta, hasła i instalowania', star: true },
+      { t: 'Godzina zbiórki osobno od startu, miejsce z mapą' },
+      { t: 'Powiadomienie w aplikacji albo e-mailem przy każdym przesunięciu lub odwołaniu' },
+      { t: 'Wiadomości od trenera i do trenera w aplikacji' },
+      { t: 'Należności z kodem płatnika do przelewu' },
+      { t: 'Płatność online za składki w dwóch dotknięciach, także za resztę częściowo opłaconej należności (gdy klub podłączy konto płatności)', star: true },
+      { t: 'Zamówienie stroju: rozmiar, nadruk, numer bez dublowania w grupie, śledzenie odbioru', star: true },
+      { t: 'Wspólne dojazdy na mecze: oferty miejsc i prośby, za zgodą rodziny', star: true },
+      { t: 'Przypomnienie o kończącym się badaniu lekarskim' },
+      { t: 'Zgoda na wizerunek dla każdego dziecka, z historią zmian' },
+      { t: 'Ikona klubu na ekranie telefonu, z nazwą i logo klubu' },
+    ],
+  },
+  {
+    id: 'strona-klubu',
+    eyebrow: 'Strona klubu',
+    title: 'Strona klubu bez logowania',
+    lead: 'Każdy klub dostaje publiczną stronę pod własnym adresem. Rodzic, który szuka zajęć dla dziecka, widzi sekcje, grupy, godziny i składki, a zapis wysyła prosto do koordynatora. Bez konta i bez instalowania.',
+    image: { src: '/pokaz/strona-klubu.jpg', alt: 'Publiczna strona sekcji fikcyjnego klubu Victoria na telefonie: opis akademii, grupa Kids z wiekiem, godzinami, wymaganiami, składką i zniżką dla rodzeństwa', note: 'Fikcyjny klub demonstracyjny, widok z telefonu.' },
+    items: [
+      { t: 'Własny adres klubu: nazwaklubu.vereino.org', star: true },
+      { t: 'Strona klubu i każdej sekcji z logo, kolorami i opisem' },
+      { t: 'Karty grup: wiek, kategoria PZPN, dni i godziny, miejsce, wymagania, składka i zniżka dla rodzeństwa', star: true },
+      { t: 'Najbliższe terminy zajęć widoczne przy każdej grupie' },
+      { t: 'Formularz „Zgłoś dziecko”: sprawdzenie wieku, limit miejsc, lista rezerwowa, potwierdzenie e-mailem, trening próbny', star: true },
+      { t: 'Strona wydarzeń z meczami, turniejami i obozami, osobna strona turnieju' },
+      { t: 'Obiekty klubu z publicznym grafikiem i prośbą o rezerwację online' },
+      { t: 'Publiczna biblioteka konspektów treningów' },
+      { t: 'Kontakt, regulamin i polityka prywatności w stopce' },
+      { t: 'Trener widoczny na stronie tylko za swoją zgodą, zdjęcia dzieci tylko za zgodą rodzica' },
+      { t: 'Działa na każdym telefonie, także bez JavaScriptu, i ładuje się szybko' },
+    ],
+  },
+  {
+    id: 'koordynator',
+    eyebrow: 'Koordynator sekcji',
+    title: 'Sekcje, grupy i sezon bez arkusza',
+    lead: 'Grupy, roczniki, serie zajęć i zastępstwa w jednym miejscu, także z telefonu.',
+    items: [
+      { t: 'Grupy i drużyny z historią członkostwa, kategorie wiekowe PZPN z rocznikami' },
+      { t: 'Serie zajęć z wykrywaniem kolizji' },
+      { t: 'Zastępstwo, przesunięcie i odwołanie zajęć z telefonu' },
+      { t: 'Składy na telefonie, podpowiedź dzieci z właściwego rocznika' },
+      { t: 'Przeniesienie kilkorga dzieci do innej grupy w jednym kroku, z cofnięciem' },
+      { t: 'Nowy sezon jednym krokiem: grupy, serie zajęć i składki' },
+      { t: 'Ogłoszenia do klubu, sekcji, grupy albo zajęć' },
+      { t: 'Zgłoszenia z formularza zapisu: przyjęcie, trening próbny, lista rezerwowa', star: true },
+      { t: 'Turniej klubowy prowadzony z telefonu' },
+      { t: 'Zaproszenia rodzin linkiem albo kodem QR', star: true },
+    ],
+  },
+  {
+    id: 'skarbnik',
+    eyebrow: 'Skarbnik',
+    title: 'Kto zapłacił, widać od razu',
+    lead: 'Wyciąg z banku sam dopasowuje wpłaty, a gotówka od trenera ma potwierdzenie. W podstawowej cenie.',
+    video: { src: '/pokaz/r02.mp4', poster: '/pokaz/r02.jpg', note: 'Scena z kobietą wygenerowana przez AI. Ekrany: fikcyjny klub demonstracyjny.' },
+    items: [
+      { t: 'Import wyciągu (MT940 albo CSV) z dopasowaniem wpłat po kodzie płatnika i decyzją jednym przyciskiem', star: true },
+      { t: '„Gotówka do rozliczenia”: kto trzyma pieniądze klubu, potwierdzanie przekazań od trenerów', star: true },
+      { t: 'Cenniki składek i zniżki, np. dla rodzeństwa' },
+      { t: 'Należności za okres jednym działaniem, z możliwością cofnięcia' },
+      { t: 'Automatyczne przypomnienia dla zalegających' },
+      { t: 'Wpłaty, korekty i anulowanie z podaniem powodu' },
+      { t: 'Dziecko przeniesione w trakcie miesiąca płaci jedną składkę' },
+      { t: 'Płatności online: wybór metod płatności i zwroty z poziomu należności', star: true },
+      { t: 'Osobna rola tylko do finansów, z własnym pulpitem' },
+    ],
+  },
+  {
+    id: 'zarzad',
+    eyebrow: 'Zarząd i administrator',
+    title: 'Klub w jednym miejscu',
+    lead: 'Ludzie, umowy, stroje i strona klubu. Każda rola widzi tylko to, czego potrzebuje.',
+    items: [
+      { t: 'Jedna kartoteka osoby z rodziną, rolami i zgodami, z wykrywaniem duplikatów' },
+      { t: 'Import rodzin z arkusza (CSV, XLSX) z podglądem', star: true },
+      { t: 'Umowy trenerów i miesięczny raport jednostek szkoleniowych' },
+      { t: 'Nowy trener z jednej listy kontrolnej, odchodzący przekazuje zajęcia i rozlicza gotówkę' },
+      { t: 'Zbiórka strojów: formularz, etapy i zestawienie dla dostawcy', star: true },
+      { t: 'Pulpity dla każdej roli, z ostrzeżeniami (np. sekcja bez koordynatora)' },
+      { t: 'Ustawienia strony klubu: logo, kolory, opisy sekcji i to, co widać publicznie' },
+    ],
+  },
+  {
+    id: 'obiekt',
+    eyebrow: 'Obiekt i Orlik',
+    title: 'Boisko w tym samym kalendarzu co treningi',
+    lead: 'Klub, który prowadzi Orlik albo halę, ma wynajmy, rezerwacje i raport dla gminy w tej samej aplikacji.',
+    items: [
+      { t: 'Kalendarz obiektu na osi godzin: wynajmy, zajęcia grup i rezerwacje klubu w jednym oknie', star: true },
+      { t: 'Rezerwacja online dla mieszkańców i rodziców: prośba, potwierdzenie e-mailem, decyzja administratora', star: true },
+      { t: 'Strefy, cennik, zamknięcia i godziny dostępne do rezerwacji' },
+      { t: 'Najemca dostaje e-maile o swoim wynajmie i może go odwołać linkiem' },
+      { t: 'Publiczny grafik obiektu bez danych osobowych' },
+      { t: 'Gospodarz obiektu na telefonie: dziennik, incydenty ze zdjęciami, zakazy wstępu' },
+      { t: 'Konserwacja blokuje kalendarz, przypomnienia według daty albo godzin użycia' },
+      { t: 'Raport dla gminy za okres, z eksportem', star: true },
+      { t: 'Wolna godzina zapisana przez trenera jednym dotknięciem' },
+    ],
+  },
+]
+
+const inPrice = [
+  'Wyciąg z banku i przekazanie gotówki od trenera',
+  'Rodzic bez konta i bez instalowania',
+  'Wiele sekcji w jednym klubie',
+  'Obiekt i Orlik z rezerwacjami',
+  'Strona klubu z zapisami do sekcji',
+  'Eksport wszystkich danych klubu',
+  'Otwarty kod, który może sprawdzić każdy',
+  'Bez umowy na lata i bez dopłat za moduły',
+]
+
+const data = [
+  'Dane na serwerach w Unii Europejskiej. Administratorem danych jest klub, Vereino przetwarza je na podstawie umowy powierzenia.',
+  'Dane każdego klubu są oddzielone od innych klubów, wrażliwe pola są szyfrowane.',
+  'Drugi składnik logowania dla administratorów i skarbników.',
+  'Eksport danych całego klubu w każdej chwili, eksport i anonimizacja danych osoby na wniosek RODO.',
+  'Zdjęcia dzieci publicznie tylko za zgodą rodzica.',
+  'Kod jest publiczny na GitHubie (AGPL-3.0): każdy może sprawdzić, co aplikacja robi z danymi.',
+]
+
+const roadmap = [
+  { t: 'Logowanie przez Google i Facebooka', d: 'kod jest gotowy; włączamy po skonfigurowaniu aplikacji Vereino w Google i na Facebooku' },
+  { t: 'Dyżury rodziców', d: 'zapisy na bufet, stolik sędziowski czy rozstawienie boiska przy meczach i turniejach, z przypomnieniami' },
+  { t: 'Turnieje i obozy otwarte', d: 'zapisy drużyn i zawodników spoza klubu przez stronę klubu, bez konta' },
+  { t: 'Powiadomienia push', d: 'w aplikacji zainstalowanej na telefonie, z ciszą nocną i wyborem tematów' },
+  { t: 'Jedno konto rodzica w kilku klubach', d: 'dziecko w dwóch klubach, jeden wspólny kalendarz, dane klubów dalej osobno' },
+]
+const toc = [...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
+---
+<Base title="Vereino w 5 minut: pokaz dla klubu" description="Krótki pokaz Vereino dla trenera, rodzica, skarbnika i zarządu: filmy i pełna lista funkcji." path="/pokaz/" noindex>
+  <section class="band-pitch">
+    <div class="wrap stack" style="padding-block:clamp(40px,6vw,72px);gap:18px">
+      <span class="eyebrow">Pokaz dla klubu</span>
+      <h1>Vereino w 5 minut</h1>
+      <p class="lead" style="color:var(--on-pitch)">Krótkie filmy i pełna lista tego, co działa w aplikacji dziś: dla trenera, rodzica, koordynatora, skarbnika i zarządu, a do tego publiczna strona klubu. Na ekranach fikcyjny klub demonstracyjny.</p>
+      <nav class="toc" aria-label="Części pokazu">
+        {toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="band" id="kim-jestem">
+    <div class="wrap part">
+      <figure class="clip">
+        <video controls playsinline preload="none" poster="/pokaz/r01.jpg" src="/pokaz/r01.mp4" data-clip="r01"></video>
+      </figure>
+      <div class="stack" style="gap:14px">
+        <span class="eyebrow">Na początek</span>
+        <h2>Kim jestem i dlaczego robię Vereino</h2>
+        <p class="lead">Jestem wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino robię razem z klubami, które biorą udział w pilotażu.</p>
+        <p class="muted">Władysław Kuć</p>
+      </div>
+    </div>
+  </section>
+
+  {parts.map((p, i) => (
+    <section class={i % 2 === 0 ? 'band band-white' : 'band'} id={p.id}>
+      <div class={p.video || p.image ? 'wrap part' : 'wrap part part-novideo'}>
+        {p.video && (
+          <figure class="clip">
+            <video controls playsinline preload="none" poster={p.video.poster} src={p.video.src} data-clip={p.id}></video>
+            {p.video.note && <figcaption>{p.video.note}</figcaption>}
+          </figure>
+        )}
+        {p.image && (
+          <figure class="clip">
+            <img class="shot" src={p.image.src} alt={p.image.alt} width="600" height="1185" loading="lazy" decoding="async" />
+            {p.image.note && <figcaption>{p.image.note}</figcaption>}
+          </figure>
+        )}
+        <div class="stack" style="gap:14px">
+          <span class="eyebrow">{p.eyebrow}</span>
+          <h2>{p.title}</h2>
+          <p class="lead">{p.lead}</p>
+          <h3 class="mini">Działa dziś</h3>
+          <ul class="feat">
+            {p.items.map((it) => <li class={it.star ? 'star' : undefined}>{it.t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="band band-white" id="cena">
+    <div class="wrap part">
+      <figure class="clip">
+        <video controls playsinline preload="none" poster="/pokaz/r03.jpg" src="/pokaz/r03.mp4" data-clip="r03"></video>
+      </figure>
+      <div class="stack" style="gap:14px">
+        <span class="eyebrow">Cena</span>
+        <h2>Ile to kosztuje</h2>
+        <ul class="feat plain">
+          <li><strong>0 zł przez 3 miesiące</strong> od uruchomienia w klubie.</li>
+          <li>Potem miesięcznie z VAT: <strong>49 zł</strong> do 60 zawodników, <strong>90 zł</strong> do 100, <strong>119 zł</strong> do 150, <strong>169 zł</strong> do 250 i <strong>239 zł</strong> do 400. Ponad 400: wycenimy razem.</li>
+          <li>To <strong>cena pilotażowa, gwarantowana przez rok</strong>. Liczymy aktywnych zawodników, bez rodziców i trenerów.</li>
+        </ul>
+        <h3 class="mini">W cenie, bez dopłat</h3>
+        <ul class="feat">
+          {inPrice.map((t) => <li class="star">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="dane">
+    <div class="wrap stack" style="gap:14px;max-width:760px">
+      <span class="eyebrow">Dane i bezpieczeństwo</span>
+      <h2>Dane są klubu</h2>
+      <ul class="feat">
+        {data.map((t) => <li>{t}</li>)}
+      </ul>
+      <p><a href="/bezpieczenstwo-danych/">Więcej o danych i RODO</a></p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="w-drodze">
+    <div class="wrap stack" style="gap:14px;max-width:760px">
+      <span class="eyebrow">W drodze</span>
+      <h2>Co budujemy teraz</h2>
+      <p class="muted">Najbliższe wersje. Bez dat: kolejność ustalamy z klubami z pilotażu, a to, co zgłosicie, trafia do planu prac.</p>
+      <ul class="road">
+        {roadmap.map((r) => <li><span class="status status-plan">w drodze</span><div><strong>{r.t}</strong><span class="muted">{r.d}</span></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="zaproszenie">
+    <div class="wrap part">
+      <figure class="clip">
+        <video controls playsinline preload="none" poster="/pokaz/r11.jpg" src="/pokaz/r11.mp4" data-clip="r11"></video>
+      </figure>
+      <div class="stack" style="gap:14px">
+        <span class="eyebrow">Pilotaż</span>
+        <h2>Sprawdźcie Vereino na swoim klubie</h2>
+        <p class="lead">Zakładamy Wasz klub na przykładowych danych w 1–2 dni. Zaczynacie od jednej drużyny.</p>
+        <div class="btns"><a class="btn btn-bib" href="#zgloszenie">Chcę pilotaż</a><a class="btn btn-ghost" href="/pilotaz/">Jak wygląda pilotaż</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="zgloszenie">
+    <div class="wrap stack" style="gap:24px">
+      <h2>Zgłoś klub do pilotażu</h2>
+      <p class="muted" style="max-width:60ch">Odezwę się w ciągu 1–2 dni roboczych i ustalimy termin rozmowy.</p>
+      <ContactForm source="pokaz" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { color: var(--on-pitch); border: 1px solid currentColor; border-radius: 99px; padding: 6px 12px; font-size: 14px; text-decoration: none; }
+  .part { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); align-items: start; }
+  .part-novideo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .clip { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .clip video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 18px; display: block; }
+  .clip .shot { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line, #ddd); display: block; }
+  .clip figcaption { font-size: 13px; color: var(--muted); }
+  .mini { font-size: 20px; margin-top: 6px; }
+  .feat { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; }
+  .feat li { padding-left: 26px; position: relative; }
+  .feat li::before { content: '✓'; position: absolute; left: 0; color: var(--pitch); font-weight: 700; }
+  .feat li.star::before { content: '★'; color: var(--bib, #f5b800); }
+  .feat.plain li::before { content: '•'; }
+  .road { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .road li { display: flex; gap: 12px; align-items: flex-start; }
+  .road li div { display: flex; flex-direction: column; gap: 2px; }
+  .road .status { white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  @media (max-width: 720px) {
+    .part { grid-template-columns: minmax(0, 1fr); }
+    .clip { max-width: 360px; margin-inline: auto; width: 100%; }
+  }
+</style>
+
+<script>
+  // With statistics consent only (gtag exists only after consent): which clips people start.
+  document.querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((v) => {
+    v.addEventListener('play', () => {
+      document.querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((o) => { if (o !== v) o.pause() })
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void }
+      w.gtag?.('event', 'video_start', { video_title: v.dataset.clip, page_location: location.href })
+    }, { once: false })
+  })
+</script>
