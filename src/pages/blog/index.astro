@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import NewsletterForm from '../../components/NewsletterForm.astro'
+import { getPublishedPosts, SERIES } from '../../lib/posts'
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const posts = await getPublishedPosts()
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
 ---
 <Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników klubów i stowarzyszeń sportowych: obecności, składki, kontakt z rodzicami." path="/blog/">
@@ -12,6 +12,7 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', ye
       <span class="eyebrow">Poradniki</span>
       <h1>Dla trenerów, koordynatorów i skarbników</h1>
       <p class="lead muted">Krótko i praktycznie, z tego, co usłyszeliśmy w klubach.</p>
+      <p>Seria <a href={SERIES.path}>„{SERIES.name}”</a>: co dwa tygodnie jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach.</p>
       <div class="post-list">
         {posts.map((p) => (
           <a href={`/blog/${p.id}/`}>
