@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'
+import NewsletterForm from '../../components/NewsletterForm.astro'
+---
+<Base title="Newsletter „Postępy bez zgadywania” · Vereino" description="Jak oceniać postępy dzieci w klubie i szkole sportowej: nowy odcinek zwykle co dwa tygodnie i wzory do wydruku po zapisie na newsletter." path="/newsletter/">
+  <section class="band">
+    <div class="wrap stack prose">
+      <span class="eyebrow">Newsletter</span>
+      <h1>Postępy bez zgadywania</h1>
+      <p class="lead">Rodzic pyta „jak mu idzie?”, a trener odpowiada „dobrze”. Ta seria jest o tym, jak odpowiadać konkretniej: modele oceny z kilku krajów, karta postępu, kwestionariusz przy zapisie, rozmowa z rodzicem na koniec sezonu.</p>
+      <p>Zapisani dostają każdy nowy odcinek e-mailem i wzory do wydruku, bez aplikacji i bez zakładania konta. Bez spamu: jeden e-mail na odcinek, wypis jednym kliknięciem.</p>
+      <p id="nl-error-1" class="card" style="border-color:var(--bib);display:none" role="alert">Wpisz poprawny adres e-mail i zaznacz zgodę na newsletter.</p>
+      <p id="nl-error-2" class="card" style="border-color:var(--bib);display:none" role="alert">Nie udało się wysłać e-maila z potwierdzeniem. Spróbuj za chwilę albo napisz na kontakt@vereino.org.</p>
+      <NewsletterForm source="/newsletter/" title="Zapisz się" lead="Wystarczy e-mail. Rola i dyscyplina pomagają nam dobrać tematy." />
+    </div>
+  </section>
+  <script>
+    const blad = new URLSearchParams(location.search).get('blad')
+    const el = document.getElementById(blad === '2' ? 'nl-error-2' : 'nl-error-1')
+    if (blad && el) el.style.display = 'block'
+  </script>
+</Base>

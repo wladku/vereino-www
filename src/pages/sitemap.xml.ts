@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 
 // lastmod: posts use their date, pages the day of the build (they change with almost every deploy).
-const pages = ['/', '/o-vereino/', '/pilotaz/', '/bezpieczenstwo-danych/', '/kontakt/', '/blog/', '/polityka-prywatnosci/']
+const pages = ['/', '/o-vereino/', '/pilotaz/', '/bezpieczenstwo-danych/', '/kontakt/', '/blog/', '/newsletter/', '/polityka-prywatnosci/']
 
 export const GET: APIRoute = async ({ site }) => {
   const today = new Date().toISOString().slice(0, 10)

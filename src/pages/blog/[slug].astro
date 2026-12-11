@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import NewsletterForm from '../../components/NewsletterForm.astro'
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog')
@@ -31,11 +32,21 @@ const jsonLd = [{
       <span class="muted mono" style="display:block;font-size:13px"><time datetime={iso}>{fmt.format(post.data.date)}</time> · Władysław Kuć, wiceprezes klubu z akademią piłkarską</span>
       <h1 style="font-size:clamp(38px,5.5vw,64px)">{post.data.title}</h1>
       <Content />
+      {post.data.seria === 'postepy' && (
+        <div style="margin-top:2.5em">
+          <NewsletterForm source={`/blog/${post.id}/`} title="Dostawaj kolejne odcinki „Postępów bez zgadywania”" lead="Jeden e-mail na odcinek, zwykle co dwa tygodnie. Po potwierdzeniu zapisu dostajesz wzory do wydruku z tej serii." />
+        </div>
+      )}
       <div class="card" style="margin-top:2.5em;border:2px solid var(--ink)">
         <strong>Chcesz zobaczyć, jak to wygląda w Vereino?</strong>
         <p class="muted">20 minut online, na przykładzie klubu podobnego do Twojego.</p>
         <div class="btns"><a class="btn btn-bib" href="/kontakt/">Umów pokaz</a></div>
       </div>
+      {post.data.seria !== 'postepy' && (
+        <div style="margin-top:2.5em">
+          <NewsletterForm source={`/blog/${post.id}/`} />
+        </div>
+      )}
     </div>
   </article>
 </Base>
