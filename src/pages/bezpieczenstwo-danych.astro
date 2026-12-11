@@ -21,7 +21,7 @@ import Base from '../layouts/Base.astro'
       <h2>Co zapisujemy, a czego nie</h2>
       <ul>
         <li><strong>Badania lekarskie:</strong> tylko datę ważności. Żadnych skanów ani wyników.</li>
-        <li><strong>Zdjęcia dzieci:</strong> tylko za zgodą opiekuna zapisaną w aplikacji.</li>
+        <li><strong>Zdjęcia dzieci:</strong> tylko za zgodą opiekuna zapisaną w aplikacji. Zgodę sprawdzamy przy każdym wyświetleniu, więc po jej wycofaniu zdjęcie znika ze strony klubu. Ze zdjęć usuwamy lokalizację GPS i inne ukryte dane z aparatu, zanim trafią na serwer.</li>
         <li><strong>Kontakty opiekunów:</strong> trener widzi telefon i e-mail tylko tych opiekunów, którzy się na to zgodzili, a klub zapisuje każde otwarcie tej listy.</li>
         <li><strong>Kto widzi kogo:</strong> rodzic widzi swoje dzieci, trener swoje grupy, skarbnik płatności. Kto jeszcze jest powołany na mecz, rodzic widzi tylko za zgodą pozostałych opiekunów.</li>
       </ul>
@@ -34,9 +34,18 @@ import Base from '../layouts/Base.astro'
       </ul>
 
       <h2>Logowanie</h2>
-      <p>Hasłem albo kontem Google lub Facebook. Rodzic może też potwierdzić obecność z osobistego linku w e-mailu, bez logowania.</p>
+      <p>Hasłem albo kontem Google. Logowanie kontem Facebook przygotowujemy. Rodzic może też potwierdzić obecność z osobistego linku w e-mailu, bez logowania.</p>
 
-      <h2>Otwarty kod</h2>
+      <h2>Spisane zasady, nie obietnice</h2>
+      <p>Zanim do aplikacji trafią prawdziwe dane, mamy na piśmie, co robimy z danymi i dlaczego:</p>
+      <ul>
+        <li><strong>Rejestr czynności przetwarzania:</strong> 22 czynności, od listy obecności po zdjęcia z wydarzeń, każda z podstawą prawną i miejscem w aplikacji, które ją realizuje.</li>
+        <li><strong>Ocena skutków dla ochrony danych (DPIA):</strong> 17 ryzyk dla dzieci, rodziców i trenerów, przy każdym zabezpieczenie i ocena, co jeszcze zostaje do zrobienia.</li>
+        <li><strong>Harmonogram przechowywania:</strong> 30 zasad, jak długo trzymamy każdy rodzaj danych i kiedy je usuwamy albo anonimizujemy.</li>
+      </ul>
+      <p>Dokumenty przegląda prawnik. Klub, który przechodzi z pilotażu do pracy na prawdziwych danych, dostaje razem z umową powierzenia opis zabezpieczeń i listę firm, które pomagają nam przetwarzać dane.</p>
+
+      <h2>Kod do wglądu</h2>
       <p>Kod Vereino jest publiczny na <a href="https://github.com/wladku/Vereino">GitHubie</a>. Każdy może sprawdzić, co aplikacja robi z danymi, a klub może ją uruchomić na własnym serwerze.</p>
 
       <h2>Pytania</h2>
