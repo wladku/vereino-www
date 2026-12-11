@@ -78,6 +78,7 @@ function handle_pilot(): void {
         'Klub' => field('klub', 160),
         'Miejscowość' => field('miejscowosc', 80),
         'Strona klubu' => field('strona', 200),
+        'Sekcje i roczniki' => field('sekcje', 300),
         'Pierwsza drużyna' => field('druzyna', 120),
         'Trener' => field('trener', 120),
         'E-mail trenera' => field('email', 120),
@@ -85,12 +86,14 @@ function handle_pilot(): void {
         'Strona formularza' => field('zrodlo', 40),
     ];
     $email = filter_var($data['E-mail trenera'], FILTER_VALIDATE_EMAIL) ? $data['E-mail trenera'] : null;
-    if ($data['Klub'] === '' || $data['Miejscowość'] === '' || $data['Strona klubu'] === '' || $data['Trener'] === ''
+    $noSource = $data['Strona klubu'] === '' && $data['Sekcje i roczniki'] === '';
+    if ($data['Klub'] === '' || $data['Miejscowość'] === '' || $noSource || $data['Trener'] === ''
         || $email === null || field('zgoda', 5) !== 'tak') {
         back('/pokaz/?blad=1#zgloszenie');
     }
 
-    $line = 'pilotaż: ' . $data['Klub'] . ' (' . $data['Miejscowość'] . '), ' . $data['Strona klubu']
+    $source = $data['Strona klubu'] !== '' ? $data['Strona klubu'] : 'bez strony, sekcje: ' . $data['Sekcje i roczniki'];
+    $line = 'pilotaż: ' . $data['Klub'] . ' (' . $data['Miejscowość'] . '), ' . $source
         . ', trener ' . $data['Trener'] . ', ' . $email . ', data urodzenia 01.01.2000'
         . ($data['Pierwsza drużyna'] !== '' ? ', start: ' . $data['Pierwsza drużyna'] : '');
     $body = "Zgłoszenie do pilotażu ze strony vereino.org. Nic nie zostało założone automatycznie.\n\n";

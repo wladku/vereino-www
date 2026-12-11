@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'
 import PilotForm from '../components/PilotForm.astro'
 
 // Walkthrough for coaches and boards, sent by Władek after a conversation (vereino-team marketing/pokaz-dla-trenerow.md).
-// Not in the menu or the sitemap, noindex. Every item under „Działa dziś” is merged on the app's main branch
+// The site's main call to action since 2026-12-11 ("Zobacz demo"): in the menu and the sitemap, indexed. Every item under „Działa dziś” is merged on the app's main branch
 // (checked 2026-12-03 against merged PRs); „W drodze” lists open epics without dates.
 type Part = {
   id: string
@@ -178,10 +178,10 @@ const roadmap = [
 ]
 const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
 ---
-<Base title="Vereino w 5 minut: pokaz dla klubu" description="Krótki pokaz Vereino dla trenera, rodzica, skarbnika i zarządu: filmy i pełna lista funkcji." path="/pokaz/" noindex>
+<Base title="Demo Vereino: aplikacja dla klubu w 5 minut" description="Krótkie filmy i pełna lista tego, co działa w Vereino dziś: dla trenera, rodzica, skarbnika i zarządu. Załóż klub testowy na przykładowych danych." path="/pokaz/">
   <section class="band-pitch">
     <div class="wrap stack" style="padding-block:clamp(40px,6vw,72px);gap:18px">
-      <span class="eyebrow">Pokaz dla klubu</span>
+      <span class="eyebrow">Demo</span>
       <h1>Vereino w 5 minut</h1>
       <p class="lead" style="color:var(--on-pitch)">Krótkie filmy i pełna lista tego, co działa w aplikacji dziś: dla trenera, rodzica, koordynatora, skarbnika i zarządu, a do tego publiczna strona klubu. Na ekranach fikcyjny klub demonstracyjny.</p>
       <nav class="toc" aria-label="Części pokazu">
@@ -296,16 +296,16 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
         <span class="eyebrow">Pilotaż</span>
         <h2>Sprawdźcie Vereino na swoim klubie</h2>
         <p class="lead">Zakładamy Wasz klub na przykładowych danych w 1–2 dni. Zaczynacie od jednej drużyny.</p>
-        <div class="btns"><a class="btn btn-bib" href="#zgloszenie">Chcę pilotaż</a><a class="btn btn-ghost" href="/pilotaz/">Jak wygląda pilotaż</a></div>
+        <div class="btns"><a class="btn btn-bib" href="#zgloszenie" data-cta="klub_testowy_demo">Załóż klub testowy</a><a class="btn btn-ghost" href="/pilotaz/">Jak wygląda pilotaż</a></div>
       </div>
     </div>
   </section>
 
   <section class="band band-white" id="zgloszenie">
     <div class="wrap stack" style="gap:24px">
-      <h2>Zgłoś klub do pilotażu</h2>
-      <p class="muted" style="max-width:60ch">Podaj dane klubu i trenera, który będzie testował. Sprawdzimy zgłoszenie, odezwiemy się najpóźniej następnego dnia roboczego, a po potwierdzeniu zakładamy klub testowy z Waszą nazwą, herbem i grupami na przykładowych danych.</p>
-      <p id="form-error" class="card" style="border-color:var(--bib);display:none;max-width:560px" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy wypełniłeś(-aś) wszystkie wymagane pola i poprawny e-mail, albo napisz na kontakt@vereino.org.</p>
+      <h2>Załóż klub testowy</h2>
+      <p class="muted" style="max-width:60ch">Podaj dane klubu i trenera, który będzie testował. Nie macie strony? Wystarczy, że opiszecie sekcje i roczniki. Sprawdzimy zgłoszenie, odezwiemy się najpóźniej następnego dnia roboczego, a po potwierdzeniu zakładamy klub testowy z Waszą nazwą, herbem i grupami na przykładowych danych.</p>
+      <p id="form-error" class="card" style="border-color:var(--bib);display:none;max-width:560px" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy wypełniłeś(-aś) wszystkie wymagane pola, stronę klubu albo opis sekcji i poprawny e-mail, albo napisz na kontakt@vereino.org.</p>
       <PilotForm source="pokaz" />
     </div>
   </section>
