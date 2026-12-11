@@ -9,6 +9,7 @@
 //        npm run deploy -- --dry-run   lists what would be uploaded
 //        npm run deploy -- --allow-todo  publishes even with yellow placeholders left on pages
 //        npm run deploy -- --config-only uploads only the form and Slack config next to public_html, not the site
+//        npm run deploy -- --no-indexnow  skips telling Bing and others about the pages (IndexNow) after the upload
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -19,6 +20,10 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
 const args = new Set(process.argv.slice(2))
 const dryRun = args.has('--dry-run')
+// IndexNow (https://www.indexnow.org): after an upload we send the sitemap URLs to Bing and the other engines that
+// share it (Bing feeds ChatGPT search and Copilot). The key is public by design: public/<key>.txt holds it, so the
+// engines can check the request comes from the owner of vereino.org. A new key needs only a new file and this line.
+const INDEXNOW_KEY = 'fe06418f18f8d25384696d912bc22bc1'
 
 async function files(dir) {
   const out = []
@@ -40,6 +45,16 @@ const pages = all.filter((f) => f.endsWith('.html'))
 const withTodo = []
 for (const page of pages) {
   if ((await readFile(page, 'utf8')).includes('class="todo"')) withTodo.push(relative(dist, page))
+}
+// Pages built with PUBLISH_NOW show posts before their date (test only, src/lib/posts.ts): never upload them.
+const withPublishNow = []
+for (const page of pages) {
+  if ((await readFile(page, 'utf8')).includes('name="vereino-publish-now"')) withPublishNow.push(relative(dist, page))
+}
+if (withPublishNow.length) {
+  console.error(`dist/ zbudowano z PUBLISH_NOW (test przyszłych wpisów), np. ${withPublishNow[0]}.`)
+  console.error('Zbuduj jeszcze raz bez tej zmiennej: npm run build')
+  process.exit(1)
 }
 if (withTodo.length && !args.has('--allow-todo')) {
   console.error('Na stronach zostały żółte miejsca do uzupełnienia (class="todo"):')
@@ -85,6 +100,7 @@ async function findTarget(client) {
 }
 
 const client = new Client(30_000)
+let siteUploaded = false
 try {
   await client.access({ host: FTP_HOST, user: FTP_USER, password: FTP_PASSWORD, secure: true })
   const target = await findTarget(client)
@@ -93,6 +109,7 @@ try {
     console.log('Tylko konfiguracja: strona bez zmian')
   } else {
     await client.uploadFromDir(dist, target)
+    siteUploaded = true
     console.log(`Wgrano do ${target}`)
   }
   // The form's mailbox password goes next to public_html, never inside it.
@@ -120,3 +137,32 @@ try {
 } finally {
   client.close()
 }
+
+// Runs only after the whole upload above went through; a failure here only warns, the site is already live.
+async function pingIndexNow() {
+  const site = 'https://vereino.org'
+  if (!existsSync(join(dist, `${INDEXNOW_KEY}.txt`))) {
+    console.warn(`IndexNow pominięte: brak dist/${INDEXNOW_KEY}.txt (plik klucza w public/).`)
+    return
+  }
+  const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
+  const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  if (!urlList.length) {
+    console.warn('IndexNow pominięte: brak adresów w dist/sitemap.xml.')
+    return
+  }
+  try {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: 'vereino.org', key: INDEXNOW_KEY, keyLocation: `${site}/${INDEXNOW_KEY}.txt`, urlList }),
+      signal: AbortSignal.timeout(20_000),
+    })
+    if (res.ok) console.log(`IndexNow: zgłoszono ${urlList.length} adresów (HTTP ${res.status})`)
+    else console.warn(`IndexNow: odpowiedź HTTP ${res.status} ${await res.text().catch(() => '')}`.trim())
+  } catch (err) {
+    console.warn(`IndexNow nie powiodło się: ${err.message}`)
+  }
+}
+
+if (siteUploaded && !args.has('--no-indexnow')) await pingIndexNow().catch((err) => console.warn(`IndexNow nie powiodło się: ${err.message}`))

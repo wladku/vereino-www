@@ -6,9 +6,21 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Publication day. A post with a later date is not built until that day (src/lib/posts.ts).
     date: z.coerce.date(),
-    // Articles of the series „Postępy bez zgadywania” end with the newsletter sign-up for the series.
+    // Never built while true.
+    draft: z.boolean().optional(),
+    // Last real change of the content; shown on the page and used as dateModified and sitemap lastmod.
+    updated: z.coerce.date().optional(),
+    // Series name and episode number, e.g. series: "Postępy bez zgadywania", episode: 1 (SERIES in src/lib/posts.ts).
+    series: z.string().optional(),
+    episode: z.number().int().positive().optional(),
+    // Older marker for the series „Postępy bez zgadywania”: the article ends with the newsletter sign-up.
     seria: z.literal('postepy').optional(),
+    // Listed under "Źródła" at the end of the article and as citation in its JSON-LD.
+    sources: z.array(z.object({ name: z.string(), url: z.string().url() })).optional(),
+    // Expert who checked the article; shown only when set.
+    reviewedBy: z.object({ name: z.string(), role: z.string() }).optional(),
   }),
 })
 

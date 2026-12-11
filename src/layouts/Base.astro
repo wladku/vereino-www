@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource/jetbrains-mono/700.css'
 import '../styles/global.css'
 import CookieConsent from '../components/CookieConsent.astro'
+import { publishOverride } from '../lib/posts'
 
 interface Props {
   title: string
@@ -59,9 +60,12 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Vereino: poradniki dla klubów" href={new URL('/blog/rss.xml', Astro.site).href} />
     <meta name="theme-color" content="#1e5b3a" />
     <meta name="google-site-verification" content="qEK8Jyx7iYKhtwLZeE8hjY0ou4l8s4ztyGKdcs7E18w" />
     {noindex && <meta name="robots" content="noindex" />}
+    {/* Built with PUBLISH_NOW (test of future posts): scripts/deploy.mjs refuses to upload such pages. */}
+    {publishOverride && <meta name="vereino-publish-now" content={publishOverride} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Vereino" />

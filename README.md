@@ -16,11 +16,14 @@ node scripts/og.mjs   # odświeża public/og.png (obrazek do udostępniania link
 | Ścieżka | Co |
 |---|---|
 | `src/pages/` | strony: główna, `/pilotaz/`, `/bezpieczenstwo-danych/`, `/kontakt/`, `/polityka-prywatnosci/`, `/blog/`, `/dziekujemy/`, 404, mapa strony |
-| `src/content/blog/` | poradniki w Markdown (tytuł, opis, data w nagłówku) |
+| `src/content/blog/` | poradniki w Markdown (tytuł, opis, data w nagłówku; opcjonalnie `draft`, `updated`, `series`, `episode`, `sources`, `reviewedBy`, opis pól w `src/content.config.ts`) |
+| `src/lib/posts.ts` | które wpisy są opublikowane: nie `draft` i data dziś albo wcześniej (dzień w Warszawie w chwili budowania); z niego korzystają blog, strony wpisów, seria, mapa strony, RSS i `llms.txt` |
+| `src/pages/blog/seria/postepy-bez-zgadywania.astro` | strona serii: wstęp, opublikowane odcinki, zapis na newsletter |
+| `src/pages/blog/rss.xml.ts`, `src/pages/llms.txt.ts` | kanał RSS i `llms.txt` (mapa strony dla asystentów AI), oba budowane z opublikowanych wpisów; stały tekst `llms.txt` zmienia się w tym pliku |
 | `src/components/Phones.astro` | ekrany telefonu narysowane z etykiet aplikacji; do zastąpienia zrzutami z klubu demo |
 | `src/components/ContactForm.astro` | formularz „Umów pokaz”: tylko dane do kontaktu, bez danych dzieci |
 | `public/api/zgloszenie.php` | obsługa formularza na hostingu: wysyła e-mail na kontakt@vereino.org, nic nie zapisuje |
-| `src/components/NewsletterForm.astro`, `src/pages/newsletter/` | zapis na newsletter „Postępy bez zgadywania” (stopka bloga, koniec artykułów z `seria: postepy`) i strony potwierdzenia i wypisu |
+| `src/components/NewsletterForm.astro`, `src/pages/newsletter/` | zapis na newsletter „Postępy bez zgadywania” (stopka bloga, koniec artykułów z `series: "Postępy bez zgadywania"` albo `seria: postepy`) i strony potwierdzenia i wypisu |
 | `public/api/newsletter.php` | zapis z podwójnym potwierdzeniem i wypis jednym kliknięciem; lista w `vereino-newsletter/subskrybenci.jsonl` obok `public_html`, poza zasięgiem przeglądarki |
 | `public/api/_lib/` | wspólna wysyłka SMTP i treść zgody na newsletter (przeglądarka dostaje 403) |
 | `public/.htaccess` | przekierowanie na https://vereino.org, nagłówki bezpieczeństwa, strona 404 |
@@ -44,6 +47,12 @@ Miejsca do uzupełnienia są na stronie zaznaczone na żółto (klasa `todo`):
 - [ ] zrzuty ekranów z klubu demo zamiast rysunków telefonu (opcjonalnie);
 - [ ] „dane w Polsce” zamiast „w Unii Europejskiej” dopiero po potwierdzeniu centrum danych i umowy powierzenia z cyber_Folks.
 
+## Wpisy z datą w przyszłości
+
+Wpis można scalić wcześniej: strona, mapa strony, RSS i `llms.txt` pokażą go dopiero od dnia z pola `date` (dzień w Warszawie w chwili budowania). Publikuje go pierwsze wgranie w ten dzień albo później, więc w dniu odcinka serii (co drugi wtorek) trzeba zbudować i wgrać stronę.
+
+Podgląd, jak strona będzie wyglądać danego dnia: `PUBLISH_NOW=2026-12-15 npm run build` (w PowerShell: `$env:PUBLISH_NOW='2026-12-15'; npm run build`). Tak zbudowanych stron `npm run deploy` nie wgra; przed wgraniem zbuduj jeszcze raz bez tej zmiennej.
+
 ## Wdrożenie
 
 Strona działa od 2026-11-30 na hostingu współdzielonym cyber_Folks (`s180.cyber-folks.pl`). HTTPS (Let's Encrypt) działa, poczta ma SPF, DKIM i DMARC. DNS nie trzeba zmieniać. Rekordów `*.staging.vereino.org` (Railway) nie ruszać.
@@ -65,6 +74,8 @@ npm run deploy                 # wgrywa dist/ przez FTPS
 ```
 
 Dane FTP w pliku `.env.deploy` (jest w `.gitignore`, opis zmiennych na początku `scripts/deploy.mjs`). Skrypt odmawia wgrania, dopóki na stronach są żółte miejsca do uzupełnienia; `--allow-todo` wymusza wgranie.
+
+Po wgraniu skrypt zgłasza adresy z mapy strony przez IndexNow (Bing i inne wyszukiwarki; z Binga korzystają ChatGPT i Copilot). Klucz jest jawny z założenia protokołu: plik `public/<klucz>.txt` i stała `INDEXNOW_KEY` w `scripts/deploy.mjs`. Błąd zgłoszenia tylko ostrzega. `--no-indexnow` pomija zgłoszenie.
 
 ### Po pierwszym wgraniu
 

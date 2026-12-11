@@ -1,38 +1,78 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import NewsletterForm from '../../components/NewsletterForm.astro'
+import { getPublishedPosts, inSeries, isoDay, lastModified, SERIES } from '../../lib/posts'
 
+// Only published posts get a page: a post dated in the future is not built at all.
 export async function getStaticPaths() {
-  const posts = await getCollection('blog')
+  const posts = await getPublishedPosts()
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
 }
 const { post } = Astro.props
 const { Content } = await render(post)
+const { title, description, date, updated, series, episode, sources = [], reviewedBy } = post.data
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
-const iso = post.data.date.toISOString().slice(0, 10)
+const iso = isoDay(date)
+const url = new URL(`/blog/${post.id}/`, Astro.site).href
+const seriesUrl = series === SERIES.name ? new URL(SERIES.path, Astro.site).href : undefined
+const isSeries = inSeries(post)
 const author = { '@type': 'Person', name: 'Władysław Kuć', description: 'Wiceprezes klubu z akademią piłkarską i Orlikiem, twórca Vereino.', url: 'https://vereino.org/o-vereino/' }
-const jsonLd = [{
-  '@type': 'Article',
-  headline: post.data.title,
-  description: post.data.description,
-  datePublished: iso,
-  dateModified: iso,
-  inLanguage: 'pl',
-  author,
-  publisher: { '@id': 'https://vereino.org/#organizacja' },
-  mainEntityOfPage: new URL(`/blog/${post.id}/`, Astro.site).href,
-  image: new URL('/og.png', Astro.site).href,
-}]
+const jsonLd = [
+  {
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: iso,
+    dateModified: isoDay(lastModified(post)),
+    inLanguage: 'pl-PL',
+    author,
+    publisher: { '@id': 'https://vereino.org/#organizacja' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    image: new URL('/og.png', Astro.site).href,
+    ...(series && {
+      isPartOf: { '@type': 'CreativeWorkSeries', name: series, ...(seriesUrl && { url: seriesUrl }) },
+      ...(episode && { position: episode }),
+    }),
+    ...(sources.length > 0 && { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) }),
+    ...(reviewedBy && { reviewedBy: { '@type': 'Person', name: reviewedBy.name, jobTitle: reviewedBy.role } }),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Strona główna', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  },
+]
 ---
-<Base title={`${post.data.title} · Vereino`} description={post.data.description} path={`/blog/${post.id}/`} jsonLd={jsonLd}>
+<Base title={`${title} · Vereino`} description={description} path={`/blog/${post.id}/`} jsonLd={jsonLd}>
   <article class="band">
     <div class="wrap prose">
       <a href="/blog/" style="font-size:15px">← Wszystkie poradniki</a>
-      <span class="muted mono" style="display:block;font-size:13px"><time datetime={iso}>{fmt.format(post.data.date)}</time> · Władysław Kuć, wiceprezes klubu z akademią piłkarską</span>
-      <h1 style="font-size:clamp(38px,5.5vw,64px)">{post.data.title}</h1>
+      <span class="muted mono" style="display:block;font-size:13px">
+        <time datetime={iso}>{fmt.format(date)}</time> · Władysław Kuć, wiceprezes klubu z akademią piłkarską
+        {updated && <> · zaktualizowano <time datetime={isoDay(updated)}>{fmt.format(updated)}</time></>}
+      </span>
+      {series && (
+        <span class="muted" style="display:block;font-size:15px">
+          Seria: {seriesUrl ? <a href={SERIES.path}>{series}</a> : series}{episode && `, odcinek ${episode}`}
+        </span>
+      )}
+      <h1 style="font-size:clamp(38px,5.5vw,64px)">{title}</h1>
+      {reviewedBy && <p class="muted" style="font-size:15px">Przejrzał(a): {reviewedBy.name}, {reviewedBy.role}</p>}
       <Content />
-      {post.data.seria === 'postepy' && (
+      {sources.length > 0 && (
+        <section aria-labelledby="zrodla">
+          <h2 id="zrodla">Źródła</h2>
+          <ol>
+            {sources.map((s) => <li><a href={s.url}>{s.name}</a></li>)}
+          </ol>
+        </section>
+      )}
+      {isSeries && (
         <div style="margin-top:2.5em">
           <NewsletterForm source={`/blog/${post.id}/`} title="Dostawaj kolejne odcinki „Postępów bez zgadywania”" lead="Jeden e-mail na odcinek, zwykle co dwa tygodnie. Po potwierdzeniu zapisu dostajesz wzory do wydruku z tej serii." />
         </div>
@@ -42,7 +82,7 @@ const jsonLd = [{
         <p class="muted">20 minut online, na przykładzie klubu podobnego do Twojego.</p>
         <div class="btns"><a class="btn btn-bib" href="/kontakt/">Umów pokaz</a></div>
       </div>
-      {post.data.seria !== 'postepy' && (
+      {!isSeries && (
         <div style="margin-top:2.5em">
           <NewsletterForm source={`/blog/${post.id}/`} />
         </div>
