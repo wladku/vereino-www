@@ -7,6 +7,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // Articles of the series „Postępy bez zgadywania” end with the newsletter sign-up for the series.
+    seria: z.literal('postepy').optional(),
   }),
 })
 

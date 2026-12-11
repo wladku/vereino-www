@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import NewsletterForm from '../../components/NewsletterForm.astro'
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -22,6 +23,7 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', ye
           </a>
         ))}
       </div>
+      <NewsletterForm source="/blog/" />
     </div>
   </section>
 </Base>

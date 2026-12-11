@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro'
+---
+<Base title="Wypisano z newslettera · Vereino" description="Adres został wypisany z newslettera „Postępy bez zgadywania”." path="/newsletter/wypisano/" noindex>
+  <section class="band">
+    <div class="wrap stack prose">
+      <span class="eyebrow">Newsletter</span>
+      <h1 data-ok>Wypisaliśmy Cię</h1>
+      <p class="lead" data-ok>Nie wyślemy Ci więcej newslettera „Postępy bez zgadywania”. Zostawiamy tylko zapis, kiedy się wypisałeś(-aś), żeby przypadkiem nie wysłać kolejnego wydania.</p>
+      <p data-ok>Jeśli to pomyłka, <a href="/newsletter/">zapisz się ponownie</a>.</p>
+      <p data-blad class="card" style="border-color:var(--bib);display:none" role="alert">Nie udało się wypisać adresu. Odpowiedz na dowolny nasz e-mail słowem „wypisz” albo napisz na kontakt@vereino.org, a zrobimy to ręcznie.</p>
+    </div>
+  </section>
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('blad')) {
+      document.querySelectorAll('[data-ok]').forEach(function (el) { el.hidden = true })
+      document.querySelector('[data-blad]').style.display = 'block'
+    }
+  </script>
+</Base>

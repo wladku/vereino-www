@@ -12,6 +12,8 @@ const CONFIG = __DIR__ . '/../../vereino-form-config.php';
 // Optional Slack incoming webhook (`return ['webhook' => 'https://hooks.slack.com/...'];`), also outside public_html.
 const SLACK_CONFIG = __DIR__ . '/../../vereino-slack.php';
 
+require __DIR__ . '/_lib/smtp.php';
+
 /** Short alert on Slack: no name, phone or e-mail, only what the team needs to know a club wrote. Never fails the form. */
 function notify_slack(array $data): void {
     if (!is_readable(SLACK_CONFIG)) {
@@ -133,66 +135,6 @@ function field(string $name, int $max): string {
 function back(string $path): void {
     header('Location: ' . $path, true, 303);
     exit;
-}
-
-/** Reads one SMTP reply (possibly multi-line) and checks its code. */
-function smtp_expect($fp, int $code): void {
-    $line = '';
-    do {
-        $line = fgets($fp, 1024);
-        if ($line === false) {
-            throw new RuntimeException('SMTP: connection closed while waiting for ' . $code);
-        }
-    } while (isset($line[3]) && $line[3] === '-');
-    if ((int) substr($line, 0, 3) !== $code) {
-        throw new RuntimeException('SMTP: expected ' . $code . ', got ' . trim($line));
-    }
-}
-
-function smtp_send(array $cfg, string $subject, string $body, ?string $replyTo, string $to = TO, string $fromName = 'Formularz vereino.org'): void {
-    $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
-    $fp = stream_socket_client('ssl://' . $cfg['host'] . ':' . (int) $cfg['port'], $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $context);
-    if ($fp === false) {
-        throw new RuntimeException('SMTP: cannot connect: ' . $errstr);
-    }
-    stream_set_timeout($fp, 15);
-    $send = static function (string $line, int $code) use ($fp): void {
-        fwrite($fp, $line . "\r\n");
-        smtp_expect($fp, $code);
-    };
-    try {
-        smtp_expect($fp, 220);
-        $send('EHLO vereino.org', 250);
-        $send('AUTH LOGIN', 334);
-        $send(base64_encode($cfg['user']), 334);
-        $send(base64_encode($cfg['password']), 235);
-        // A sender other than the recipient: mail from kontakt@ to kontakt@ never showed up in the inbox.
-        $from = $cfg['from'] ?? 'formularz@vereino.org';
-        $send('MAIL FROM:<' . $from . '>', 250);
-        $send('RCPT TO:<' . $to . '>', 250);
-        $send('DATA', 354);
-
-        $headers = [
-            'Date: ' . date('r'),
-            'From: =?UTF-8?B?' . base64_encode($fromName) . '?= <' . $from . '>',
-            'To: <' . $to . '>',
-            'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
-            'Message-ID: <' . bin2hex(random_bytes(12)) . '@vereino.org>',
-            'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: base64',
-        ];
-        if ($replyTo !== null) {
-            $headers[] = 'Reply-To: <' . $replyTo . '>';
-        }
-        // base64 body: no lines starting with a dot, no 8-bit transport needed.
-        $message = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
-        fwrite($fp, $message . ".\r\n");
-        smtp_expect($fp, 250);
-        fwrite($fp, "QUIT\r\n");
-    } finally {
-        fclose($fp);
-    }
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
