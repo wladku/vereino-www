@@ -20,6 +20,9 @@ node scripts/og.mjs   # odświeża public/og.png (obrazek do udostępniania link
 | `src/components/Phones.astro` | ekrany telefonu narysowane z etykiet aplikacji; do zastąpienia zrzutami z klubu demo |
 | `src/components/ContactForm.astro` | formularz „Umów pokaz”: tylko dane do kontaktu, bez danych dzieci |
 | `public/api/zgloszenie.php` | obsługa formularza na hostingu: wysyła e-mail na kontakt@vereino.org, nic nie zapisuje |
+| `src/components/NewsletterForm.astro`, `src/pages/newsletter/` | zapis na newsletter „Postępy bez zgadywania” (stopka bloga, koniec artykułów z `seria: postepy`) i strony potwierdzenia i wypisu |
+| `public/api/newsletter.php` | zapis z podwójnym potwierdzeniem i wypis jednym kliknięciem; lista w `vereino-newsletter/subskrybenci.jsonl` obok `public_html`, poza zasięgiem przeglądarki |
+| `public/api/_lib/` | wspólna wysyłka SMTP i treść zgody na newsletter (przeglądarka dostaje 403) |
 | `public/.htaccess` | przekierowanie na https://vereino.org, nagłówki bezpieczeństwa, strona 404 |
 
 Czcionki są w pakiecie strony (`@fontsource`), a nie z serwerów Google, więc strona nie potrzebuje banera ciasteczek.
@@ -69,6 +72,13 @@ Dane FTP w pliku `.env.deploy` (jest w `.gitignore`, opis zmiennych na początku
 - Sprawdź przekierowania: `http://vereino.org`, `https://www.vereino.org`, `https://vereino.pl` → `https://vereino.org/`.
 - Dodaj stronę w Google Search Console i zgłoś `https://vereino.org/sitemap.xml`.
 - Sprawdź podgląd linku w debugerze udostępniania Facebooka (obrazek `og.png`).
+
+### Newsletter „Postępy bez zgadywania”
+
+- Lista to dziennik zdarzeń (zapis, potwierdzenie, wypis) w `vereino-newsletter/subskrybenci.jsonl` obok `public_html`. PHP tworzy katalog sam przy pierwszym zapisie. Pobierz plik przez FTP przed wysyłką wydania; aktywni to adresy z potwierdzeniem i bez wypisu. Ten sam plik wczyta później import do CRM (D-062, `crm-import`).
+- Każde wydanie wysyłamy ze skrzynki kontakt@ osobno do każdej osoby, z jej linkiem wypisu `https://vereino.org/api/newsletter.php?wypisz=<token>`, i dopiero po „tak” Władka.
+- Wzory PDF wrzucamy do `public/wzory/` pod nazwami z listy `WZORY` w `newsletter.php`; e-mail powitalny pokazuje tylko te, które już są.
+- Zmiana treści zgody: nowa `wersja` w `public/api/_lib/zgoda-newsletter.json` (formularz i zapis biorą tekst z tego pliku).
 
 CI w GitHub Actions tylko buduje stronę. Automatyczne wgrywanie z GitHub Actions można dodać później (dane FTP jako sekrety repo).
 

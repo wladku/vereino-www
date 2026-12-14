@@ -1,0 +1,4 @@
+# Shared PHP code and texts for the form handlers: included by them, never opened from a browser.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>

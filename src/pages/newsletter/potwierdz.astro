@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro'
+---
+<Base title="Potwierdź zapis · Vereino" description="Potwierdzenie zapisu na newsletter „Postępy bez zgadywania”." path="/newsletter/potwierdz/" noindex>
+  <section class="band">
+    <div class="wrap stack prose">
+      <span class="eyebrow">Newsletter</span>
+      <h1>Potwierdź zapis</h1>
+      <div data-ok>
+        <p class="lead">Jeszcze jedno kliknięcie: potwierdź, że chcesz dostawać newsletter „Postępy bez zgadywania”.</p>
+        <form class="form" method="post" action="/api/newsletter.php">
+          <input type="hidden" name="akcja" value="potwierdz" />
+          <input type="hidden" name="t" value="" data-token />
+          <div class="btns"><button class="btn btn-bib" type="submit">Potwierdzam zapis</button></div>
+        </form>
+        <p class="muted">Jeśli to nie Ty zapisałeś(-aś) ten adres, po prostu zamknij tę stronę.</p>
+      </div>
+      <p data-blad="1" class="card" style="border-color:var(--bib);display:none" role="alert">Ten link wygasł albo już go użyto po wypisie. <a href="/newsletter/">Zapisz się jeszcze raz</a>, a wyślemy nowy.</p>
+      <p data-blad="2" class="card" style="border-color:var(--bib);display:none" role="alert">Coś poszło nie tak po naszej stronie. Spróbuj za chwilę albo napisz na kontakt@vereino.org.</p>
+    </div>
+  </section>
+  <script is:inline>
+    // The token from the e-mail link goes into the form, then disappears from the address bar, so it never
+    // reaches Google Analytics (loaded later, only after consent) or a copied link.
+    (function () {
+      var params = new URLSearchParams(location.search)
+      var token = params.get('t') || ''
+      var blad = params.get('blad')
+      document.querySelector('[data-token]').value = token
+      if (blad || !/^[a-f0-9]{32}$/.test(token)) {
+        document.querySelector('[data-ok]').hidden = true
+        // .card is display:flex, which would override the hidden attribute: toggle display instead.
+        document.querySelector('[data-blad="' + (blad === '2' ? '2' : '1') + '"]').style.display = 'block'
+      }
+      if (location.search) history.replaceState(null, '', location.pathname)
+    })()
+  </script>
+</Base>

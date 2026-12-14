@@ -1,0 +1,74 @@
+---
+// Sign-up for the newsletter „Postępy bez zgadywania” (vereino-team marketing/seria-edukacyjna-postepy.md, section 7).
+// Only an e-mail is required; role and discipline help us choose topics. Nothing about children.
+// The consent text comes from the same file the PHP handler stores with each sign-up.
+import zgoda from '../../public/api/_lib/zgoda-newsletter.json'
+
+interface Props {
+  source: string
+  id?: string
+  title?: string
+  lead?: string
+}
+const {
+  source,
+  id = 'nl',
+  title = 'Newsletter „Postępy bez zgadywania”',
+  lead = 'Jak oceniać postępy dzieci w klubie i szkole sportowej. Nowy odcinek zwykle co dwa tygodnie, po potwierdzeniu e-mailem dostajesz wzory do wydruku.',
+} = Astro.props
+const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+---
+<div class="card nl-card" id="zapis" style="border-top:4px solid var(--bib)">
+  <strong style="font-size:20px">{title}</strong>
+  <p class="muted">{lead}</p>
+  <form class="form" method="post" action="/api/newsletter.php" data-nl>
+    <input type="hidden" name="akcja" value="zapis" />
+    <input type="hidden" name="zrodlo" value={source} />
+    <input type="hidden" name="zgoda_wersja" value={zgoda.wersja} />
+    <input type="hidden" name="t" value="" data-started />
+    {utm.map((name) => <input type="hidden" name={name} value="" data-utm={name} />)}
+    <div class="hp" aria-hidden="true">
+      <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <label for={`${id}-email`}>E-mail
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="120" />
+    </label>
+    <label for={`${id}-rola`}>Kim jesteś? <span class="hint">(nieobowiązkowe)</span>
+      <select id={`${id}-rola`} name="rola">
+        <option value="">Wybierz</option>
+        <option>trener</option>
+        <option>rodzic</option>
+        <option>właściciel szkoły</option>
+        <option>zarząd</option>
+      </select>
+    </label>
+    <label for={`${id}-dyscyplina`}>Dyscyplina <span class="hint">(nieobowiązkowe)</span>
+      <input id={`${id}-dyscyplina`} name="dyscyplina" type="text" maxlength="60" list={`${id}-dyscypliny`} placeholder="np. pływanie, piłka nożna" />
+      <datalist id={`${id}-dyscypliny`}>
+        <option value="pływanie"></option>
+        <option value="piłka nożna"></option>
+        <option value="judo"></option>
+        <option value="taniec"></option>
+        <option value="siatkówka"></option>
+        <option value="koszykówka"></option>
+        <option value="szachy"></option>
+      </datalist>
+    </label>
+    <label class="check" for={`${id}-zgoda`}>
+      <input id={`${id}-zgoda`} name="zgoda" type="checkbox" value="tak" required />
+      <span>{zgoda.tresc} Zasady są w <a href="/polityka-prywatnosci/#newsletter">polityce prywatności</a>.</span>
+    </label>
+    <p class="hint" style="margin:0">Wyślemy e-mail z linkiem do potwierdzenia. Bez potwierdzenia nic więcej nie przyjdzie.</p>
+    <div class="btns">
+      <button class="btn btn-bib" type="submit">Zapisz się</button>
+    </div>
+  </form>
+</div>
+<script>
+  // Marks when the form was shown: the handler drops submissions faster than a person can type.
+  document.querySelectorAll<HTMLInputElement>('form[data-nl] input[data-started]').forEach((el) => { el.value = String(Math.floor(Date.now() / 1000)) })
+  // UTM tags of the link that brought the reader here, so we know which channel brings subscribers. Read from
+  // this page's address only; nothing is stored in the browser.
+  const params = new URLSearchParams(location.search)
+  document.querySelectorAll<HTMLInputElement>('form[data-nl] input[data-utm]').forEach((el) => { el.value = (params.get(el.dataset.utm ?? '') ?? '').slice(0, 80) })
+</script>
