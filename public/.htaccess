@@ -21,6 +21,9 @@ RewriteRule ^qr/?$ /?utm_source=qr&utm_medium=offline&utm_campaign=ulotka [R=302
 
 ErrorDocument 404 /404.html
 
+# llms.txt, sitemap.xml and the RSS feed are UTF-8 (Polish letters); Apache does not say so for .txt and .xml by itself.
+AddCharset utf-8 .txt .xml
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"

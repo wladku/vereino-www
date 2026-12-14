@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro'
+import NewsletterForm from '../../../components/NewsletterForm.astro'
+import { getSeriesEpisodes, isoDay, SERIES } from '../../../lib/posts'
+
+// Lists only published episodes: an episode merged ahead of time shows up here on its date.
+const episodes = await getSeriesEpisodes()
+const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+const url = new URL(SERIES.path, Astro.site).href
+const postUrl = (id: string) => new URL(`/blog/${id}/`, Astro.site).href
+const description = `Seria „${SERIES.name}”: jak oceniać i pokazywać rozwój dzieci na zajęciach. Co dwa tygodnie jeden temat, wzór do wydruku i ćwiczenie z dzieckiem.`
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: `Seria „${SERIES.name}”`,
+    description,
+    url,
+    inLanguage: 'pl-PL',
+    publisher: { '@id': 'https://vereino.org/#organizacja' },
+    about: { '@type': 'CreativeWorkSeries', name: SERIES.name, url },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: episodes.length,
+      itemListElement: episodes.map((p, i) => ({ '@type': 'ListItem', position: p.data.episode ?? i + 1, url: postUrl(p.id), name: p.data.title })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Strona główna', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: SERIES.name, item: url },
+    ],
+  },
+]
+---
+<Base title={`${SERIES.name} · seria poradników · Vereino`} description={description} path={SERIES.path} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap stack" style="gap:28px;max-width:860px">
+      <a href="/blog/" style="font-size:15px">← Wszystkie poradniki</a>
+      <span class="eyebrow">Seria</span>
+      <h1>{SERIES.name}</h1>
+      <p class="lead muted">{SERIES.intro}</p>
+      {episodes.length > 0 ? (
+        <div class="post-list">
+          {episodes.map((p) => (
+            <a href={`/blog/${p.id}/`}>
+              <article class="card">
+                <span class="muted mono" style="font-size:13px">{p.data.episode && `Odcinek ${p.data.episode} · `}<time datetime={isoDay(p.data.date)}>{fmt.format(p.data.date)}</time></span>
+                <h2 style="font-size:30px">{p.data.title}</h2>
+                <p class="muted">{p.data.description}</p>
+              </article>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p>Pierwszy odcinek już wkrótce. Zapisz się poniżej, a dostaniesz go e-mailem.</p>
+      )}
+      <NewsletterForm source={SERIES.path} title="Dostawaj kolejne odcinki „Postępów bez zgadywania”" lead="Jeden e-mail na odcinek, zwykle co dwa tygodnie. Po potwierdzeniu zapisu dostajesz wzory do wydruku z tej serii." />
+    </div>
+  </section>
+</Base>
