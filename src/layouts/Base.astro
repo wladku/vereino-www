@@ -45,11 +45,16 @@ const extraJsonLd = jsonLd.map((o) => JSON.stringify({ '@context': 'https://sche
 const og = new URL('/og.png', Astro.site).href
 const nav = [
   { href: '/#funkcje', label: 'Funkcje' },
+  { href: '/pokaz/', label: 'Demo' },
   { href: '/pilotaz/', label: 'Pilotaż i cena' },
   { href: '/bezpieczenstwo-danych/', label: 'Dane i RODO' },
   { href: '/blog/', label: 'Poradniki' },
   { href: '/kontakt/', label: 'Kontakt' },
 ]
+// Main call to action: the demo page; on the demo page itself, its test-club form (2026-12-11, was "Umów pokaz").
+const cta = path === '/pokaz/'
+  ? { href: '#zgloszenie', label: 'Załóż klub testowy', id: 'klub_testowy' }
+  : { href: '/pokaz/', label: 'Zobacz demo', id: 'demo' }
 ---
 <!doctype html>
 <html lang="pl">
@@ -91,7 +96,7 @@ const nav = [
         <nav class="nav" aria-label="Główne menu">
           {nav.map((item) => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
         </nav>
-        <a class="btn btn-bib head-cta" href="/kontakt/">Umów pokaz</a>
+        <a class="btn btn-bib head-cta" href={cta.href} data-cta={`${cta.id}_naglowek`}>{cta.label}</a>
       </div>
     </header>
     <main id="tresc">
@@ -114,7 +119,14 @@ const nav = [
         </ul>
       </div>
     </footer>
-    <div class="mobile-cta"><a class="btn btn-bib" href="/kontakt/">Umów pokaz</a></div>
+    <div class="mobile-cta"><a class="btn btn-bib" href={cta.href} data-cta={`${cta.id}_telefon`}>{cta.label}</a></div>
     <CookieConsent />
+    <script is:inline>
+      // Which button was clicked: counted in Google Analytics only after consent (gtag.js is not loaded otherwise).
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-cta]')
+        if (a && window.__vereinoGa) window.gtag('event', 'cta_click', { cta: a.getAttribute('data-cta'), page: location.pathname })
+      })
+    </script>
   </body>
 </html>

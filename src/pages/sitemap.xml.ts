@@ -3,7 +3,7 @@ import { getPublishedPosts, getSeriesEpisodes, isoDay, lastModified, SERIES } fr
 
 // lastmod: posts use `updated` or their date, the series page its newest episode, other pages the day of the build
 // (they change with almost every deploy). Only published posts are listed (src/lib/posts.ts).
-const pages = ['/', '/o-vereino/', '/pilotaz/', '/bezpieczenstwo-danych/', '/kontakt/', '/blog/', '/newsletter/', '/polityka-prywatnosci/']
+const pages = ['/', '/o-vereino/', '/pokaz/', '/pilotaz/', '/bezpieczenstwo-danych/', '/kontakt/', '/blog/', '/newsletter/', '/polityka-prywatnosci/']
 
 export const GET: APIRoute = async ({ site }) => {
   const today = new Date().toISOString().slice(0, 10)

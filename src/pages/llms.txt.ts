@@ -16,7 +16,8 @@ Vereino (vereino.org) is a web app for sports clubs and associations in Poland: 
 - [Strona główna](https://vereino.org/): funkcje dla rodzica, trenera, koordynatora, skarbnika i zarządu, pytania i odpowiedzi
 - [Pilotaż i cena](https://vereino.org/pilotaz/): jak klub dołącza do pilotażu i ile płaci po nim
 - [Dane i RODO](https://vereino.org/bezpieczenstwo-danych/): gdzie są dane, kto za nie odpowiada, co zapisujemy o dzieciach
-- [Kontakt](https://vereino.org/kontakt/): umówienie 20-minutowego pokazu, kontakt@vereino.org`
+- [Demo](https://vereino.org/pokaz/): krótkie filmy i lista funkcji, które działają dziś; formularz zgłoszenia klubu testowego na przykładowych danych
+- [Kontakt](https://vereino.org/kontakt/): umówienie 20-minutowej rozmowy, kontakt@vereino.org`
 
 const outro = `## Inne
 
