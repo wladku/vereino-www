@@ -20,7 +20,11 @@ const { source = 'pokaz' } = Astro.props
   </label>
   <label for="p-strona">Strona klubu albo fanpage
     <span class="hint">Z niej weźmiemy herb, kolory, sekcje i godziny zajęć. Nazwisk z niej nie przepisujemy.</span>
-    <input id="p-strona" name="strona" type="text" required maxlength="200" inputmode="url" placeholder="np. facebook.com/uksorlik" />
+    <input id="p-strona" name="strona" type="text" maxlength="200" inputmode="url" placeholder="np. facebook.com/uksorlik" />
+  </label>
+  <label for="p-sekcje">Nie macie strony? Opiszcie sekcje i roczniki
+    <span class="hint">Wypełnij to pole albo pole wyżej. Np. „piłka nożna: roczniki 2014–2019, pływanie dla 6–10 lat”.</span>
+    <textarea id="p-sekcje" name="sekcje" rows="3" maxlength="300"></textarea>
   </label>
   <label for="p-druzyna">Od której drużyny zaczynacie? <span class="hint">(nieobowiązkowe)</span>
     <input id="p-druzyna" name="druzyna" type="text" maxlength="120" placeholder="np. Orlik młodszy, rocznik 2016" />
@@ -45,6 +49,17 @@ const { source = 'pokaz' } = Astro.props
   </div>
 </form>
 <script>
+  // The club's website or a description of its sections: one of the two is required (the handler checks it too).
+  document.querySelectorAll<HTMLFormElement>('form input[name="typ"][value="pilotaz"]').forEach((typ) => {
+    const form = typ.form
+    if (!form) return
+    const site = form.elements.namedItem('strona') as HTMLInputElement
+    const sections = form.elements.namedItem('sekcje') as HTMLTextAreaElement
+    const check = () => site.setCustomValidity(site.value.trim() || sections.value.trim() ? '' : 'Podaj stronę klubu albo opisz sekcje i roczniki.')
+    site.addEventListener('input', check)
+    sections.addEventListener('input', check)
+    check()
+  })
   // Marks when the form was shown: the handler drops submissions faster than a person can type.
   document.querySelectorAll<HTMLInputElement>('input[data-started]').forEach((el) => { el.value = String(Math.floor(Date.now() / 1000)) })
 </script>
