@@ -169,6 +169,25 @@ const parts: Part[] = [
       { t: 'Wolna godzina zapisana przez trenera jednym dotknięciem' },
     ],
   },
+  {
+    // Vereino Enterprise modules (private repository), in the price for every club (B-006). Shown as working since the
+    // owner's decision of 2026-12-18, after a check on staging with the Enterprise image.
+    id: 'w-pakiecie',
+    eyebrow: 'W pakiecie',
+    title: 'Oceny, dotacje, sprzęt i zaświadczenia',
+    lead: 'Dla klubów, które oceniają postępy dzieci, rozliczają dotacje i wydają sprzęt. W cenie, bez dopłat za moduły.',
+    items: [
+      { t: 'Ocena umiejętności: karty umiejętności, ocena na telefonie trenera, karta postępów dziecka dla rodzica', star: true },
+      { t: 'Przypomnienia o cyklu ocen, postęp ocen w każdej grupie, strzelcy i asysty z meczów' },
+      { t: 'Ankieta przy zapisie i planowanie grup według poziomu' },
+      { t: 'Rozliczanie dotacji: rejestr dotacji i kosztów, blokada podwójnego rozliczenia tego samego kosztu', star: true },
+      { t: 'Zestawienie do dotacji: dofinansowane zajęcia, uczestnicy i obecności, wkład niefinansowy, eksport CSV i wydruk' },
+      { t: 'Import faktur kosztowych z KSeF' },
+      { t: 'Zaświadczenia o niekaralności (KRK, RPS) osób pracujących z dziećmi: rejestr, status przy osobie, przypomnienia o terminie', star: true },
+      { t: 'Sprzęt i stroje klubowe: katalog, stan magazynu, protokół wydania z potwierdzeniem rodziny', star: true },
+      { t: 'Kaucje, straty i zbiórka zwrotów sprzętu' },
+    ],
+  },
 ]
 
 const inPrice = [
@@ -177,6 +196,7 @@ const inPrice = [
   'Wiele sekcji w jednym klubie',
   'Obiekt i Orlik z rezerwacjami',
   'Strona klubu z zapisami do sekcji',
+  'Oceny umiejętności, rozliczanie dotacji, sprzęt i zaświadczenia o niekaralności',
   'Eksport wszystkich danych klubu',
   'Kod źródłowy dostępny publicznie: każdy może go sprawdzić',
   'Bez umowy na lata i bez dopłat za moduły',
@@ -197,6 +217,7 @@ const roadmap = [
   { t: 'Vereino w Google Play', d: 'aplikacja na Androida dla tych, którzy wolą sklep; w przeglądarce telefonu wszystko działa już dziś' },
   { t: 'Wspólna biblioteka ćwiczeń', d: 'ćwiczenia z opublikowanych konspektów i baza startowa Vereino, z podaniem autora' },
   { t: 'Frekwencja dla koordynatora i zarządu', d: 'na pulpicie grupy i dzieci, którym spada frekwencja' },
+  { t: 'Widok dla obiektu, który użycza sal', d: 'szkoła albo hala widzi, kto prowadzi zajęcia w jej salach' },
 ]
 const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
 ---
