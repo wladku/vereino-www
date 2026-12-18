@@ -2,21 +2,21 @@
 import Base from '../layouts/Base.astro'
 import Phones from '../components/Phones.astro'
 
-// Every feature named here was checked on the app's main branch on 2026-11-30 (rule: say "we have it" only when it works).
+// Every feature named here was checked on the app's main branch on 2026-12-18 (rule: say "we have it" only when it works).
 const roles = [
-  { name: 'Rodzic', items: ['kalendarz wszystkich dzieci i sekcji', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie z linku, bez hasła', 'wspólne dojazdy na mecze', 'status składek i wiadomości od trenera'] },
-  { name: 'Trener', items: ['lista obecności na boisku', 'skład ze znacznikiem kończących się badań', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy: w aplikacji i e-mailem', 'konspekty, także na cały cykl, i plik do PZPN'] },
-  { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin przez link i kod QR'] },
-  { name: 'Zarząd i skarbnik', items: ['należności i zaległości', 'wyciąg z banku (CSV, MT940) dopasowany po kodzie płatnika', 'kasa i przekazanie gotówki od trenera', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji'] },
+  { name: 'Rodzic', items: ['kalendarz wszystkich dzieci i sekcji, także w kilku klubach', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie z linku, bez hasła', 'zgłoszenie nieobecności albo kontuzji', 'wspólne dojazdy na mecze i dyżury', 'składki, także online, i wiadomości od trenera', 'powiadomienia push na telefonie'] },
+  { name: 'Trener', items: ['lista obecności na boisku, ze zgłoszonymi nieobecnościami', 'frekwencja grupy i każdego dziecka', 'skład ze znacznikiem kończących się badań', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy: w aplikacji i e-mailem', 'konspekty z biblioteką ćwiczeń, także na cały cykl, i plik do PZPN'] },
+  { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin przez link i kod QR', 'dyżury rodziców przy meczach i turniejach', 'deklaracje i regulaminy potwierdzane w aplikacji'] },
+  { name: 'Zarząd i skarbnik', items: ['należności i zaległości, płatności online', 'wyciąg z banku (CSV, MT940) dopasowany po kodzie płatnika', 'kasa i przekazanie gotówki od trenera', 'kursy w ratach i rozliczenie przy odejściu', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji', 'turnieje i obozy otwarte z zapisami spoza klubu'] },
 ]
 const faq = [
   ['Czy rodzice muszą coś instalować?', 'Nie. Vereino działa w przeglądarce telefonu, a rodzic może dodać ikonę klubu na ekran główny. Wystarczy link z zaproszenia albo kod QR.'],
   ['Czy musimy zamknąć grupę na Messengerze albo WhatsAppie?', 'Nie. Czat zostaje do luźnych rozmów. Terminy, obecności, zmiany i płatności mają jedno miejsce, a ogłoszenia z Vereino przychodzą też e-mailem.'],
   ['Mamy wszystko w Excelu. Da się przenieść?', 'Tak. Rodziny i zawodników importujemy z arkusza (CSV albo XLSX) przy uruchomieniu klubu.'],
-  ['To tylko dla piłki nożnej?', 'Nie. Klub może mieć wiele sekcji: akademię, basen, taniec, szachy. Rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.'],
+  ['To tylko dla piłki nożnej?', 'Nie. Klub może mieć wiele sekcji: akademię, basen, taniec, szachy. Każda sekcja ma swoją dyscyplinę i kategorie wiekowe, a poza piłką aplikacja mówi „instruktor” i „uczestnik”. Rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.'],
   ['Czy trener musi pisać konspekty?', 'Nie, to opcja. Przydaje się klubom w certyfikacji PZPN: konspekt można podpiąć pod cały cykl treningów.'],
   ['Czy Vereino jest połączone z systemem PZPN?', 'Nie. Vereino przygotowuje plik z harmonogramem i obecnościami, z którego przepisuje się dane do systemu akademii PZPN.'],
-  ['Co, jeśli znikniecie?', 'Kod Vereino jest otwarty i publiczny, a klub może w każdej chwili pobrać swoje dane. Nie jesteście zakładnikami.'],
+  ['Co, jeśli znikniecie?', 'Kod źródłowy Vereino jest dostępny publicznie, a klub może w każdej chwili pobrać swoje dane. Nie jesteście zakładnikami.'],
   ['Ile to kosztuje po okresie bez opłat?', 'Z VAT, miesięcznie: 49 zł do 60 zawodników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczymy aktywnych zawodników, bez rodziców i trenerów. Ponad 400 zawodników: wycenimy razem.'],
 ]
 // For search engines and AI assistants: what Vereino is, what it costs, and the FAQ below as structured data.
@@ -31,7 +31,6 @@ const jsonLd = [
     inLanguage: ['pl', 'en'],
     description: 'Aplikacja dla klubów sportowych i stowarzyszeń: kalendarz sekcji i grup, obecności, składki z dopasowaniem wyciągu bankowego, gotówka u trenera, wiadomości do rodziców, strona klubu z zapisami. Działa w przeglądarce, bez instalowania.',
     featureList: roles.flatMap((r) => r.items),
-    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
     publisher: { '@id': 'https://vereino.org/#organizacja' },
     offers: [
       { '@type': 'Offer', name: 'Pilotaż', price: '0', priceCurrency: 'PLN', description: 'Pierwsze 3 miesiące bez opłat.' },
@@ -125,7 +124,7 @@ const jsonLd = [
       <div class="stack" style="max-width:760px">
         <span class="eyebrow">Funkcje</span>
         <h2>Każdy ma swoje miejsce. W telefonie.</h2>
-        <p class="muted">Wszystko poniżej działa w aplikacji dziś. Płatności online kartą są <span class="status status-plan">w planach</span>.</p>
+        <p class="muted">Wszystko poniżej działa w aplikacji dziś.</p>
       </div>
       <div class="roles">
         {roles.map((r) => (
@@ -175,13 +174,13 @@ const jsonLd = [
       <div class="stack">
         <span class="eyebrow">Dane i RODO</span>
         <h2 style="font-size:clamp(30px,3.6vw,42px)">Dane dzieci pod kontrolą klubu</h2>
-        <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu zapisujemy tylko datę ważności badań. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
+        <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu tylko data ważności badań (za zgodą) i to, czy nieobecność to choroba czy kontuzja: bez diagnoz i skanów. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
         <p><a href="/bezpieczenstwo-danych/">Jak chronimy dane</a></p>
       </div>
       <div class="stack">
-        <span class="eyebrow">Otwarty kod</span>
+        <span class="eyebrow">Kod do wglądu</span>
         <h2 style="font-size:clamp(30px,3.6vw,42px)">Nie jesteście zakładnikami</h2>
-        <p>Kod Vereino jest otwarty i publiczny. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
+        <p>Kod źródłowy Vereino jest dostępny publicznie. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
         <p><a href="https://github.com/wladku/Vereino">Kod na GitHubie</a></p>
       </div>
       <div class="stack">

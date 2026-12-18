@@ -20,7 +20,7 @@ import Base from '../layouts/Base.astro'
 
       <h2>Co zapisujemy, a czego nie</h2>
       <ul>
-        <li><strong>Badania lekarskie:</strong> tylko datę ważności. Żadnych skanów ani wyników.</li>
+        <li><strong>Zdrowie:</strong> tylko w dwóch miejscach. Pierwsze to data ważności badań lekarskich, zapisana za wyraźną zgodą rodzica albo pełnoletniego zawodnika i usuwana po wycofaniu zgody. Drugie to zgłoszona nieobecność z kategorią „Choroba” albo „Kontuzja” i krótką notatką bez diagnozy. Kategorię widzi trener tych zajęć i koordynator sekcji, notatkę także administrator klubu, a każde jej odczytanie jest zapisywane. Kategorię i notatkę usuwamy 30 dni po zakończeniu zgłoszenia. Żadnych skanów, wyników ani diagnoz.</li>
         <li><strong>Zdjęcia dzieci:</strong> tylko za zgodą opiekuna zapisaną w aplikacji. Zgodę sprawdzamy przy każdym wyświetleniu, więc po jej wycofaniu zdjęcie znika ze strony klubu. Ze zdjęć usuwamy lokalizację GPS i inne ukryte dane z aparatu, zanim trafią na serwer.</li>
         <li><strong>Kontakty opiekunów:</strong> trener widzi telefon i e-mail tylko tych opiekunów, którzy się na to zgodzili, a klub zapisuje każde otwarcie tej listy.</li>
         <li><strong>Kto widzi kogo:</strong> rodzic widzi swoje dzieci, trener swoje grupy, skarbnik płatności. Kto jeszcze jest powołany na mecz, rodzic widzi tylko za zgodą pozostałych opiekunów.</li>
@@ -29,6 +29,7 @@ import Base from '../layouts/Base.astro'
       <h2>Pobranie i usunięcie danych</h2>
       <ul>
         <li>Klub może wyeksportować dane osoby na jej prośbę (prawo dostępu i przenoszenia).</li>
+        <li>Każdy może sam usunąć swoje konto w ustawieniach profilu.</li>
         <li>Członek, który odchodzi z klubu, może poprosić o usunięcie danych. Po odejściu dane są anonimizowane po okresie przechowywania (domyślnie 12 miesięcy).</li>
         <li>Klub może w każdej chwili pobrać swoje dane, także gdy kończy korzystanie z Vereino.</li>
       </ul>
@@ -46,7 +47,7 @@ import Base from '../layouts/Base.astro'
       <p>Dokumenty przekażemy do przeglądu prawnikowi. Klub, który przechodzi z pilotażu do pracy na prawdziwych danych, dostaje razem z umową powierzenia opis zabezpieczeń i listę firm, które pomagają nam przetwarzać dane.</p>
 
       <h2>Kod do wglądu</h2>
-      <p>Kod Vereino jest publiczny na <a href="https://github.com/wladku/Vereino">GitHubie</a>. Każdy może sprawdzić, co aplikacja robi z danymi, a klub może ją uruchomić na własnym serwerze.</p>
+      <p>Kod źródłowy Vereino jest dostępny publicznie na <a href="https://github.com/wladku/Vereino">GitHubie</a>. Każdy może sprawdzić, co aplikacja robi z danymi, a klub może ją uruchomić na własnym serwerze.</p>
 
       <h2>Pytania</h2>
       <p>Napisz na <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a>. Na pierwszym spotkaniu z klubem omawiamy też umowę powierzenia danych.</p>
