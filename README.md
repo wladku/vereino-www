@@ -32,7 +32,9 @@ Czcionki są w pakiecie strony (`@fontsource`), a nie z serwerów Google, więc 
 
 ## Zasada obietnic
 
-Strona mówi „mamy” tylko o tym, co działa w aplikacji na gałęzi `main`. Stan funkcji sprawdzony 2026-11-30. Przed każdą zmianą tekstu o funkcjach sprawdź ją w aplikacji.
+Strona mówi „mamy” tylko o tym, co działa w aplikacji na gałęzi `main` (moduły Vereino Enterprise: na `main` prywatnego `wladku/vereino-enterprise` i na stagingu z obrazem Enterprise). Stan funkcji sprawdzony 2026-12-18. Przed każdą zmianą tekstu o funkcjach sprawdź ją w aplikacji.
+
+O kodzie piszemy „kod źródłowy dostępny publicznie”, nigdy „otwarty kod” ani „open source”, i bez nazwy licencji, dopóki prawnik nie potwierdzi nowej (decyzja D-063 w repo aplikacji).
 
 ## Przed publikacją
 
