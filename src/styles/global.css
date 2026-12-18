@@ -36,6 +36,9 @@ a:hover { color: var(--ink); }
 .band-pitch { background: var(--pitch); color: var(--chalk); }
 .band-deep { background: var(--pitch-deep); color: var(--chalk); }
 .band-bib { background: var(--bib); color: var(--ink); }
+/* Pitch-green links on the bib orange are only 2.8:1; ink with an underline is 5.7:1 (WCAG AA 4.5:1). */
+.band-bib a:not(.btn) { color: var(--ink); text-decoration: underline; }
+.band-bib a:not(.btn):hover { color: var(--pitch-deep); text-decoration-thickness: 2px; }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .stack > * { margin: 0; }
 .prose { max-width: 68ch; }

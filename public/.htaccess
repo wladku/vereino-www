@@ -30,6 +30,9 @@ AddCharset utf-8 .txt .xml
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Keeps pages opened from vereino.org (or opening it) out of its browsing context group; the site opens no
+  # sign-in or payment pop-ups, so nothing relies on window.opener.
+  Header always set Cross-Origin-Opener-Policy "same-origin"
 </IfModule>
 
 <IfModule mod_expires.c>
