@@ -1,6 +1,8 @@
 ---
+import '@fontsource/archivo/400.css'
+import '@fontsource/archivo/700.css'
+import '@fontsource/archivo/800.css'
 import '@fontsource/barlow-condensed/700.css'
-import '@fontsource/barlow-condensed/800.css'
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
 import '@fontsource/ibm-plex-sans/600.css'
@@ -66,7 +68,7 @@ const cta = path === '/pokaz/'
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Vereino: poradniki dla klubów" href={new URL('/blog/rss.xml', Astro.site).href} />
-    <meta name="theme-color" content="#1e5b3a" />
+    <meta name="theme-color" content="#187256" />
     <meta name="google-site-verification" content="qEK8Jyx7iYKhtwLZeE8hjY0ou4l8s4ztyGKdcs7E18w" />
     <meta name="msvalidate.01" content="C43E2992BEE591DF2C9F7E642B3C308D" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -91,7 +93,7 @@ const cta = path === '/pokaz/'
     <header class="site-head">
       <div class="wrap">
         <a class="logo" href="/" aria-label="Vereino, strona główna">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f6f8f5" stroke-width="2.5"></circle><line x1="2" y1="17" x2="32" y2="17" stroke="#f6f8f5" stroke-width="2.5"></line><circle cx="17" cy="17" r="4" fill="#ff6a1f"></circle></svg>
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f6f8f5" stroke-width="2.5"></circle><line x1="2" y1="17" x2="32" y2="17" stroke="#f6f8f5" stroke-width="2.5"></line><circle cx="17" cy="17" r="4" fill="#ff7a59"></circle></svg>
           VEREINO
         </a>
         <nav class="nav" aria-label="Główne menu">
@@ -106,7 +108,7 @@ const cta = path === '/pokaz/'
     <footer class="site-foot">
       <div class="wrap">
         <div class="stack" style="gap:6px">
-          <strong style="color:#f6f8f5">Vereino</strong>
+          <strong style="color:#fff;font-size:17px">Vereino</strong>
           <span>Prowadzisz klub po godzinach? Mniej telefonów, więcej czasu na to, co kochasz.</span>
           <span>Operator serwisu: Władysław Kuć · <a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a></span>
         </div>

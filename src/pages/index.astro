@@ -51,9 +51,11 @@ const jsonLd = [
   <section class="band-pitch hero">
     <div class="wrap split" style="padding-block:clamp(40px,6vw,64px) clamp(56px,8vw,88px)">
       <div class="main stack" style="gap:22px">
-        <span class="eyebrow">Prowadzisz klub po godzinach?</span>
-        <h1>Sobota, 8:30.<br />Wszyscy wiedzą gdzie.</h1>
-        <p class="lead" style="color:var(--on-pitch)">Mniej telefonów, więcej czasu na to, co kochasz. Terminy, zbiórki, obecności, składki i wiadomości klubu w jednym miejscu, w telefonie trenera i rodzica, bez instalowania aplikacji.</p>
+        <div class="stack" style="gap:14px">
+          <h1>Prowadzisz klub po godzinach?</h1>
+          <p class="sub">Sobota, 8:30. Wszyscy wiedzą gdzie.</p>
+        </div>
+        <p class="lead">Mniej telefonów, więcej czasu na to, co kochasz. Terminy, zbiórki, obecności, składki i wiadomości klubu w jednym miejscu, w telefonie trenera i rodzica, bez instalowania aplikacji.</p>
         <div class="btns">
           <a class="btn btn-bib" href="/pokaz/" data-cta="demo_hero">Zobacz demo</a>
           <a class="btn btn-ghost" href="/pokaz/#zgloszenie" data-cta="klub_testowy_hero">Załóż klub testowy</a>
@@ -93,7 +95,7 @@ const jsonLd = [
         </ul>
       </div>
       <div class="side">
-        <div class="card" style="max-width:340px;width:100%;gap:12px;box-shadow:0 20px 40px rgba(16,35,26,.12)" role="img" aria-label="Przypomnienie e-mailem: Potwierdź do czw. 12:00, Sparing, sobota 28 listopada, z przyciskami Będzie i Nie będzie">
+        <div class="card mail" style="max-width:400px;width:100%;gap:12px" role="img" aria-label="Przypomnienie e-mailem: Potwierdź do czw. 12:00, Sparing, sobota 28 listopada, z przyciskami Będzie i Nie będzie">
           <span class="muted" style="font-size:13px">E-mail od klubu</span>
           <strong>Potwierdź do czw., 26 lis, 12:00: Sparing, sob., 28 lis</strong>
           <span style="font-size:15px">Antek jest powołany na sparing. Zbiórka 8:30, Orlik, ul. Szkolna 4.</span>
@@ -104,7 +106,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band" id="jak-to-dziala">
+  <section class="band band-pitch" id="jak-to-dziala">
     <div class="wrap stack" style="gap:36px">
       <div class="stack" style="max-width:760px">
         <span class="eyebrow">Jak to działa w Vereino</span>
@@ -135,19 +137,17 @@ const jsonLd = [
   </section>
 
   <section class="band band-deep">
-    <div class="wrap split">
-      <div class="main stack">
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack" style="max-width:760px">
         <span class="eyebrow">Klub prowadzi Orlik?</span>
         <h2>Obiekt w tym samym kalendarzu co treningi</h2>
-        <p style="color:var(--on-pitch)">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
+        <p class="lead">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
       </div>
-      <div class="side">
-        <div class="grid mono" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:360px">
-          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">GRAFIK</span><strong style="font-size:22px">publiczny</strong></div>
-          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">REZERWACJE</span><strong style="font-size:22px">online</strong></div>
-          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">MURAWA</span><strong style="font-size:22px">przerwy</strong></div>
-          <div class="card" style="background:transparent;border-color:rgba(246,248,245,.25)"><span class="muted" style="font-size:12px">RAPORT</span><strong style="font-size:22px">dla gminy</strong></div>
-        </div>
+      <div class="pitch-tiles">
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"></rect><path d="M4 12h24M10 3v6M22 3v6M9 18h14M9 23h9"></path></svg><small>Grafik</small><b>publiczny</b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"></rect><path d="M13 16l2.5 2.5L20 13M14 25h4"></path></svg><small>Rezerwacje</small><b>online</b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26M7 26c0-6 2-10 4-13M12 26c0-8 2-13 5-17M18 26c0-5 1-9 3-12M24 26c0-4 1-7 3-9"></path></svg><small>Murawa</small><b>przerwy</b></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"></path><path d="M19 3v6h6M12 16h9M12 21h9"></path></svg><small>Raport</small><b>dla gminy</b></div>
       </div>
     </div>
   </section>
@@ -170,24 +170,24 @@ const jsonLd = [
   </section>
 
   <section class="band band-white">
-    <div class="wrap grid" style="gap:32px">
-      <div class="stack">
+    <div class="wrap trio">
+      <div class="card">
         <span class="eyebrow">Dane i RODO</span>
-        <h2 style="font-size:clamp(30px,3.6vw,42px)">Dane dzieci pod kontrolą klubu</h2>
+        <h2>Dane dzieci pod kontrolą klubu</h2>
         <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu tylko data ważności badań (za zgodą) i to, czy nieobecność to choroba czy kontuzja: bez diagnoz i skanów. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
-        <p><a href="/bezpieczenstwo-danych/">Jak chronimy dane</a></p>
+        <p class="more"><a href="/bezpieczenstwo-danych/">Jak chronimy dane →</a></p>
       </div>
-      <div class="stack">
+      <div class="card">
         <span class="eyebrow">Kod do wglądu</span>
-        <h2 style="font-size:clamp(30px,3.6vw,42px)">Dane zawsze możecie zabrać</h2>
+        <h2>Dane zawsze możecie zabrać</h2>
         <p>Kod źródłowy Vereino jest dostępny publicznie. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
-        <p><a href="https://github.com/wladku/Vereino">Kod na GitHubie</a></p>
+        <p class="more"><a href="https://github.com/wladku/Vereino">Kod na GitHubie →</a></p>
       </div>
-      <div class="stack">
+      <div class="card">
         <span class="eyebrow">Kto za tym stoi</span>
-        <h2 style="font-size:clamp(30px,3.6vw,42px)">Zbudowane z klubowej ławki</h2>
+        <h2>Zbudowane z klubowej ławki</h2>
         <p>Władysław Kuć jest wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Na co dzień widzi, ile pracy kosztują listy, składki i ganianie za rodzicami, a gotowe systemy były za drogie albo przeładowane.</p>
-        <p><a href="/kontakt/">Napisz do Władka</a></p>
+        <p class="more"><a href="/kontakt/">Napisz do Władka →</a></p>
       </div>
     </div>
   </section>
@@ -203,15 +203,13 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band band-bib">
-    <div class="wrap split">
-      <div class="main stack">
-        <h2 style="font-size:clamp(36px,5vw,62px)">Sprawdź Vereino w swoim klubie</h2>
-        <p style="font-size:18px">W 1–2 dni robocze zakładamy klub testowy z Waszą nazwą, herbem i sekcjami, na przykładowych danych. Trener dostaje zaproszenie e-mailem.</p>
-      </div>
-      <div class="side" style="flex-direction:column;gap:8px;align-items:stretch;max-width:320px">
-        <a class="btn btn-ink" href="/pokaz/#zgloszenie" data-cta="klub_testowy_dol">Załóż klub testowy</a>
-        <span style="text-align:center;font-size:15px">albo <a href="/kontakt/" data-cta="rozmowa_dol">umów rozmowę</a></span>
+  <section class="band cta-end">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Sprawdź Vereino w swoim klubie</h2>
+        <p>W 1–2 dni robocze zakładamy klub testowy z Waszą nazwą, herbem i sekcjami, na przykładowych danych. Trener dostaje zaproszenie e-mailem.</p>
+        <a class="btn btn-bib" href="/pokaz/#zgloszenie" data-cta="klub_testowy_dol">Załóż klub testowy</a>
+        <p style="font-size:15px">albo <a href="/kontakt/" data-cta="rozmowa_dol">umów rozmowę</a></p>
       </div>
     </div>
   </section>
