@@ -118,7 +118,7 @@ const parts: Part[] = [
   {
     id: 'skarbnik',
     eyebrow: 'Skarbnik',
-    title: 'Kto zapłacił, widać od razu',
+    title: 'Widać od razu, kto zapłacił',
     lead: 'Wyciąg z banku sam dopasowuje wpłaty, a gotówka od trenera ma potwierdzenie. W podstawowej cenie.',
     video: { src: '/pokaz/r02.mp4', poster: '/pokaz/r02.jpg', note: 'Scena z kobietą wygenerowana przez AI. Ekrany: fikcyjny klub demonstracyjny.' },
     items: [
@@ -138,7 +138,7 @@ const parts: Part[] = [
   {
     id: 'zarzad',
     eyebrow: 'Zarząd i administrator',
-    title: 'Klub w jednym miejscu',
+    title: 'Twój klub w jednym miejscu',
     lead: 'Ludzie, umowy, stroje i strona klubu. Każda rola widzi tylko to, czego potrzebuje.',
     items: [
       { t: 'Jedna kartoteka osoby z rodziną, rolami i zgodami, z wykrywaniem duplikatów' },
@@ -208,7 +208,7 @@ const data = [
   'Drugi składnik logowania dla administratorów i skarbników.',
   'Eksport danych całego klubu w każdej chwili, eksport i anonimizacja danych osoby na wniosek RODO.',
   'Zdjęcia dzieci publicznie tylko za zgodą rodzica, bez lokalizacji GPS z aparatu.',
-  'Spisane zasady: rejestr 22 czynności przetwarzania, ocena skutków (DPIA) z 17 ryzykami i 30 zasad przechowywania danych; przekażemy je do przeglądu prawnikowi.',
+  'Na piśmie: rejestr 22 czynności przetwarzania, ocena skutków (DPIA) z 17 ryzykami i 30 zasad przechowywania danych; przekażemy je do przeglądu prawnikowi.',
   'Kod źródłowy jest dostępny publicznie na GitHubie: każdy może sprawdzić, co aplikacja robi z danymi.',
 ]
 
@@ -240,7 +240,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
       </figure>
       <div class="stack" style="gap:14px">
         <span class="eyebrow">Na początek</span>
-        <h2>Kim jestem i dlaczego robię Vereino</h2>
+        <h2>Kim jestem i skąd się wzięło Vereino</h2>
         <p class="lead">Jestem wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino robię razem z klubami, które biorą udział w pilotażu.</p>
         <p class="muted">Władysław Kuć</p>
       </div>
@@ -311,7 +311,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   <section class="band" id="dane">
     <div class="wrap stack" style="gap:14px;max-width:760px">
       <span class="eyebrow">Dane i bezpieczeństwo</span>
-      <h2>Dane są klubu</h2>
+      <h2>Dane należą do klubu</h2>
       <ul class="feat">
         {data.map((t) => <li>{t}</li>)}
       </ul>
@@ -337,7 +337,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
       </figure>
       <div class="stack" style="gap:14px">
         <span class="eyebrow">Pilotaż</span>
-        <h2>Sprawdźcie Vereino na swoim klubie</h2>
+        <h2>Sprawdźcie Vereino w swoim klubie</h2>
         <p class="lead">Zakładamy Wasz klub na przykładowych danych w 1–2 dni. Zaczynacie od jednej drużyny.</p>
         <div class="btns"><a class="btn btn-bib" href="#zgloszenie" data-cta="klub_testowy_demo">Załóż klub testowy</a><a class="btn btn-ghost" href="/pilotaz/">Jak wygląda pilotaż</a></div>
       </div>
