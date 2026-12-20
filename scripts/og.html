@@ -1,0 +1,49 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<!-- Source of public/og.png (1200x630). Render: chrome --headless=new --allow-file-access-from-files --window-size=1200,630 --screenshot=public/og.png scripts/og.html -->
+<link rel="stylesheet" href="../node_modules/@fontsource/archivo/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/archivo/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/archivo/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/700.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:#0d6b4e repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.045) 120px 240px);color:#fff;font-family:Archivo,sans-serif}
+.line{position:absolute;left:840px;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.16)}
+.circle{position:absolute;left:840px;top:315px;width:400px;height:400px;border:2px solid rgba(255,255,255,.16);border-radius:50%;transform:translate(-50%,-50%)}
+.txt{position:absolute;left:80px;top:72px;width:640px}
+.logo{display:flex;align-items:center;gap:14px;font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+h1{margin-top:74px;font:800 72px/1.02 Archivo,sans-serif;letter-spacing:-.025em}
+.sub{margin-top:22px;font:700 36px/1.2 Archivo,sans-serif;letter-spacing:-.01em}
+.tag{display:inline-block;margin-top:40px;background:#ff7a59;color:#fff;font:800 26px/1 Archivo,sans-serif;padding:18px 26px;border-radius:8px}
+.phone{position:absolute;left:870px;top:96px;width:300px;border:10px solid rgba(0,0,0,.5);border-radius:40px;background:#fff padding-box;color:#0a0a0a;padding:20px 14px;font:400 15px/1.45 'IBM Plex Sans',sans-serif;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:10px}
+.muted{color:#6f6f6f}
+.card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.badge{align-self:flex-start;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;background:#ffe6d8;color:#8a3300}
+.times{display:flex;gap:20px;font-family:'JetBrains Mono',monospace}
+.times small{display:block;font-size:11px;color:#6f6f6f}
+.times b{font-size:30px}
+.yn{display:flex;gap:8px}.yn span{flex:1;min-height:42px;border-radius:8px;border:1px solid #e5e5e5;display:flex;align-items:center;justify-content:center;font-weight:600}
+.yn span:first-child{background:#171717;color:#fafafa;border-color:#171717}
+</style></head><body>
+<div class="line"></div><div class="circle"></div>
+<div class="txt">
+  <div class="logo"><svg width="46" height="46" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="2" y1="17" x2="32" y2="17" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="4" fill="#ff7a59"/></svg>VEREINO</div>
+  <h1>Prowadzisz klub po&nbsp;godzinach?</h1>
+  <p class="sub">Sobota, 8:30. Wszyscy wiedzą gdzie.</p>
+  <span class="tag">Pilotaż: 3 miesiące bez opłat</span>
+</div>
+<div class="phone">
+  <span class="muted">Kalendarz · Rocznik 2015</span>
+  <div class="card">
+    <span class="badge">Sparing · wyjazd</span>
+    <strong style="font-size:19px">sobota, 28 listopada</strong>
+    <div class="times"><div><small>ZBIÓRKA</small><b>8:30</b></div><div><small>START</small><b>9:00</b></div></div>
+    <span style="font-size:14px;white-space:nowrap">Orlik, ul. Szkolna 4 · <u>Otwórz mapę</u></span>
+    <span style="color:#8a3300;font-weight:600">Potwierdź do czw., 26 lis, 12:00</span>
+    <div class="yn"><span>Będzie</span><span>Nie będzie</span></div>
+  </div>
+</div>
+</body></html>
