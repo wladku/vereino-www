@@ -5,26 +5,50 @@ import { getPublishedPosts, SERIES } from '../../lib/posts'
 
 const posts = await getPublishedPosts()
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
+// Pictures chosen by Ida (2026-12-20). Swimming: her drawing, not a photo, because the photo showed a child's face.
+// A post without a picture gets a green pitch.
+const covers: Record<string, { src: string; drawn?: boolean }> = {
+  'jak-oceniac-postepy-w-plywaniu': { src: '/blog/plywanie.svg', drawn: true },
+  'lista-obecnosci-w-akademii': { src: '/blog/lista.jpg' },
+  'rodzice-na-whatsappie': { src: '/blog/telefon.jpg' },
+  'skladki-w-malym-klubie': { src: '/blog/monety.jpg' },
+}
 ---
 <Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników klubów i stowarzyszeń sportowych: obecności, składki, kontakt z rodzicami." path="/blog/">
-  <section class="band">
-    <div class="wrap stack" style="gap:28px;max-width:860px">
-      <span class="eyebrow">Poradniki</span>
+  <section class="page-hero">
+    <div class="wrap">
       <h1>Dla trenerów, koordynatorów i skarbników</h1>
-      <p class="lead muted">Krótko i praktycznie, z tego, co usłyszeliśmy w klubach.</p>
-      <p>Seria <a href={SERIES.path}>„{SERIES.name}”</a>: co dwa tygodnie jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach.</p>
-      <div class="post-list">
-        {posts.map((p) => (
-          <a href={`/blog/${p.id}/`}>
-            <article class="card">
-              <span class="muted mono" style="font-size:13px">{fmt.format(p.data.date)}</span>
-              <h2 style="font-size:30px">{p.data.title}</h2>
-              <p class="muted">{p.data.description}</p>
-            </article>
-          </a>
-        ))}
+      <p class="lead">Krótko i praktycznie, z tego, co usłyszeliśmy w klubach.</p>
+      <p class="lead">Seria <a href={SERIES.path}>„{SERIES.name}”</a>: co dwa tygodnie jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="posts">
+        {posts.map((p) => {
+          const c = covers[p.id]
+          return (
+            <a class="post" href={`/blog/${p.id}/`}>
+              <span class={c ? (c.drawn ? 'cov drawn' : 'cov photo') : 'cov'} aria-hidden="true">
+                {c && <img src={c.src} alt="" loading="lazy" decoding="async" />}
+              </span>
+              <span class="txt">
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt.format(p.data.date)}</time>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.description}</p>
+              </span>
+            </a>
+          )
+        })}
       </div>
-      <NewsletterForm source="/blog/" />
+      <div style="margin-top:56px">
+        <NewsletterForm source="/blog/" plain />
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .posts :global(.cov.drawn img) { object-fit: contain; }
+</style>

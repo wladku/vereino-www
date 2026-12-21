@@ -9,17 +9,17 @@ const { source = 'kontakt' } = Astro.props
   <div class="hp" aria-hidden="true">
     <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
   </div>
-  <label for="f-imie">Imię
+  <label for="f-imie">Imię<span class="req" aria-hidden="true">*</span>
     <input id="f-imie" name="imie" type="text" autocomplete="given-name" required maxlength="80" />
   </label>
-  <label for="f-kontakt">Telefon lub e-mail
-    <span class="hint">Oddzwonimy albo odpiszemy, jak wolisz.</span>
+  <label for="f-kontakt">Telefon lub e-mail<span class="req" aria-hidden="true">*</span>
+    <span class="hint below">Oddzwonimy albo odpiszemy, jak wolisz.</span>
     <input id="f-kontakt" name="kontakt" type="text" autocomplete="email" required maxlength="120" />
   </label>
-  <label for="f-klub">Klub i miejscowość
+  <label for="f-klub">Klub i miejscowość<span class="req" aria-hidden="true">*</span>
     <input id="f-klub" name="klub" type="text" required maxlength="160" placeholder="np. UKS Orlik, Zielonka" />
   </label>
-  <label for="f-liczba">Ilu macie zawodników? <span class="hint">(nieobowiązkowe)</span>
+  <label for="f-liczba">Ilu macie zawodników?
     <select id="f-liczba" name="liczba">
       <option value="">Wybierz</option>
       <option>do 60</option>
@@ -27,7 +27,7 @@ const { source = 'kontakt' } = Astro.props
       <option>ponad 100</option>
     </select>
   </label>
-  <label for="f-sekcje">Sekcje <span class="hint">(nieobowiązkowe)</span>
+  <label for="f-sekcje">Sekcje
     <select id="f-sekcje" name="sekcje">
       <option value="">Wybierz</option>
       <option>tylko piłka nożna</option>
@@ -35,7 +35,7 @@ const { source = 'kontakt' } = Astro.props
       <option>bez piłki</option>
     </select>
   </label>
-  <label for="f-rola">Twoja rola w klubie <span class="hint">(nieobowiązkowe)</span>
+  <label for="f-rola">Twoja rola w klubie
     <select id="f-rola" name="rola">
       <option value="">Wybierz</option>
       <option>trener</option>
@@ -45,7 +45,7 @@ const { source = 'kontakt' } = Astro.props
       <option>inna</option>
     </select>
   </label>
-  <label for="f-skad">Skąd o nas wiesz? <span class="hint">(nieobowiązkowe)</span>
+  <label class="wide" for="f-skad">Skąd o nas wiesz?
     <select id="f-skad" name="skad" data-skad>
       <option value="">Wybierz</option>
       <option>Facebook</option>
@@ -59,12 +59,12 @@ const { source = 'kontakt' } = Astro.props
       <option value="inne">inne</option>
     </select>
   </label>
-  <label for="f-skad-inne" data-skad-inne hidden>Skąd dokładnie?
+  <label class="wide" for="f-skad-inne" data-skad-inne hidden>Skąd dokładnie?
     <input id="f-skad-inne" name="skad_inne" type="text" maxlength="120" />
   </label>
   <label class="check" for="f-zgoda">
     <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required />
-    <span>Chcę, żeby Vereino skontaktowało się ze mną w sprawie pokazu i pilotażu. Dane z formularza przetwarzamy tylko w tym celu, zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
+    <span><span class="req" aria-hidden="true">*</span> Chcę, żeby Vereino skontaktowało się ze mną w sprawie pokazu i pilotażu. Dane z formularza przetwarzamy tylko w tym celu, zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
   </label>
   <p class="hint" style="margin:0">Prosimy, nie wpisuj tu danych zawodników ani dzieci.</p>
   <div class="btns">

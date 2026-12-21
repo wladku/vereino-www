@@ -46,8 +46,10 @@ const { which } = Astro.props
       <div class="ph-row"><span>Olek <span class="ph-badge" style="background:#ffe6d8;color:#8a3300">badania do 12.12</span></span><span class="ph-badge" style="background:#ddefe2;color:#1e5b3a">Obecny</span></div>
       <div class="ph-row"><span>Szymon</span><span class="ph-badge">Oczekiwany</span></div>
     </div>
-    <div class="ph-row"><span class="ph-btn">Wszyscy zadeklarowani obecni</span></div>
-    <div class="ph-row"><span class="ph-btn on">Zapisz</span></div>
+    <div class="ph-end">
+      <div class="ph-row"><span class="ph-btn">Wszyscy zadeklarowani obecni</span></div>
+      <div class="ph-row"><span class="ph-btn on">Zapisz</span></div>
+    </div>
   </div>
 )}
 {which === 'dues' && (
@@ -61,6 +63,6 @@ const { which } = Astro.props
       <div class="ph-row"><span>Wyciąg MT940 · dopasowane 41</span><span class="mono">✓</span></div>
       <div class="ph-row"><span>Gotówka od trenera</span><span class="mono">480,00</span></div>
     </div>
-    <div class="ph-row"><span class="ph-btn">Eksport CSV</span></div>
+    <div class="ph-end"><div class="ph-row"><span class="ph-btn">Eksport CSV</span></div></div>
   </div>
 )}

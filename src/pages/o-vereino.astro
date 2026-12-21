@@ -35,34 +35,39 @@ const jsonLd = [
 ]
 ---
 <Base title="Czym jest Vereino: aplikacja dla klubów sportowych i stowarzyszeń" description="Vereino w faktach: dla kogo jest, co robi, ile kosztuje, gdzie są dane, kto za tym stoi. Aplikacja w przeglądarce dla klubów sportowych, kod źródłowy dostępny publicznie." path="/o-vereino/" jsonLd={jsonLd}>
-  <section class="band">
-    <div class="wrap prose">
-      <span class="eyebrow">Czym jest Vereino</span>
+  <section class="page-hero">
+    <div class="wrap">
       <h1>Vereino w faktach</h1>
       <p class="lead">Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń. Rodzic, trener, skarbnik i zarząd mają terminy, obecności, składki i wiadomości klubu w jednym miejscu, zamiast grupy na komunikatorze, arkusza i koperty z gotówką.</p>
+    </div>
+  </section>
 
+  <section class="band cz">
+    <div class="wrap">
       <dl class="facts">
-        {facts.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
+        {facts.map(([q, a]) => (<div><dt>{q}</dt><dd>{a}</dd></div>))}
       </dl>
 
-      <h2>Co działa dziś</h2>
-      {features.map(([role, items]) => (
-        <>
-          <h3>{role}</h3>
-          <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
-        </>
-      ))}
-      <p class="muted">Na tej stronie wymieniamy tylko to, co już działa. Plany są na stronie <a href="/pokaz/#w-drodze">demo, w części „W drodze”</a>.</p>
+      <h2 class="czh">Co działa dziś</h2>
+      <div class="czroles">
+        {features.map(([role, items]) => (
+          <div class="czr">
+            <h3>{role}</h3>
+            <ul class="dots">{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="cznote">Na tej stronie wymieniamy tylko to, co już działa. Plany są na stronie <a href="/pokaz/#w-drodze">demo, w części „W drodze”</a>.</p>
 
-      <h2>Czym Vereino różni się od innych sposobów</h2>
-      <ul>
-        <li><strong>Grupa na komunikatorze i arkusz:</strong> darmowe, ale terminy giną w czacie, potwierdzeń trzeba szukać, a składki przepisuje się ręcznie. Vereino zostawia czat do rozmów, a terminy, obecności i płatności przenosi w jedno miejsce.</li>
-        <li><strong>Aplikacje do jednej drużyny:</strong> dobre dla jednego zespołu. Vereino obsługuje cały klub z wieloma sekcjami, a rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.</li>
-        <li><strong>Duże systemy dla akademii:</strong> zbudowane dla klubów z biurem i etatami. Vereino jest dla klubu, który prowadzą społecznicy po pracy: rodzic nic nie instaluje, cena jest podana wprost, a kod źródłowy jest dostępny publicznie, a swoje dane klub może zawsze zabrać.</li>
-      </ul>
+      <h2 class="czh">Czym Vereino różni się od innych sposobów</h2>
+      <div class="czdiff">
+        <div class="czd"><h3>Grupa na komunikatorze i arkusz</h3><p>Darmowe, ale terminy giną w czacie, potwierdzeń trzeba szukać, a składki przepisuje się ręcznie. Vereino zostawia czat do rozmów, a terminy, obecności i płatności przenosi w jedno miejsce.</p></div>
+        <div class="czd"><h3>Aplikacje do jednej drużyny</h3><p>Dobre dla jednego zespołu. Vereino obsługuje cały klub z wieloma sekcjami, a rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.</p></div>
+        <div class="czd"><h3>Duże systemy dla akademii</h3><p>Zbudowane dla klubów z biurem i etatami. Vereino jest dla klubu, który prowadzą społecznicy po pracy: rodzic nic nie instaluje, cena jest podana wprost, a kod źródłowy jest dostępny publicznie, a swoje dane klub może zawsze zabrać.</p></div>
+      </div>
 
-      <h2>Linki</h2>
-      <ul>
+      <h2 class="czh">Linki</h2>
+      <ul class="dots czlinks">
         <li><a href="/pilotaz/">Pilotaż i cena</a></li>
         <li><a href="/bezpieczenstwo-danych/">Dane i RODO</a></li>
         <li><a href="/blog/">Poradniki dla klubów</a></li>
@@ -74,8 +79,24 @@ const jsonLd = [
 </Base>
 
 <style>
-  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 1.5em 0; }
-  .facts dt { font-weight: 600; }
-  .facts dd { margin: 0; }
-  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 8px; } }
+  /* Ida: facts as a two-column table with lines, roles and comparisons as tiles */
+  .cz a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(14, 20, 17, .35); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .facts { margin: 0; display: grid; }
+  .facts > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid #eef0ee; }
+  .facts > div:first-child { padding-top: 0; }
+  .facts dt { font: 800 15px/1.5 var(--display); color: var(--pitch); }
+  .facts dd { margin: 0; font-size: 17px; line-height: 1.6; }
+  .czh { margin-top: 80px; font-size: clamp(28px, 3.2vw, 40px); }
+  .czroles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; margin-top: 28px; }
+  .czr, .czd { background: var(--alt); border-radius: 8px; padding: 26px 24px; }
+  .czr h3 { font: 800 12px/1.3 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--bib-ink); margin-bottom: 12px; }
+  .czr .dots { gap: 8px; }
+  .czr .dots li { font-size: 15px; line-height: 1.45; }
+  .cznote { margin-top: 22px; font-size: 15px; opacity: .75; }
+  .czdiff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .czd h3 { font-size: 20px; line-height: 1.3; }
+  .czd p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; }
+  .czlinks { margin-top: 20px; }
+  .czlinks li { font-size: 17px; }
+  @media (max-width: 900px) { .czdiff { grid-template-columns: 1fr; } .facts > div { grid-template-columns: 1fr; gap: 4px; } }
 </style>

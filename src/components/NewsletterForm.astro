@@ -9,18 +9,21 @@ interface Props {
   id?: string
   title?: string
   lead?: string
+  /** Heading and text above a form card instead of one card (Ida's look for the blog list). */
+  plain?: boolean
 }
 const {
   source,
   id = 'nl',
   title = 'Newsletter „Postępy bez zgadywania”',
+  plain = false,
   lead = 'Jak oceniać postępy dzieci w klubie i szkole sportowej. Nowy odcinek zwykle co dwa tygodnie, po potwierdzeniu e-mailem dostajesz wzory do wydruku.',
 } = Astro.props
 const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
 ---
-<div class="card nl-card" id="zapis" style="border-top:4px solid var(--bib)">
-  <strong style="font-size:20px">{title}</strong>
-  <p class="muted">{lead}</p>
+<div class={plain ? 'nl-plain' : 'card nl-card'} id="zapis" style={plain ? undefined : 'border-top:4px solid var(--bib)'}>
+  {plain ? <h2>{title}</h2> : <strong style="font-size:20px">{title}</strong>}
+  <p class={plain ? 'lead' : 'muted'}>{lead}</p>
   <form class="form" method="post" action="/api/newsletter.php" data-nl>
     <input type="hidden" name="akcja" value="zapis" />
     <input type="hidden" name="zrodlo" value={source} />
@@ -30,10 +33,10 @@ const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
     <div class="hp" aria-hidden="true">
       <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
     </div>
-    <label for={`${id}-email`}>E-mail
+    <label for={`${id}-email`}>E-mail<span class="req" aria-hidden="true">*</span>
       <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="120" />
     </label>
-    <label for={`${id}-rola`}>Kim jesteś? <span class="hint">(nieobowiązkowe)</span>
+    <label for={`${id}-rola`}>Kim jesteś?
       <select id={`${id}-rola`} name="rola">
         <option value="">Wybierz</option>
         <option>trener</option>
@@ -42,7 +45,7 @@ const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
         <option>zarząd</option>
       </select>
     </label>
-    <label for={`${id}-dyscyplina`}>Dyscyplina <span class="hint">(nieobowiązkowe)</span>
+    <label for={`${id}-dyscyplina`}>Dyscyplina
       <input id={`${id}-dyscyplina`} name="dyscyplina" type="text" maxlength="60" list={`${id}-dyscypliny`} placeholder="np. pływanie, piłka nożna" />
       <datalist id={`${id}-dyscypliny`}>
         <option value="pływanie"></option>
@@ -56,7 +59,7 @@ const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
     </label>
     <label class="check" for={`${id}-zgoda`}>
       <input id={`${id}-zgoda`} name="zgoda" type="checkbox" value="tak" required />
-      <span>{zgoda.tresc} Zasady są w <a href="/polityka-prywatnosci/#newsletter">polityce prywatności</a>.</span>
+      <span><span class="req" aria-hidden="true">*</span> {zgoda.tresc} Zasady są w <a href="/polityka-prywatnosci/#newsletter">polityce prywatności</a>.</span>
     </label>
     <p class="hint" style="margin:0">Wyślemy e-mail z linkiem do potwierdzenia. Bez potwierdzenia nic więcej nie przyjdzie.</p>
     <div class="btns">
@@ -72,3 +75,9 @@ const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
   const params = new URLSearchParams(location.search)
   document.querySelectorAll<HTMLInputElement>('form[data-nl] input[data-utm]').forEach((el) => { el.value = (params.get(el.dataset.utm ?? '') ?? '').slice(0, 80) })
 </script>
+
+<style is:global>
+  .nl-plain > p { margin: 12px 0 28px; }
+  .nl-card .form { box-shadow: none; padding: 0; background: transparent; }
+  .nl-card .form input, .nl-card .form select { background: #fff; }
+</style>
