@@ -63,7 +63,7 @@ const jsonLd = [
         </div>
         <p class="muted" style="font-size:15px">Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń. Pilotaż z klubami z Małopolski, 3 miesiące bez opłat.</p>
       </div>
-      <div class="side"><Phones which="match" /></div>
+      <div class="side"><Phones which="match" animate /></div>
     </div>
   </section>
 
@@ -74,7 +74,7 @@ const jsonLd = [
         <h2>Grupa na Messengerze, Excel i koperta z gotówką</h2>
         <p class="lead">Tak działa większość klubów, z którymi rozmawialiśmy. Działa, dopóki ktoś nie przewinie czatu za daleko.</p>
       </div>
-      <div class="grid pain">
+      <div class="grid pain" data-reveal>
         <div class="card"><span class="tag">8:30 czy 9:30?</span><p>W poście jedna godzina zbiórki, w ankiecie druga. Rodzic sprawdza dzień wcześniej, przewijając historię czatu.</p></div>
         <div class="card"><span class="tag">Nie ten Orlik</span><p>Adres zamiast pinezki i rodzina jedzie na boisko w sąsiedniej gminie. Pół godziny spóźnienia na mecz.</p></div>
         <div class="card"><span class="tag">Kto zapłacił?</span><p>Gotówka u trenera, lista na kopercie, przelewy przepisywane ręcznie. Zaległości widać dopiero na koniec miesiąca.</p></div>
@@ -95,7 +95,7 @@ const jsonLd = [
           <li><strong>Grupa na WhatsAppie zostaje.</strong> Vereino trzyma terminy, obecności i płatności, a czat zostaje do luźnych rozmów.</li>
         </ul>
       </div>
-      <div class="side">
+      <div class="side" data-reveal>
         <div class="card mail" style="max-width:400px;width:100%;gap:12px" role="img" aria-label="Przypomnienie e-mailem: Potwierdź do czw. 12:00, Sparing, sobota 28 listopada, z przyciskami Będzie i Nie będzie">
           <span class="muted" style="font-size:13px">E-mail od klubu</span>
           <strong>Potwierdź do czw., 26 lis, 12:00: Sparing, sob., 28 lis</strong>
@@ -113,7 +113,7 @@ const jsonLd = [
         <span class="eyebrow">Jak to działa w Vereino</span>
         <h2>Rodzic, trener i skarbnik w jednym miejscu</h2>
       </div>
-      <div class="three">
+      <div class="three" data-reveal>
         <figure><Phones which="calendar" /><figcaption><strong>Rodzic wie, gdzie i kiedy</strong><span>Godzina zbiórki osobno od startu, miejsce z mapą, każda zmiana ogłoszona w aplikacji i e-mailem.</span></figcaption></figure>
         <figure><Phones which="attendance" /><figcaption><strong>Trener zna skład przed treningiem</strong><span>Lista obecności na boisku w kilkanaście sekund, znaczniki kończących się badań, jednostki liczą się same.</span></figcaption></figure>
         <figure><Phones which="dues" /><figcaption><strong>Skarbnik widzi zaległości od razu</strong><span>Wyciąg z banku dopasowuje wpłaty po kodzie płatnika, gotówka od trenera ma potwierdzenie, a dane można wyeksportować do CSV.</span></figcaption></figure>
@@ -129,7 +129,7 @@ const jsonLd = [
         <h2>Co widzi rodzic, trener, koordynator i zarząd</h2>
         <p class="lead">Wszystko poniżej działa w aplikacji dziś.</p>
       </div>
-      <div class="roles">
+      <div class="roles" data-reveal>
         {roles.map((r) => (
           <div><h3>{r.name}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
         ))}
@@ -144,11 +144,13 @@ const jsonLd = [
         <h2>Obiekt w tym samym kalendarzu co treningi</h2>
         <p class="lead">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
       </div>
-      <div class="pitch-tiles">
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"></rect><path d="M4 12h24M10 3v6M22 3v6M9 18h14M9 23h9"></path></svg><small>Grafik</small><b>publiczny</b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"></rect><path d="M13 16l2.5 2.5L20 13M14 25h4"></path></svg><small>Rezerwacje</small><b>online</b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26M7 26c0-6 2-10 4-13M12 26c0-8 2-13 5-17M18 26c0-5 1-9 3-12M24 26c0-4 1-7 3-9"></path></svg><small>Murawa</small><b>przerwy</b></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"></path><path d="M19 3v6h6M12 16h9M12 21h9"></path></svg><small>Raport</small><b>dla gminy</b></div>
+      <div class="pitch-tiles" data-draw>
+        <span class="pl pl-top" aria-hidden="true"></span><span class="pl pl-bottom" aria-hidden="true"></span><span class="pl pl-left" aria-hidden="true"></span><span class="pl pl-right" aria-hidden="true"></span><span class="pl pl-mid" aria-hidden="true"></span>
+        <svg class="pl-circle" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="55" pathLength="1"></circle></svg>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"></rect><path d="M4 12h24M10 3v6M22 3v6"></path><path class="ic-draw" pathLength="1" d="M9 18h14"></path><path class="ic-draw ic-d2" pathLength="1" d="M9 23h9"></path></svg><b>Grafik publiczny</b><span>Kalendarz boiska z godzinami otwarcia i cennikiem, bez logowania.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"></rect><path d="M14 25h4"></path><path class="ic-draw" pathLength="1" d="M13 16l2.5 2.5L20 13"></path></svg><b>Rezerwacje online</b><span>Zgłoszenie z formularza, ważne po akceptacji klubu. Bez telefonów.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26"></path><g class="ic-sway"><path d="M7 26c0-6 2-10 4-13M12 26c0-8 2-13 5-17M18 26c0-5 1-9 3-12M24 26c0-4 1-7 3-9"></path></g></svg><b>Przerwy na murawę</b><span>Konserwacja w kalendarzu obiektu, obok treningów i rezerwacji.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"></path><path d="M19 3v6h6"></path><path class="ic-draw" pathLength="1" d="M12 16h9"></path><path class="ic-draw ic-d2" pathLength="1" d="M12 21h9"></path></svg><b>Raport dla gminy</b><span>Godziny, wynajmy, wpłaty, incydenty i konserwacja w jednym zestawieniu.</span></div>
       </div>
     </div>
   </section>
@@ -166,7 +168,7 @@ const jsonLd = [
   </section>
 
   <section class="band band-white">
-    <div class="wrap trio">
+    <div class="wrap trio" data-reveal>
       <div class="card">
         <span class="eyebrow">Dane i RODO</span>
         <h2>Dane dzieci pod kontrolą klubu</h2>
@@ -199,7 +201,9 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="cta-box">
+  <section class="cta-box" data-draw>
+    <span class="cta-line" aria-hidden="true"></span>
+    <svg class="cta-circle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1"></circle></svg>
     <div class="wrap cta-in">
         <h2>Sprawdź Vereino w swoim klubie</h2>
         <p>W 1–2 dni robocze zakładamy klub testowy z Waszą nazwą, herbem i sekcjami, na przykładowych danych. Trener dostaje zaproszenie e-mailem.</p>

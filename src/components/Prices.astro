@@ -11,7 +11,7 @@ const tiers = [
   ['Do 400 zawodników', '239 zł'],
 ]
 ---
-<div class="price" id={id}>
+<div class="price" id={id} data-reveal>
   <div><span class="eyebrow">{first}</span><span class="amount">0 zł</span><span class="per">od uruchomienia w klubie</span></div>
   {tiers.map(([who, amount]) => (
     <div><span class="eyebrow">{who}</span><span class="amount">{amount}</span><span class="per">miesięcznie, z VAT</span></div>
