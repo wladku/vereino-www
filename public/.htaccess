@@ -18,6 +18,8 @@ RewriteRule ^ig/?$ /?utm_source=instagram&utm_medium=social&utm_campaign=organic
 RewriteRule ^tt/?$ /?utm_source=tiktok&utm_medium=social&utm_campaign=organic [R=302,L,NE]
 RewriteRule ^yt/?$ /?utm_source=youtube&utm_medium=social&utm_campaign=organic [R=302,L,NE]
 RewriteRule ^qr/?$ /?utm_source=qr&utm_medium=offline&utm_campaign=ulotka [R=302,L,NE]
+# Facebook groups (Władek's own posts and comments in coach groups), separate from the page's organic posts.
+RewriteRule ^grupy/?$ /?utm_source=facebook&utm_medium=groups&utm_campaign=grupy-2027-01 [R=302,L,NE]
 
 ErrorDocument 404 /404.html
 
