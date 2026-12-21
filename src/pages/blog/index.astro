@@ -5,10 +5,10 @@ import { getPublishedPosts, SERIES } from '../../lib/posts'
 
 const posts = await getPublishedPosts()
 const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
-// Pictures chosen by Ida (2026-12-20). Swimming: her drawing, not a photo, because the photo showed a child's face.
+// Pictures chosen by Ida (2026-12-20). Swimming: generated with Gemini (2026-12-21), child only from behind, because Ida's photo showed a child's face.
 // A post without a picture gets a green pitch.
 const covers: Record<string, { src: string; drawn?: boolean }> = {
-  'jak-oceniac-postepy-w-plywaniu': { src: '/blog/plywanie.svg', drawn: true },
+  'jak-oceniac-postepy-w-plywaniu': { src: '/blog/plywanie.jpg' },
   'lista-obecnosci-w-akademii': { src: '/blog/lista.jpg' },
   'rodzice-na-whatsappie': { src: '/blog/telefon.jpg' },
   'skladki-w-malym-klubie': { src: '/blog/monety.jpg' },
