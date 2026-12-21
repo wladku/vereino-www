@@ -238,13 +238,14 @@ body { padding-bottom: 76px; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0; padding-bottom: 20px; color: var(--ink); }
 
-/* Closing call to action: a pitch-green box on white */
-.cta-end { padding-bottom: 0 !important; }
-.cta-box { position: relative; overflow: hidden; background: var(--pitch) var(--stripes); color: #fff; text-align: center; padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* Closing call to action: a full-width pitch-green band (Ida, 2026-12-21) */
+.cta-box { position: relative; overflow: hidden; background: var(--pitch) var(--stripes); color: #fff; text-align: center; padding-block: clamp(56px, 7vw, 96px); }
+.cta-box .cta-in { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .cta-box::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid rgba(255, 255, 255, .16); }
 .cta-box::after { content: ''; position: absolute; left: 50%; top: 50%; width: min(60vw, 340px); aspect-ratio: 1; border: 2px solid rgba(255, 255, 255, .16); border-radius: 50%; transform: translate(-50%, -50%); }
-.cta-box > * { position: relative; z-index: 1; margin: 0; }
-.cta-box p { max-width: 52ch; }
+.cta-box .cta-in { position: relative; z-index: 1; }
+.cta-box .cta-in > * { margin: 0; }
+.cta-box p { max-width: min(52ch, 100%); }
 .cta-box a:not(.btn) { color: #fff; }
 .cta-box .btn { margin-top: 8px; }
 
