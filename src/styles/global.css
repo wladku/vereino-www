@@ -151,6 +151,12 @@ body { padding-bottom: 76px; }
 /* Scroll reveal (data-reveal, script in Base.astro): children rise 40 px and fade in, staggered */
 .reveal-on [data-reveal] > * { opacity: 0; transform: translateY(40px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.2, .7, .3, 1); }
 .reveal-on [data-reveal].revealed > * { opacity: 1; transform: none; }
+/* Contact "Co dalej": each number pops as its step rises in */
+.reveal-on .k-next[data-reveal] > li > span { transform: scale(.4); }
+.reveal-on .k-next[data-reveal].revealed > li > span { transform: none; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.reveal-on .k-next[data-reveal].revealed > li:nth-child(1) > span { transition-delay: .1s; }
+.reveal-on .k-next[data-reveal].revealed > li:nth-child(2) > span { transition-delay: .35s; }
+.reveal-on .k-next[data-reveal].revealed > li:nth-child(3) > span { transition-delay: .6s; }
 @media (max-width: 1000px) { .pain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pain { grid-template-columns: minmax(0, 1fr); } }
 .card { background: var(--card-bg); border: 1px solid transparent; border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }

@@ -167,7 +167,8 @@ const cta = path === '/pokaz/'
           if (e.target.closest('a')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Otwórz menu') }
         })
       })()
-      // Cards marked data-reveal slide up and fade in when scrolled into view, one after another;
+      // Cards marked data-reveal slide up and fade in when scrolled into view, one after another
+      // (data-reveal="250" sets the gap between them in ms, default 110);
       // data-draw only gets the class `revealed`, and its CSS plays the rest (the Orlik pitch).
       // Without JavaScript or with motion turned off they are simply visible.
       ;(function () {
@@ -180,7 +181,7 @@ const cta = path === '/pokaz/'
             // In view: rise in. Back below the bottom edge (scrolled up): hide again, so it rises in on the next way down.
             var stagger = en.target.hasAttribute('data-reveal')
             if (en.isIntersecting) {
-              if (stagger) Array.prototype.forEach.call(en.target.children, function (c, i) { c.style.transitionDelay = i * 110 + 'ms' })
+              if (stagger) { var gap = parseInt(en.target.getAttribute('data-reveal'), 10) || 110; Array.prototype.forEach.call(en.target.children, function (c, i) { c.style.transitionDelay = i * gap + 'ms' }) }
               en.target.classList.add('revealed')
             } else if (en.boundingClientRect.top > 0) {
               if (stagger) Array.prototype.forEach.call(en.target.children, function (c) { c.style.transitionDelay = '0ms' })
