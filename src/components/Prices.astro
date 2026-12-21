@@ -1,0 +1,19 @@
+---
+// Six price tiles (Ida, 2026-12-20): the free months first, in green, then every tier. Same numbers as the
+// JSON-LD offers on the home page and the FAQ; change them together (B-002 in vereino-team).
+interface Props { first?: string; id?: string }
+const { first = 'Pierwsze 3 miesiące', id } = Astro.props
+const tiers = [
+  ['Do 60 zawodników', '49 zł'],
+  ['Do 100 zawodników', '90 zł'],
+  ['Do 150 zawodników', '119 zł'],
+  ['Do 250 zawodników', '169 zł'],
+  ['Do 400 zawodników', '239 zł'],
+]
+---
+<div class="price" id={id}>
+  <div><span class="eyebrow">{first}</span><span class="amount">0 zł</span><span class="per">od uruchomienia w klubie</span></div>
+  {tiers.map(([who, amount]) => (
+    <div><span class="eyebrow">{who}</span><span class="amount">{amount}</span><span class="per">miesięcznie, z VAT</span></div>
+  ))}
+</div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import Phones from '../components/Phones.astro'
+import Prices from '../components/Prices.astro'
 
 // Every feature named here was checked on the app's main branch on 2026-12-18 (rule: say "we have it" only when it works).
 const roles = [
@@ -68,12 +69,12 @@ const jsonLd = [
 
   <section class="band">
     <div class="wrap stack" style="gap:32px">
-      <div class="stack" style="max-width:760px">
+      <div class="stack">
         <span class="eyebrow">Jak jest dziś</span>
         <h2>Grupa na Messengerze, Excel i koperta z gotówką</h2>
-        <p class="muted">Tak działa większość klubów, z którymi rozmawialiśmy. Działa, dopóki ktoś nie przewinie czatu za daleko.</p>
+        <p class="lead">Tak działa większość klubów, z którymi rozmawialiśmy. Działa, dopóki ktoś nie przewinie czatu za daleko.</p>
       </div>
-      <div class="grid">
+      <div class="grid pain">
         <div class="card"><span class="tag">8:30 czy 9:30?</span><p>W poście jedna godzina zbiórki, w ankiecie druga. Rodzic sprawdza dzień wcześniej, przewijając historię czatu.</p></div>
         <div class="card"><span class="tag">Nie ten Orlik</span><p>Adres zamiast pinezki i rodzina jedzie na boisko w sąsiedniej gminie. Pół godziny spóźnienia na mecz.</p></div>
         <div class="card"><span class="tag">Kto zapłacił?</span><p>Gotówka u trenera, lista na kopercie, przelewy przepisywane ręcznie. Zaległości widać dopiero na koniec miesiąca.</p></div>
@@ -88,7 +89,7 @@ const jsonLd = [
         <span class="eyebrow">Największa obawa</span>
         <h2>„Rodzice i tak nie będą klikać”</h2>
         <p class="lead">Dlatego rodzic klika jak najmniej.</p>
-        <ul class="stack" style="padding-left:20px;gap:10px">
+        <ul class="dots">
           <li><strong>Cisza znaczy obecność.</strong> Na zwykły trening rodzic nic nie klika. Zgłasza tylko nieobecność, gdy dziecko jest chore. Na mecz klub może wymagać potwierdzenia z terminem.</li>
           <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR, a przypomnienie e-mailem ma osobisty link: rodzic potwierdza jednym palcem.</li>
           <li><strong>Grupa na WhatsAppie zostaje.</strong> Vereino trzyma terminy, obecności i płatności, a czat zostaje do luźnych rozmów.</li>
@@ -108,14 +109,14 @@ const jsonLd = [
 
   <section class="band band-pitch" id="jak-to-dziala">
     <div class="wrap stack" style="gap:36px">
-      <div class="stack" style="max-width:760px">
+      <div class="stack">
         <span class="eyebrow">Jak to działa w Vereino</span>
         <h2>Rodzic, trener i skarbnik w jednym miejscu</h2>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px">
-        <figure class="stack" style="margin:0;align-items:center"><Phones which="calendar" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Rodzic wie, gdzie i kiedy</strong><span class="muted">Godzina zbiórki osobno od startu, miejsce z mapą, każda zmiana ogłoszona w aplikacji i e-mailem.</span></figcaption></figure>
-        <figure class="stack" style="margin:0;align-items:center"><Phones which="attendance" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Trener zna skład przed treningiem</strong><span class="muted">Lista obecności na boisku w kilkanaście sekund, znaczniki kończących się badań, jednostki liczą się same.</span></figcaption></figure>
-        <figure class="stack" style="margin:0;align-items:center"><Phones which="dues" /><figcaption class="stack" style="gap:4px;max-width:300px"><strong>Skarbnik widzi zaległości od razu</strong><span class="muted">Wyciąg z banku dopasowuje wpłaty po kodzie płatnika, gotówka od trenera ma potwierdzenie, a dane można wyeksportować do CSV.</span></figcaption></figure>
+      <div class="three">
+        <figure><Phones which="calendar" /><figcaption><strong>Rodzic wie, gdzie i kiedy</strong><span>Godzina zbiórki osobno od startu, miejsce z mapą, każda zmiana ogłoszona w aplikacji i e-mailem.</span></figcaption></figure>
+        <figure><Phones which="attendance" /><figcaption><strong>Trener zna skład przed treningiem</strong><span>Lista obecności na boisku w kilkanaście sekund, znaczniki kończących się badań, jednostki liczą się same.</span></figcaption></figure>
+        <figure><Phones which="dues" /><figcaption><strong>Skarbnik widzi zaległości od razu</strong><span>Wyciąg z banku dopasowuje wpłaty po kodzie płatnika, gotówka od trenera ma potwierdzenie, a dane można wyeksportować do CSV.</span></figcaption></figure>
       </div>
       <p class="phone-note" style="max-width:none">Ekrany narysowane na podstawie aplikacji, z przykładowym klubem i wymyślonymi nazwiskami.</p>
     </div>
@@ -123,10 +124,10 @@ const jsonLd = [
 
   <section class="band band-white" id="funkcje">
     <div class="wrap stack" style="gap:32px">
-      <div class="stack" style="max-width:760px">
+      <div class="stack">
         <span class="eyebrow">Funkcje</span>
         <h2>Co widzi rodzic, trener, koordynator i zarząd</h2>
-        <p class="muted">Wszystko poniżej działa w aplikacji dziś.</p>
+        <p class="lead">Wszystko poniżej działa w aplikacji dziś.</p>
       </div>
       <div class="roles">
         {roles.map((r) => (
@@ -138,7 +139,7 @@ const jsonLd = [
 
   <section class="band band-deep">
     <div class="wrap stack" style="gap:32px">
-      <div class="stack" style="max-width:760px">
+      <div class="stack">
         <span class="eyebrow">Klub prowadzi Orlik?</span>
         <h2>Obiekt w tym samym kalendarzu co treningi</h2>
         <p class="lead">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
@@ -154,18 +155,13 @@ const jsonLd = [
 
   <section class="band" id="cena">
     <div class="wrap stack" style="gap:28px">
-      <div class="stack" style="max-width:760px">
+      <div class="stack">
         <span class="eyebrow">Pilotaż i cena</span>
         <h2>Najpierw sprawdźcie, potem płaćcie</h2>
-        <p class="muted">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujecie Vereino i mówicie nam, co uprościć.</p>
+        <p class="lead">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujecie Vereino i mówicie nam, co uprościć.</p>
       </div>
-      <div class="price">
-        <div><span class="eyebrow">Pierwsze 3 miesiące</span><span class="amount">0 zł</span><span class="per">od uruchomienia w klubie</span></div>
-        <div><span class="eyebrow">Do 60 zawodników</span><span class="amount">49 zł</span><span class="per">miesięcznie, z VAT</span></div>
-        <div><span class="eyebrow">Do 100 zawodników</span><span class="amount">90 zł</span><span class="per">miesięcznie, z VAT</span></div>
-        <a class="price-link" href="/pilotaz/#cennik"><span class="eyebrow">101–400 zawodników</span><span class="amount">od 119 zł</span><span class="per">119 zł do 150, 169 zł do 250, 239 zł do 400 →</span></a>
-      </div>
-      <p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 zawodników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p>
+      <Prices />
+      <div class="cena-note"><p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 zawodników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p></div>
     </div>
   </section>
 
@@ -175,25 +171,25 @@ const jsonLd = [
         <span class="eyebrow">Dane i RODO</span>
         <h2>Dane dzieci pod kontrolą klubu</h2>
         <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu tylko data ważności badań (za zgodą) i to, czy nieobecność to choroba czy kontuzja: bez diagnoz i skanów. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
-        <p class="more"><a href="/bezpieczenstwo-danych/">Jak chronimy dane →</a></p>
+        <p class="more"><a href="/bezpieczenstwo-danych/">Jak chronimy dane</a></p>
       </div>
       <div class="card">
         <span class="eyebrow">Kod do wglądu</span>
         <h2>Dane zawsze możecie zabrać</h2>
         <p>Kod źródłowy Vereino jest dostępny publicznie. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
-        <p class="more"><a href="https://github.com/wladku/Vereino">Kod na GitHubie →</a></p>
+        <p class="more"><a href="https://github.com/wladku/Vereino">Kod na GitHubie</a></p>
       </div>
       <div class="card">
         <span class="eyebrow">Kto za tym stoi</span>
         <h2>Zbudowane z klubowej ławki</h2>
         <p>Władysław Kuć jest wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Na co dzień widzi, ile pracy kosztują listy, składki i ganianie za rodzicami, a gotowe systemy były za drogie albo przeładowane.</p>
-        <p class="more"><a href="/kontakt/">Napisz do Władka →</a></p>
+        <p class="more"><a href="/kontakt/">Napisz do Władka</a></p>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap stack faq" style="max-width:860px">
+    <div class="wrap stack faq" style="gap:28px">
       <h2>Pytania</h2>
       <div>
         {faq.map(([q, a]) => (

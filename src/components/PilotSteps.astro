@@ -1,0 +1,125 @@
+---
+// Pilot steps as a zigzag around the halfway line, with a football hopping from step to step (Ida, 2026-12-20).
+// The ball is drawn by the script below; without JavaScript, or with reduced motion, the steps stand still.
+interface Props { steps: [string, string][] }
+const { steps } = Astro.props
+---
+<ol class="zsteps" data-zsteps>
+  {steps.map(([title, text], i) => (
+    <li><span class="n">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+  ))}
+</ol>
+
+<style is:global>
+  .zsteps { position: relative; list-style: none; margin: 40px 0 0; padding: 0; }
+  .zsteps li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; width: calc(50% - 30px); margin-bottom: 46px; }
+  .zsteps li:last-child { margin-bottom: 0; }
+  .zsteps li:nth-of-type(even) { margin-left: calc(50% + 30px); }
+  .zsteps li:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr) 40px; text-align: right; }
+  .zsteps li:nth-of-type(odd) .n { order: 2; }
+  .zsteps .n { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: var(--pitch); color: #fff; display: grid; place-items: center; font: 800 17px/1 var(--display); transition: opacity .15s; }
+  .zsteps .n.on { opacity: 0; }
+  .zsteps h3 { font-size: 20px; margin-top: 6px; }
+  .zsteps p { margin: 4px 0 0; }
+  .zsteps .spath { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
+  .zsteps .spath path { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+  .zsteps .ball { position: absolute; left: 0; top: 0; width: 40px; height: 40px; z-index: 2; pointer-events: none; transform-origin: 50% 100%; will-change: transform; opacity: 0; transition: opacity .3s; }
+  .zsteps .ball svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 5px rgba(14, 20, 17, .22)) drop-shadow(0 1px 1px rgba(14, 20, 17, .2)); }
+  @media (max-width: 620px) {
+    .zsteps li, .zsteps li:nth-of-type(even) { width: calc(100% - 44px); margin-left: 0; }
+    .zsteps li:nth-of-type(odd) { grid-template-columns: 40px minmax(0, 1fr); text-align: left; }
+    .zsteps li:nth-of-type(odd) .n { order: 0; }
+  }
+</style>
+
+<script>
+  // Port of Ida's animation: dashed curves between the numbers, the ball hops along them, squashes on landing and
+  // covers the number it stands on; after the last step it fades out and starts again. Runs only while visible.
+  const BALL = '<svg viewBox="0 0 40 40"><defs><radialGradient id="zbsh" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#1c2420" stop-opacity=".16"/><stop offset="1" stop-color="#1c2420" stop-opacity=".42"/></radialGradient><clipPath id="zbcl"><circle cx="20" cy="20" r="19"/></clipPath></defs><g clip-path="url(#zbcl)"><circle cx="20" cy="20" r="19" fill="#f6f6f3"/><g class="bpat"><g fill="#222a26" stroke="#3a423e" stroke-width=".8" stroke-linejoin="round"><path d="M20 13.2l6.4 4.6-2.4 7.5h-8l-2.4-7.5z"/><path d="M20 1.5l4.6 1.2-.6 4.6-4 2-4-2-.6-4.6z"/><path d="M38.6 15.5l-.2 5.2-4.3 1.6-3.3-3.3 1-4.3 4.4-1.2z"/><path d="M31.4 35.6l-4.4 1.9-2.6-3.8 2.2-4.2 4.6.2 1.3 3.9z"/><path d="M8.6 35.6l4.4 1.9 2.6-3.8-2.2-4.2-4.6.2-1.3 3.9z"/><path d="M1.4 15.5l.2 5.2 4.3 1.6 3.3-3.3-1-4.3-4.4-1.2z"/></g><g stroke="#3a423e" stroke-width=".8" fill="none"><path d="M20 9.3v3.9M26.4 17.8l4.4-1.3M24 25.3l2.6 4.2M16 25.3l-2.6 4.2M13.6 17.8l-4.4-1.3"/></g></g><circle cx="20" cy="20" r="19" fill="url(#zbsh)"/><ellipse cx="13.5" cy="10.5" rx="5" ry="3" fill="#fff" opacity=".55" transform="rotate(-30 13.5 10.5)"/></g><circle cx="20" cy="20" r="19" fill="none" stroke="rgba(14,20,17,.25)" stroke-width=".8"/></svg>'
+  const HOP = 820, REST = 480, SEG = HOP + REST, END = 1700, R = 20
+
+  document.querySelectorAll<HTMLOListElement>('[data-zsteps]').forEach((ol) => {
+    const NS = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(NS, 'svg')
+    svg.setAttribute('class', 'spath')
+    svg.setAttribute('aria-hidden', 'true')
+    ol.prepend(svg)
+    const ball = document.createElement('div')
+    ball.className = 'ball'
+    ball.setAttribute('aria-hidden', 'true')
+    ball.innerHTML = BALL
+    ol.appendChild(ball)
+    const pattern = ball.querySelector<SVGGElement>('.bpat')!
+    const ns = [...ol.querySelectorAll<HTMLElement>('.n')]
+    if (ns.length < 2) return
+
+    type P = { x: number; y: number }
+    const ctr = (i: number): P => {
+      const o = ol.getBoundingClientRect(), r = ns[i].getBoundingClientRect()
+      return { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }
+    }
+    const seg = (i: number) => {
+      const a = ctr(i), c = ctr(i + 1), m = (c.y - a.y) * 0.55
+      return { a, c, k1: { x: a.x, y: a.y + m }, k2: { x: c.x, y: c.y - m } }
+    }
+    const cub = (s: ReturnType<typeof seg>, q: number): P => {
+      const { a, c, k1, k2 } = s, u = 1 - q
+      return {
+        x: u * u * u * a.x + 3 * u * u * q * k1.x + 3 * u * q * q * k2.x + q * q * q * c.x,
+        y: u * u * u * a.y + 3 * u * u * q * k1.y + 3 * u * q * q * k2.y + q * q * q * c.y,
+      }
+    }
+    const drawPaths = () => {
+      const o = ol.getBoundingClientRect()
+      svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`)
+      svg.setAttribute('width', String(o.width))
+      svg.setAttribute('height', String(o.height))
+      svg.innerHTML = ns.slice(1).map((_, i) => {
+        const { a, c, k1, k2 } = seg(i)
+        return `<path d="M${a.x} ${a.y}C${k1.x} ${k1.y} ${k2.x} ${k2.y} ${c.x} ${c.y}"/>`
+      }).join('')
+    }
+    const light = (i: number) => ns.forEach((n, k) => n.classList.toggle('on', k === i))
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0, t0 = 0, run = false, rot = 0
+
+    const frame = (ts: number) => {
+      if (!t0) t0 = ts
+      let t = ts - t0
+      const total = SEG * (ns.length - 1) + REST + END
+      if (t >= total) { t0 = ts; t = 0 }
+      let i: number, p: number | null = null, sx = 1, sy = 1, x: number, y: number
+      if (t < REST) i = 0
+      else {
+        const k = Math.floor((t - REST) / SEG)
+        if (k >= ns.length - 1) i = ns.length - 1
+        else {
+          const u = (t - REST) - k * SEG
+          if (u < HOP) { p = u / HOP; i = k } else i = k + 1
+        }
+      }
+      if (p === null) {
+        const q = ctr(i); x = q.x; y = q.y; light(i)
+        const since = t < REST ? t : ((t - REST) % SEG) - HOP
+        if (since >= 0 && since < 170) { const e = Math.sin(since / 170 * Math.PI); sx = 1 + 0.16 * e; sy = 1 - 0.18 * e }
+      } else {
+        const g = seg(i)
+        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
+        const q = p * 0.35 + e * 0.65
+        const P = cub(g, q); x = P.x; y = P.y - Math.sin(q * Math.PI) * 14
+        rot = (g.c.x >= g.a.x ? 1 : -1) * q * 360 + i * 360
+        light(-1)
+      }
+      const gone = t > total - END + 1000
+      ball.style.opacity = gone ? '0' : '1'
+      if (gone) light(-1)
+      ball.style.transform = `translate(${x - R}px,${y - R}px) scale(${sx},${sy})`
+      pattern.setAttribute('transform', `rotate(${rot} 20 20)`)
+      raf = requestAnimationFrame(frame)
+    }
+    const start = () => { drawPaths(); if (run || reduce) return; run = true; t0 = 0; raf = requestAnimationFrame(frame) }
+    const stop = () => { run = false; cancelAnimationFrame(raf) }
+    new ResizeObserver(() => drawPaths()).observe(ol)
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.2 }).observe(ol)
+  })
+</script>

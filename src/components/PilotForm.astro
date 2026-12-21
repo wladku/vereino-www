@@ -12,36 +12,36 @@ const { source = 'pokaz' } = Astro.props
   <div class="hp" aria-hidden="true">
     <label>Nie wypełniaj tego pola <input type="text" name="www" tabindex="-1" autocomplete="off" /></label>
   </div>
-  <label for="p-klub">Pełna nazwa klubu
+  <label for="p-klub">Pełna nazwa klubu<span class="req" aria-hidden="true">*</span>
     <input id="p-klub" name="klub" type="text" required maxlength="160" placeholder="np. UKS Orlik Zielonka" />
   </label>
-  <label for="p-miejsce">Miejscowość
+  <label for="p-miejsce">Miejscowość<span class="req" aria-hidden="true">*</span>
     <input id="p-miejsce" name="miejscowosc" type="text" required maxlength="80" autocomplete="address-level2" />
   </label>
-  <label for="p-strona">Strona klubu albo fanpage
-    <span class="hint">Z niej weźmiemy herb, kolory, sekcje i godziny zajęć. Nazwisk z niej nie przepisujemy.</span>
+  <label class="wide" for="p-strona">Strona klubu albo fanpage
+    <span class="hint below">Z niej weźmiemy herb, kolory, sekcje i godziny zajęć. Nazwisk z niej nie przepisujemy.</span>
     <input id="p-strona" name="strona" type="text" maxlength="200" inputmode="url" placeholder="np. facebook.com/uksorlik" />
   </label>
   <label for="p-sekcje">Nie macie strony? Opiszcie sekcje i roczniki
-    <span class="hint">Wypełnij to pole albo pole wyżej. Np. „piłka nożna: roczniki 2014–2019, pływanie dla 6–10 lat”.</span>
+    <span class="hint below">Wypełnij to pole albo pole wyżej. Np. „piłka nożna: roczniki 2014–2019, pływanie dla 6–10 lat”.</span>
     <textarea id="p-sekcje" name="sekcje" rows="3" maxlength="300"></textarea>
   </label>
-  <label for="p-druzyna">Od której drużyny zaczynacie? <span class="hint">(nieobowiązkowe)</span>
+  <label for="p-druzyna">Od której drużyny zaczynacie?
     <input id="p-druzyna" name="druzyna" type="text" maxlength="120" placeholder="np. Orlik młodszy, rocznik 2016" />
   </label>
-  <label for="p-trener">Imię i nazwisko trenera, który będzie testował
+  <label for="p-trener">Imię i nazwisko trenera, który będzie testował<span class="req" aria-hidden="true">*</span>
     <input id="p-trener" name="trener" type="text" required maxlength="120" autocomplete="name" />
   </label>
-  <label for="p-email">E-mail trenera
-    <span class="hint">Na ten adres przyjdzie zaproszenie do klubu testowego.</span>
+  <label for="p-email">E-mail trenera<span class="req" aria-hidden="true">*</span>
+    <span class="hint below">Na ten adres przyjdzie zaproszenie do klubu testowego.</span>
     <input id="p-email" name="email" type="email" required maxlength="120" autocomplete="email" />
   </label>
-  <label for="p-tel">Telefon do kontaktu <span class="hint">(nieobowiązkowe)</span>
+  <label for="p-tel">Telefon do kontaktu
     <input id="p-tel" name="telefon" type="tel" maxlength="30" autocomplete="tel" />
   </label>
   <label class="check" for="p-zgoda">
     <input id="p-zgoda" name="zgoda" type="checkbox" value="tak" required />
-    <span>Proszę o założenie klubu testowego na przykładowych danych i wysłanie zaproszenia na podany e-mail. Jeśli wpisuję dane innej osoby, wie o tym. Zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
+    <span><span class="req" aria-hidden="true">*</span> Proszę o założenie klubu testowego na przykładowych danych i wysłanie zaproszenia na podany e-mail. Jeśli wpisuję dane innej osoby, wie o tym. Zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
   </label>
   <p class="hint" style="margin:0">Nie wpisuj tu danych zawodników ani dzieci. W klubie testowym wszyscy zawodnicy i rodzice są fikcyjni.</p>
   <div class="btns">

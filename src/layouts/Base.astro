@@ -96,7 +96,8 @@ const cta = path === '/pokaz/'
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#f6f8f5" stroke-width="2.5"></circle><line x1="2" y1="17" x2="32" y2="17" stroke="#f6f8f5" stroke-width="2.5"></line><circle cx="17" cy="17" r="4" fill="#ff7a59"></circle></svg>
           VEREINO
         </a>
-        <nav class="nav" aria-label="Główne menu">
+        <button class="burger" id="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        <nav class="nav" id="menu" aria-label="Główne menu">
           {nav.map((item) => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
         </nav>
         <a class="btn btn-bib head-cta" href={cta.href} data-cta={`${cta.id}_naglowek`}>{cta.label}</a>
@@ -125,6 +126,19 @@ const cta = path === '/pokaz/'
     <div class="mobile-cta"><a class="btn btn-bib" href={cta.href} data-cta={`${cta.id}_telefon`}>{cta.label}</a></div>
     <CookieConsent />
     <script is:inline>
+      // Menu button on phones (Ida): opens the menu under the header; a tap on a link closes it.
+      (function () {
+        var b = document.getElementById('burger'), n = document.getElementById('menu')
+        if (!b || !n) return
+        b.addEventListener('click', function () {
+          var o = n.classList.toggle('open')
+          b.setAttribute('aria-expanded', String(o))
+          b.setAttribute('aria-label', o ? 'Zamknij menu' : 'Otwórz menu')
+        })
+        n.addEventListener('click', function (e) {
+          if (e.target.closest('a')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Otwórz menu') }
+        })
+      })()
       // Which button was clicked: counted in Google Analytics only after consent (gtag.js is not loaded otherwise).
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('[data-cta]')
