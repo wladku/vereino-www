@@ -19,7 +19,7 @@ const { source = 'kontakt' } = Astro.props
   <label for="f-klub">Klub i miejscowość<span class="req" aria-hidden="true">*</span>
     <input id="f-klub" name="klub" type="text" required maxlength="160" placeholder="np. UKS Orlik, Zielonka" />
   </label>
-  <label for="f-liczba">Ilu macie zawodników?
+  <label for="f-liczba">Ilu uczestników ma Twój klub?
     <select id="f-liczba" name="liczba">
       <option value="">Wybierz</option>
       <option>do 60</option>
@@ -66,7 +66,7 @@ const { source = 'kontakt' } = Astro.props
     <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required />
     <span><span class="req" aria-hidden="true">*</span> Chcę, żeby Vereino skontaktowało się ze mną w sprawie pokazu i pilotażu. Dane z formularza przetwarzamy tylko w tym celu, zasady są w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span>
   </label>
-  <p class="hint" style="margin:0">Prosimy, nie wpisuj tu danych zawodników ani dzieci.</p>
+  <p class="hint" style="margin:0">Nie wpisuj tu danych dzieci ani zawodników, wystarczą Twoje.</p>
   <div class="btns">
     <button class="btn btn-bib" type="submit">Wyślij zgłoszenie</button>
   </div>

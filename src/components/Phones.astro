@@ -1,10 +1,46 @@
 ---
 // Three phone screens drawn from the app's own labels (activities, payments, people i18n). Fictional club and names.
 // Replace with screenshots from the demo club when they exist.
-interface Props { which: 'calendar' | 'attendance' | 'dues' | 'match' }
-const { which } = Astro.props
+// animate (match only): a tap on "Będzie" plays in a loop; still for people who turn motion off.
+interface Props { which: 'calendar' | 'attendance' | 'dues' | 'match'; animate?: boolean }
+const { which, animate = false } = Astro.props
 ---
-{which === 'match' && (
+{which === 'match' && animate && (
+  <div class="phone phone-anim" role="img" aria-label="Telefon rodzica: przychodzi powiadomienie Nowa wiadomość z Vereino. Rodzic otwiera aplikację: sparing w sobotę, zbiórka 8:30, start 9:00, Orlik ul. Szkolna 4. Stuka Będzie, etykieta przy Antku zmienia się z Brak odpowiedzi na Będzie i pojawia się komunikat Zapisano: Antek będzie.">
+    <div class="ph-lock" aria-hidden="true">
+      <span class="ph-lock-date">środa, 25 listopada</span>
+      <span class="ph-lock-time">18:42</span>
+      <span class="ph-bell-wrap"><svg class="ph-wave ph-wave-l" viewBox="0 0 16 30" width="16" height="30"><path class="ph-w1" d="M13 8 Q8 15 13 22"/><path class="ph-w2" d="M8 3 Q1 15 8 27"/></svg><svg class="ph-bell" viewBox="0 0 24 24" width="30" height="30"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 19.5a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ph-wave ph-wave-r" viewBox="0 0 16 30" width="16" height="30"><path class="ph-w1" d="M13 8 Q8 15 13 22"/><path class="ph-w2" d="M8 3 Q1 15 8 27"/></svg></span>
+      <div class="ph-notif">
+        <svg viewBox="0 0 34 34" width="30" height="30"><rect width="34" height="34" rx="8" fill="#0d6b4e"/><circle cx="17" cy="17" r="11" fill="none" stroke="#f6f8f5" stroke-width="2.5"/><line x1="6" y1="17" x2="28" y2="17" stroke="#f6f8f5" stroke-width="2.5"/><circle cx="17" cy="17" r="3.5" fill="#ff7a59"/></svg>
+        <span class="ph-notif-text"><span class="ph-notif-app">Vereino · teraz</span><strong>Nowa wiadomość</strong><span>Masz nową wiadomość w Vereino</span></span>
+        <span class="ph-tap ph-tap1"></span>
+      </div>
+    </div>
+    <span class="ph-toast" aria-hidden="true">Zapisano: Antek będzie</span>
+    <span class="ph-muted">Kalendarz · Rocznik 2015</span>
+    <div class="ph-card" style="gap:8px">
+      <span class="ph-badge" style="background:#ffe6d8;color:#8a3300">Sparing · wyjazd</span>
+      <strong style="font-size:17px">sobota, 28 listopada</strong>
+      <div style="display:flex;gap:18px;font-family:var(--mono)">
+        <div style="display:flex;flex-direction:column"><span class="ph-muted" style="font-size:11px">ZBIÓRKA</span><span style="font-size:26px;font-weight:700">8:30</span></div>
+        <div style="display:flex;flex-direction:column"><span class="ph-muted" style="font-size:11px">START</span><span style="font-size:26px;font-weight:700">9:00</span></div>
+      </div>
+      <span>Orlik, ul. Szkolna 4 · <u>Otwórz mapę</u></span>
+      <span style="color:#8a3300;font-weight:600">Potwierdź do czw., 26 lis, 12:00</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:500">Antek</span>
+        <span class="ph-state"><span class="ph-badge ph-none">Brak odpowiedzi</span><span class="ph-badge ph-yes-tag">Będzie</span></span>
+      </div>
+      <div class="ph-row"><span class="ph-btn ph-yes">Będzie<span class="ph-tap ph-tap2" aria-hidden="true"></span></span><span class="ph-btn">Nie będzie</span></div>
+    </div>
+    <div class="ph-card" style="background:#f5f5f5;border-color:#f5f5f5">
+      <strong>Marek Nowak (trener)</strong>
+      <span>Zabieramy stroje wyjazdowe. Kto ma wolne miejsce w aucie, niech dopisze się w Dojazdach.</span>
+    </div>
+  </div>
+)}
+{which === 'match' && !animate && (
   <div class="phone" role="img" aria-label="Telefon rodzica: sparing w sobotę, zbiórka 8:30, start 9:00, Orlik ul. Szkolna 4 z mapą, potwierdź do czwartku 12:00, przyciski Będzie i Nie będzie">
     <span class="ph-muted">Kalendarz · Rocznik 2015</span>
     <div class="ph-card" style="gap:8px">
