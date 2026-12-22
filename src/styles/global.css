@@ -2,7 +2,6 @@
 :root {
   --pitch: #0d6b4e;
   --pitch-head: #187256;
-  --pitch-band: #08583f; /* deeper pitch for the green bands (test 2026-12-21) */
   --pitch-deep: #0e1411;
   --chalk: #ffffff;
   --paper: #ffffff;
@@ -51,8 +50,7 @@ a:hover { color: var(--ink); }
 @media (min-width: 1000px) { .band { padding-block: clamp(44px, 5vw, 72px); } }
 .band-white { background: var(--paper); }
 .band-alt { background: var(--alt); }
-/* test 2026-12-21: green bands in a deeper green of the same hue (no black layer, so it stays saturated); the header keeps its lighter green above them */
-.band-pitch, .band-deep { background: var(--stripes), var(--pitch-band); color: var(--chalk); }
+.band-pitch, .band-deep { background: var(--pitch) var(--stripes); color: var(--chalk); }
 .band-bib { background: var(--bib); color: var(--ink); }
 .band-bib a:not(.btn) { color: var(--ink); text-decoration: underline; }
 .band-bib a:not(.btn):hover { color: var(--ink); text-decoration-thickness: 2px; }
@@ -191,7 +189,7 @@ body { padding-bottom: 76px; }
 .hero .sub { font: 700 clamp(20px, 2.4vw, 28px)/1.2 var(--display); letter-spacing: -.01em; }
 
 /* Subpage hero: green pitch, white title and lead, no eyebrow (Ida) */
-.page-hero { background: var(--stripes), var(--pitch-band); color: #fff; padding-block: clamp(48px, 7vw, 88px); }
+.page-hero { background: var(--pitch) var(--stripes); color: #fff; padding-block: clamp(48px, 7vw, 88px); }
 @media (min-width: 1000px) { .page-hero { padding-block: clamp(48px, 5vw, 72px); } }
 .page-hero .wrap > * + * { margin-top: 16px; }
 .page-hero h1 { color: #fff; }
@@ -398,7 +396,7 @@ body { padding-bottom: 76px; }
 .faq details p { margin: 0; padding-bottom: 20px; color: var(--ink); }
 
 /* Closing call to action: a full-width pitch-green band (Ida, 2026-12-21) */
-.cta-box { position: relative; overflow: hidden; background: var(--stripes), var(--pitch-band); color: #fff; text-align: center; padding-block: clamp(56px, 7vw, 96px); }
+.cta-box { position: relative; overflow: hidden; background: var(--pitch) var(--stripes); color: #fff; text-align: center; padding-block: clamp(56px, 7vw, 96px); }
 .cta-box .cta-in { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .cta-box .cta-line { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, .16); transform-origin: top; }
 .cta-box .cta-circle { position: absolute; left: 50%; top: 50%; width: min(60vw, 340px); height: min(60vw, 340px); transform: translate(-50%, -50%) rotate(-90deg); fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: .6; overflow: visible; }
