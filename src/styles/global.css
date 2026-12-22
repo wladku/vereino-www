@@ -5,8 +5,9 @@
   --pitch-deep: #0e1411;
   --chalk: #ffffff;
   --paper: #ffffff;
-  --card-bg: #f9faf8;
-  --alt: #fafaf9;
+  --card-bg: #f2f5f0; /* test 2026-12-22: was #f9faf8, nearly invisible on white */
+  --card-line: #e2e8df;
+  --alt: #f2f5f0;
   --ink: #0e1411;
   --muted: #3a423e;
   --line: #dfe4dd;
@@ -48,6 +49,8 @@ a:hover { color: var(--ink); }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad-r); }
 .band { padding-block: clamp(56px, 8vw, 88px); }
 @media (min-width: 1000px) { .band { padding-block: clamp(44px, 5vw, 72px); } }
+/* Two light sections in a row: one gap between them, not two paddings added up (test 2026-12-22) */
+.band:not(.band-pitch):not(.band-deep) + .band:not(.band-pitch):not(.band-deep) { padding-top: 0; }
 .band-white { background: var(--paper); }
 .band-alt { background: var(--alt); }
 .band-pitch, .band-deep { background: var(--pitch) var(--stripes); color: var(--chalk); }
@@ -157,7 +160,7 @@ body { padding-bottom: 76px; }
 .reveal-on .k-next[data-reveal].revealed > li:nth-child(3) > span { transition-delay: .6s; }
 @media (max-width: 1000px) { .pain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pain { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--card-bg); border: 1px solid transparent; border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
 .card > * { margin: 0; }
 .card .tag { font: 800 22px/1.25 var(--display); letter-spacing: -.01em; color: var(--ink); }
 .band-pitch .card, .band-deep .card { color: var(--ink); }
@@ -354,16 +357,16 @@ body { padding-bottom: 76px; }
 .status-plan { background: #eef1ee; color: var(--muted); }
 
 .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-.roles > div { background: var(--card-bg); border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+.roles > div { background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .roles h3 { font-size: 22px; }
 .roles ul { margin: 0; padding-left: 18px; font-size: 15px; display: grid; gap: 6px; }
 
 /* Prices: six tiles, three in a row (two on phones), the free months in green (Ida) */
 .price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 700px) { .price { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
-.price > div { border-radius: 8px; padding: 26px 24px; background: var(--alt); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.price > div { border-radius: 8px; padding: 26px 24px; background: var(--alt); border: 1px solid var(--card-line); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 @media (max-width: 700px) { .price > div { padding: 20px 16px; } }
-.price > :first-child { background: var(--pitch-head); color: #fff; } /* same green as the header (test 2026-12-21) */
+.price > :first-child { background: var(--pitch-head); border-color: var(--pitch-head); color: #fff; } /* same green as the header (test 2026-12-21) */
 .price .eyebrow { color: var(--ink); font-size: 12px; letter-spacing: .06em; }
 .price > :first-child .eyebrow, .price > :first-child .per { color: #fff; }
 .price .amount { font: 800 clamp(30px, 3.2vw, 42px)/1.1 var(--display); letter-spacing: -.02em; white-space: nowrap; margin-top: 4px; }
@@ -376,19 +379,22 @@ body { padding-bottom: 76px; }
 
 /* Three cards: data, code, who is behind it; the whole card is the link (Ida) */
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
-.trio .card { position: relative; padding: 30px 28px; gap: 12px; transition: background .15s; }
-.trio .card:hover { background: #f3f5f2; }
+/* Hover (test 2026-12-22): the card stays light; a strip in the demo-button coral (--bib, white text like the button) appears at its bottom; at rest the links stay in the darker --bib-ink so they read well, link and arrow turn white, the arrow nudges right */
+.trio .card { position: relative; overflow: hidden; padding: 30px 28px 0; gap: 12px; }
 .trio .eyebrow { color: var(--ink); font-size: 12px; }
 .trio h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; }
 .trio p { font-size: 16px; }
-.trio .more { margin-top: auto; padding-top: 8px; }
+.trio .more { margin: auto -28px 0; padding: 16px 28px 18px; border-top: 1px solid transparent; transition: background .15s, border-color .15s; }
+.trio .card:hover .more { background: var(--bib); border-top-color: var(--bib); }
+.trio .more a { transition: color .15s; }
+.trio .card:hover .more a { color: #fff; }
 .trio .more a { color: var(--bib-ink); font-weight: 700; text-decoration: none; }
 .trio .more a::before { content: ''; position: absolute; inset: 0; }
 .trio .more a::after { content: '→'; display: inline-block; margin-left: 4px; transition: transform .15s; }
 .trio .card:hover .more a::after { transform: translateX(3px); }
 
 .faq > div { display: grid; gap: 10px; }
-.faq details { background: var(--alt); border-radius: 8px; padding: 0 24px; }
+.faq details { background: var(--alt); border: 1px solid var(--card-line); border-radius: 8px; padding: 0 24px; }
 .faq summary { cursor: pointer; font-weight: 700; font-size: 18px; min-height: 44px; padding-block: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ''; width: 12px; height: 12px; flex: none; margin-right: 4px; opacity: .6; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat; transition: transform .2s; }
@@ -433,6 +439,15 @@ body { padding-bottom: 76px; }
 .pitch-tiles .ic-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pitch-tiles .ic-sway { transform-origin: 16px 26px; transform-box: view-box; }
 @media (max-width: 700px) { .pitch-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pitch-tiles .pl-circle { display: none; } }
+/* Phones: one tile per row, icon on the left, text left-aligned so lines don't break every two words (test 2026-12-22) */
+@media (max-width: 560px) {
+  .pitch-tiles { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 18px; }
+  .pitch-tiles .pl-mid { display: none; }
+  .pitch-tiles > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: start; text-align: left; padding: 0; }
+  .pitch-tiles > div > svg { grid-row: 1 / span 2; width: 56px; height: 56px; padding: 13px; margin: 0; }
+  .pitch-tiles b { font-size: 19px; }
+  .pitch-tiles > div > span { max-width: none; }
+}
 
 /* Hidden state, only when the reveal script runs */
 .reveal-on .pitch-tiles[data-draw] .pl-top, .reveal-on .pitch-tiles[data-draw] .pl-bottom { transform: scaleX(0); }
