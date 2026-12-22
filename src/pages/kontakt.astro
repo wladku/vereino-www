@@ -6,14 +6,14 @@ import ContactForm from '../components/ContactForm.astro'
   <section class="page-hero k-hero">
     <div class="wrap">
       <h1>Umów rozmowę</h1>
-      <p class="lead">20 minut online albo przy kawie, jeśli jesteś blisko Krakowa. Pokażemy aplikację na przykładzie klubu podobnego do Twojego i odpowiemy na pytania zarządu.</p>
+      <p class="lead">20 minut online albo przy kawie, jeśli jesteś blisko Krakowa. Pokażemy aplikację na przykładzie klubu podobnego do Twojego i odpowiemy na wszystkie pytania, Twoje i zarządu.</p>
     </div>
   </section>
 
   <!-- The form card sits on the pitch (Ida, option 2) -->
   <section class="k-form">
     <div class="wrap">
-      <p id="form-error" class="card" style="border-color:var(--bib);display:none;margin-bottom:16px" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy wypełniłeś imię, kontakt i nazwę klubu, albo napisz na kontakt@vereino.org.</p>
+      <p id="form-error" class="card" style="border-color:var(--bib);display:none;margin-bottom:16px" role="alert">Nie udało się wysłać zgłoszenia. Sprawdź, czy są wpisane imię, kontakt i nazwa klubu, albo napisz na kontakt@vereino.org.</p>
       <ContactForm source="kontakt" />
     </div>
   </section>
@@ -22,9 +22,9 @@ import ContactForm from '../components/ContactForm.astro'
     <div class="wrap">
       <h2>Co dalej</h2>
       <ol class="k-next" data-reveal="250">
-        <li><span>1</span><p>Odzywamy się w ciągu 1–2 dni roboczych i ustalamy termin.</p></li>
-        <li><span>2</span><p>Pokaz: 20 minut, bez slajdów, na działającej aplikacji.</p></li>
-        <li><span>3</span><p>Jeśli chcecie spróbować, w 1–2 dni dostajecie środowisko z nazwą i grupami Waszego klubu na przykładowych danych.</p></li>
+        <li><span>1</span><p>Odezwiemy się w ciągu 1–2 dni roboczych i ustalimy termin.</p></li>
+        <li><span>2</span><p>Rozmawiamy 20 minut, bez slajdów, od razu na działającej aplikacji.</p></li>
+        <li><span>3</span><p>Jeśli Ci się spodoba, w 1–2 dni zakładamy klub testowy z nazwą i grupami Twojego klubu, na przykładowych danych.</p></li>
       </ol>
       <div class="k3" data-reveal>
         <div class="kt kt-g">
@@ -35,12 +35,12 @@ import ContactForm from '../components/ContactForm.astro'
         <div class="kt">
           <h2>Albo napisz</h2>
           <p><a href="mailto:kontakt@vereino.org">kontakt@vereino.org</a></p>
-          <p>Odpowiada Władysław Kuć, który zbudował Vereino.</p>
+          <p>Odpisuje osobiście Władysław Kuć, twórca Vereino.</p>
         </div>
         <div class="kt">
           <h2>Obserwuj Vereino</h2>
-          <p>Nowości z Vereino i z pilotażu w klubach.</p>
-          <p class="soc"><a href="https://www.facebook.com/vereino">Facebook</a><a href="https://www.youtube.com/@Vereino">YouTube</a><a href="https://www.tiktok.com/@vereinoorg">TikTok</a></p>
+          <p>Nowości z aplikacji i z klubów, które ją testują.</p>
+          <p class="soc"><a href="https://www.facebook.com/vereino" rel="me" aria-label="Vereino na Facebook" title="Facebook"><img src="/social/facebook.svg" alt="" class="ico-facebook" /></a><a href="https://www.instagram.com/vereinoorg/" rel="me" aria-label="Vereino na Instagram" title="Instagram"><img src="/social/instagram.svg" alt="" class="ico-instagram" /></a><a href="https://www.youtube.com/@Vereino" rel="me" aria-label="Vereino na YouTube" title="YouTube"><img src="/social/youtube.svg" alt="" class="ico-youtube" /></a><a href="https://www.tiktok.com/@vereinoorg" rel="me" aria-label="Vereino na TikTok" title="TikTok"><img src="/social/tiktok.svg" alt="" class="ico-tiktok" /></a></p>
         </div>
       </div>
     </div>
@@ -68,10 +68,19 @@ import ContactForm from '../components/ContactForm.astro'
   .kt h2 { font-size: 22px; }
   .kt p { margin: 10px 0 0; }
   .kt a:not(.btn) { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(14, 20, 17, .35); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .kt a:not(.btn) { transition: color .15s, text-decoration-color .15s; }
+  .kt a:not(.btn):hover, .kt a:not(.btn):focus-visible { color: var(--bib-ink); text-decoration-color: var(--bib-ink); }
   .kt .btn { margin-top: auto; align-self: flex-start; }
+  .kt:not(.kt-g) { border: 1px solid var(--card-line); }
   .kt-g { background: var(--pitch); color: #fff; }
   .kt-g p { margin-bottom: 20px; }
-  .soc { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; }
+  /* Social icons (test 2026-12-22): the footer's white glyphs, turned dark for the light card */
+  .soc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0 -10px !important; }
+  .soc a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; transition: background-color .15s; }
+  .soc a:hover, .soc a:focus-visible { background: rgba(14, 20, 17, .07); }
+  .soc img { display: block; height: 22px; width: auto; filter: brightness(0); opacity: .8; transition: opacity .15s; }
+  .soc a:hover img { opacity: 1; }
+  .soc .ico-youtube { height: 18px; }
   @media (max-width: 820px) {
     .k-next, .k3 { grid-template-columns: 1fr; }
     .k-next li { flex-direction: row; align-items: center; }

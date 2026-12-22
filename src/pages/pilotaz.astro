@@ -5,18 +5,18 @@ import PilotSteps from '../components/PilotSteps.astro'
 import Prices from '../components/Prices.astro'
 
 const steps: [string, string][] = [
-  ['Rozmowa, 20 minut', 'Pokazujemy aplikację i pytamy, jak dziś działa Wasz klub: ile dzieci, jakie sekcje, jak zbieracie składki.'],
-  ['Środowisko z nazwą klubu w 1–2 dni', 'Zakładamy Wasz klub z sekcjami i grupami na przykładowych danych. Trener, rodzic i skarbnik mogą wszystko przeklikać bez ryzyka.'],
+  ['Rozmowa, 20 minut', 'Pokazujemy aplikację i pytamy, jak dziś działa Twój klub: ile dzieci, jakie sekcje, jak zbierasz składki.'],
+  ['Środowisko z nazwą klubu w 1–2 dni', 'Zakładamy Twój klub z sekcjami i grupami na przykładowych danych. Trener, rodzic i skarbnik mogą wszystko przeklikać bez ryzyka.'],
   ['Umowa powierzenia danych', 'Zanim w aplikacji pojawią się prawdziwe dane dzieci i rodziców, podpisujemy z klubem umowę powierzenia danych.'],
-  ['Start od jednej drużyny', 'Nie przenosicie od razu całego klubu. Zaczynamy od jednej grupy: rodzice dostają zaproszenia linkiem albo kodem QR, a import z arkusza przenosi resztę, gdy będziecie gotowi.'],
+  ['Start od jednej drużyny', 'Nie przenosisz od razu całego klubu. Zaczynamy od jednej grupy: rodzice dostają zaproszenia linkiem albo kodem QR, a resztę przenosi import z arkusza, kiedy zechcesz.'],
   ['Krótkie rozmowy w trakcie', 'Co kilka tygodni pytamy, co przeszkadza. Zgłoszenia z pilotażu trafiają do planu prac.'],
 ]
 ---
 <Base title="Pilotaż Vereino: 3 miesiące bez opłat" description="Jak klub dołącza do pilotażu Vereino: rozmowa, środowisko z nazwą klubu na przykładowych danych, start od jednej drużyny. Cena po pilotażu podana wprost." path="/pilotaz/">
   <section class="page-hero">
     <div class="wrap">
-      <h1>Sprawdźcie Vereino w swoim klubie</h1>
-      <p class="lead">Zapraszamy kluby do pilotażu. Przez 3 miesiące korzystacie bez opłat, a w zamian mówicie nam, co działa, a co trzeba uprościć.</p>
+      <h1>Sprawdź Vereino w swoim klubie</h1>
+      <p class="lead">Zapraszamy kluby do pilotażu. Przez 3 miesiące korzystasz bez opłat, a w zamian mówisz nam, co działa, a co trzeba uprościć.</p>
       <div class="btns"><a class="btn btn-bib" href="#zgloszenie">Zgłoś klub do pilotażu</a></div>
     </div>
   </section>
@@ -26,9 +26,9 @@ const steps: [string, string][] = [
       <h2>Jak to wygląda</h2>
       <PilotSteps steps={steps} />
 
-      <h2 id="cennik" style="margin:72px 0 28px">Cena, wprost</h2>
+      <h2 id="cennik" style="margin:72px 0 28px">Ile to kosztuje</h2>
       <Prices first="Przez 3 miesiące" />
-      <div class="cena-note"><p><strong>To cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 zawodników: wycenimy razem. Liczymy aktywnych zawodników, bez rodziców i trenerów. Na wyższy próg klub przechodzi dopiero po dwóch kolejnych miesiącach powyżej limitu. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. Bez opłat od rodziców za korzystanie z aplikacji.</p></div>
+      <div class="cena-note"><p><strong>To cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 uczestników: wycenimy razem. Liczymy aktywnych uczestników, bez rodziców i trenerów. Na wyższy próg klub przechodzi dopiero po dwóch kolejnych miesiącach powyżej limitu. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. Bez opłat od rodziców za korzystanie z aplikacji.</p></div>
 
       <div class="expect">
         <h2>Czego oczekujemy</h2>

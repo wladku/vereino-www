@@ -49,8 +49,6 @@ a:hover { color: var(--ink); }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad-r); }
 .band { padding-block: clamp(56px, 8vw, 88px); }
 @media (min-width: 1000px) { .band { padding-block: clamp(44px, 5vw, 72px); } }
-/* Two light sections in a row: one gap between them, not two paddings added up (test 2026-12-22) */
-.band:not(.band-pitch):not(.band-deep) + .band:not(.band-pitch):not(.band-deep) { padding-top: 0; }
 .band-white { background: var(--paper); }
 .band-alt { background: var(--alt); }
 .band-pitch, .band-deep { background: var(--pitch) var(--stripes); color: var(--chalk); }
@@ -199,9 +197,9 @@ body { padding-bottom: 76px; }
 .page-hero .lead, .page-hero p { color: #fff; margin-bottom: 0; }
 .page-hero .btns { margin-top: 28px; }
 .page-hero a:not(.btn) { color: #fff; }
-/* Links on the green: white text, coral underline like the demo button (coral text itself is too faint there: 3.3:1); coral on hover */
-.page-hero a:not(.btn), .band-pitch a:not(.btn), .band-deep a:not(.btn), .cta-box a:not(.btn) { text-decoration-color: var(--bib); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .15s; }
-.page-hero a:not(.btn):hover, .band-pitch a:not(.btn):hover, .band-deep a:not(.btn):hover, .cta-box a:not(.btn):hover { color: var(--bib); }
+/* Links on the green: all white (text and underline), coral text and underline on hover (test 2026-12-22) */
+.page-hero a:not(.btn), .band-pitch a:not(.btn), .band-deep a:not(.btn), .cta-box a:not(.btn) { color: #fff; text-decoration-color: #fff; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.page-hero a:not(.btn):hover, .band-pitch a:not(.btn):hover, .band-deep a:not(.btn):hover, .cta-box a:not(.btn):hover { color: var(--bib); text-decoration-color: var(--bib); }
 /* Page hero text rises in when the page opens, line by line (test 2026-12-21) */
 @media (prefers-reduced-motion: no-preference) {
   .page-hero .wrap > * { animation: hero-rise .6s cubic-bezier(.2, .7, .3, 1) both; }
@@ -357,6 +355,10 @@ body { padding-bottom: 76px; }
 .status-plan { background: #eef1ee; color: var(--muted); }
 
 .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.roles-more { margin: 0; color: var(--muted); }
+.roles-more a { color: var(--bib-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.roles-more a::after { content: ' →'; }
+.roles-more a:hover { text-decoration: underline; }
 .roles > div { background: var(--card-bg); border: 1px solid var(--card-line); border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .roles h3 { font-size: 22px; }
 .roles ul { margin: 0; padding-left: 18px; font-size: 15px; display: grid; gap: 6px; }
@@ -540,5 +542,5 @@ body { padding-bottom: 76px; }
 .docs ul { list-style: none; padding: 0; display: grid; gap: 4px; }
 .docs ul li { position: relative; padding: 4px 0 4px 22px; }
 .docs ul li::before { content: ''; position: absolute; left: 3px; top: 1.05em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
-.docs a { color: var(--pitch); text-decoration: underline; text-underline-offset: 3px; }
-.docs a:hover { color: var(--ink); }
+.docs a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(14, 20, 17, .35); text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; } /* test 2026-12-22: was green */
+.docs a:hover { color: var(--bib-ink); text-decoration-color: var(--bib-ink); }

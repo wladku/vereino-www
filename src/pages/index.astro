@@ -10,6 +10,14 @@ const roles = [
   { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin przez link i kod QR', 'dyżury rodziców przy meczach i turniejach', 'deklaracje i regulaminy potwierdzane w aplikacji'] },
   { name: 'Zarząd i skarbnik', items: ['należności i zaległości, płatności online', 'wyciąg z banku (CSV, MT940) dopasowany po kodzie płatnika', 'kasa i przekazanie gotówki od trenera', 'kursy w ratach i rozliczenie przy odejściu', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji', 'turnieje i obozy otwarte z zapisami spoza klubu'] },
 ]
+// Shown on the page: four points per role in plain words (test 2026-12-22). The full list above stays in the structured data
+// and on /pokaz/.
+const rolesShort = [
+  { name: 'Rodzic', items: ['Widzi zajęcia wszystkich dzieci w jednym kalendarzu, także w kilku klubach', 'Zna godzinę zbiórki osobno od startu i miejsce z mapą', 'Zgłasza nieobecność albo kontuzję', 'Płaci składki, także online, i dostaje powiadomienia na telefon'] },
+  { name: 'Trener', items: ['Sprawdza obecność na boisku, ze zgłoszonymi nieobecnościami', 'Widzi frekwencję grupy i każdego dziecka', 'Ustala skład i od razu widzi, komu kończą się badania', 'Wysyła ogłoszenie do grupy w aplikacji i e-mailem'] },
+  { name: 'Koordynator', items: ['Układa sekcje, grupy i roczniki', 'Ustawia zastępstwa i przejęcie terminu', 'Nie liczy godzin trenerów ręcznie: liczą się same', 'Zaprasza rodziny linkiem albo kodem QR'] },
+  { name: 'Zarząd i skarbnik', items: ['Widzi należności i zaległości, płatności przyjmuje online', 'Wgrywa wyciąg z banku, a Vereino samo zaznacza, kto zapłacił', 'Rozlicza gotówkę przekazaną przez trenera', 'Ma stronę klubu z zapisami do sekcji'] },
+]
 const faq = [
   ['Czy rodzice muszą coś instalować?', 'Nie. Vereino działa w przeglądarce telefonu, a rodzic może dodać ikonę klubu na ekran główny. Wystarczy link z zaproszenia albo kod QR.'],
   ['Czy musimy zamknąć grupę na Messengerze albo WhatsAppie?', 'Nie. Czat zostaje do luźnych rozmów. Terminy, obecności, zmiany i płatności mają jedno miejsce, a ogłoszenia z Vereino przychodzą też e-mailem.'],
@@ -91,7 +99,7 @@ const jsonLd = [
         <p class="lead">Dlatego rodzic klika jak najmniej.</p>
         <ul class="dots">
           <li><strong>Cisza znaczy obecność.</strong> Na zwykły trening rodzic nic nie klika. Zgłasza tylko nieobecność, gdy dziecko jest chore. Na mecz klub może wymagać potwierdzenia z terminem.</li>
-          <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR, a przypomnienie e-mailem ma osobisty link: rodzic potwierdza jednym palcem.</li>
+          <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR. Przypomnienie e-mailem ma osobisty link: rodzic klika i od razu wybiera „Będzie” albo „Nie będzie”.</li>
           <li><strong>Grupa na WhatsAppie zostaje.</strong> Vereino trzyma terminy, obecności i płatności, a czat zostaje do luźnych rozmów.</li>
         </ul>
       </div>
@@ -114,9 +122,9 @@ const jsonLd = [
         <h2>Rodzic, trener i skarbnik w jednym miejscu</h2>
       </div>
       <div class="three" data-reveal>
-        <figure><Phones which="calendar" /><figcaption><strong>Rodzic wie, gdzie i kiedy</strong><span>Godzina zbiórki osobno od startu, miejsce z mapą, każda zmiana ogłoszona w aplikacji i e-mailem.</span></figcaption></figure>
-        <figure><Phones which="attendance" /><figcaption><strong>Trener zna skład przed treningiem</strong><span>Lista obecności na boisku w kilkanaście sekund, znaczniki kończących się badań, jednostki liczą się same.</span></figcaption></figure>
-        <figure><Phones which="dues" /><figcaption><strong>Skarbnik widzi zaległości od razu</strong><span>Wyciąg z banku dopasowuje wpłaty po kodzie płatnika, gotówka od trenera ma potwierdzenie, a dane można wyeksportować do CSV.</span></figcaption></figure>
+        <figure><Phones which="calendar" /><figcaption><strong>Rodzic wie, gdzie i kiedy</strong><span>Zbiórka i start osobno, miejsce z mapą, a każda zmiana przychodzi w aplikacji i e-mailem.</span></figcaption></figure>
+        <figure><Phones which="attendance" /><figcaption><strong>Trener zna skład przed treningiem</strong><span>Obecność sprawdzona w kilkanaście sekund. Od razu widać, komu kończą się badania, a godziny trenerów liczą się same.</span></figcaption></figure>
+        <figure><Phones which="dues" /><figcaption><strong>Skarbnik widzi zaległości od razu</strong><span>Wgrywasz wyciąg z banku, a Vereino samo zaznacza, kto zapłacił. Gotówka od trenera też ma potwierdzenie.</span></figcaption></figure>
       </div>
       <p class="phone-note" style="max-width:none">Ekrany narysowane na podstawie aplikacji, z przykładowym klubem i wymyślonymi nazwiskami.</p>
     </div>
@@ -130,17 +138,18 @@ const jsonLd = [
         <p class="lead">Wszystko poniżej działa w aplikacji dziś.</p>
       </div>
       <div class="roles" data-reveal>
-        {roles.map((r) => (
+        {rolesShort.map((r) => (
           <div><h3>{r.name}</h3><ul>{r.items.map((i) => <li>{i}</li>)}</ul></div>
         ))}
       </div>
+      <p class="roles-more">To najważniejsze rzeczy. Pełną listę funkcji, z krótkimi filmami, znajdziesz na stronie Demo. <a href="/pokaz/">Zobacz wszystkie funkcje</a></p>
     </div>
   </section>
 
   <section class="band band-deep">
     <div class="wrap stack" style="gap:32px">
       <div class="stack">
-        <span class="eyebrow">Klub prowadzi Orlik?</span>
+        <span class="eyebrow">Twój klub ma własny obiekt?</span>
         <h2>Obiekt w tym samym kalendarzu co treningi</h2>
         <p class="lead">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
       </div>
@@ -159,11 +168,11 @@ const jsonLd = [
     <div class="wrap stack" style="gap:28px">
       <div class="stack">
         <span class="eyebrow">Pilotaż i cena</span>
-        <h2>Najpierw sprawdźcie, potem płaćcie</h2>
-        <p class="lead">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujecie Vereino i mówicie nam, co uprościć.</p>
+        <h2>Najpierw sprawdź, potem płać</h2>
+        <p class="lead">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujesz Vereino i mówisz nam, co uprościć.</p>
       </div>
       <Prices />
-      <div class="cena-note"><p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 zawodników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p></div>
+      <div class="cena-note"><p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 uczestników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p></div>
     </div>
   </section>
 
@@ -177,7 +186,7 @@ const jsonLd = [
       </div>
       <div class="card">
         <span class="eyebrow">Kod do wglądu</span>
-        <h2>Dane zawsze możecie zabrać</h2>
+        <h2>Dane zawsze możesz zabrać</h2>
         <p>Kod źródłowy Vereino jest dostępny publicznie. Klub może w każdej chwili pobrać swoje dane albo uruchomić system u siebie.</p>
         <p class="more"><a href="https://github.com/wladku/Vereino">Kod na GitHubie</a></p>
       </div>
@@ -206,7 +215,7 @@ const jsonLd = [
     <svg class="cta-circle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1"></circle></svg>
     <div class="wrap cta-in">
         <h2>Sprawdź Vereino w swoim klubie</h2>
-        <p>W 1–2 dni robocze zakładamy klub testowy z Waszą nazwą, herbem i sekcjami, na przykładowych danych. Trener dostaje zaproszenie e-mailem.</p>
+        <p>W 1–2 dni robocze zakładamy klub testowy z nazwą, herbem i sekcjami Twojego klubu, na przykładowych danych. Trener dostaje zaproszenie e-mailem.</p>
         <a class="btn btn-bib" href="/pokaz/#zgloszenie" data-cta="klub_testowy_dol">Załóż klub testowy</a>
         <p style="font-size:15px">albo <a href="/kontakt/" data-cta="rozmowa_dol">umów rozmowę</a></p>
     </div>

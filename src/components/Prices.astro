@@ -4,11 +4,11 @@
 interface Props { first?: string; id?: string }
 const { first = 'Pierwsze 3 miesiące', id } = Astro.props
 const tiers = [
-  ['Do 60 zawodników', '49 zł'],
-  ['Do 100 zawodników', '90 zł'],
-  ['Do 150 zawodników', '119 zł'],
-  ['Do 250 zawodników', '169 zł'],
-  ['Do 400 zawodników', '239 zł'],
+  ['Do 60 uczestników', '49 zł'],
+  ['Do 100 uczestników', '90 zł'],
+  ['Do 150 uczestników', '119 zł'],
+  ['Do 250 uczestników', '169 zł'],
+  ['Do 400 uczestników', '239 zł'],
 ]
 ---
 <div class="price" id={id} data-reveal>
