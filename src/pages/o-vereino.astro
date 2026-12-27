@@ -6,19 +6,21 @@ import Base from '../layouts/Base.astro'
 const facts = [
   ['Co to jest', 'Aplikacja internetowa do prowadzenia klubu sportowego i stowarzyszenia: terminy, obecności, składki i wiadomości klubu w jednym miejscu.'],
   ['Dla kogo', 'Kluby i stowarzyszenia sportowe prowadzone głównie przez społeczników: akademie piłkarskie, uczniowskie kluby sportowe, kluby wielosekcyjne (piłka, basen, siatkówka, koszykówka, taniec, szachy i inne).'],
-  ['Kto korzysta', 'Rodzic, trener albo instruktor, koordynator sekcji, skarbnik, zarząd, gospodarz obiektu i wolontariusze na dyżurach. Każda rola widzi tylko to, czego potrzebuje.'],
+  ['Kto korzysta', 'Rodzic, trener albo instruktor, koordynator sekcji, skarbnik, zarząd, gospodarz obiektu, rodzice na dyżurach, a także szkoła, w której odbywają się zajęcia, i gmina. Każda rola widzi tylko to, czego potrzebuje.'],
   ['Jak działa', 'W przeglądarce telefonu i komputera, bez instalowania. Rodzic może dodać ikonę klubu na ekran główny. Zaproszenie przychodzi linkiem albo kodem QR.'],
-  ['Cena', 'Pilotaż: pierwsze 3 miesiące bez opłat. Potem miesięcznie z VAT: 49 zł do 60 zawodników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczą się aktywni zawodnicy. Ponad 400 zawodników: wycena indywidualna.'],
+  ['Cena', 'Pilotaż: pierwsze 3 miesiące bez opłat. Potem miesięcznie z VAT: 49 zł do 60 uczestników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczą się aktywni uczestnicy. Powyżej 400 uczestników cenę ustalamy indywidualnie.'],
   ['Dane', 'Na serwerach w Unii Europejskiej. Administratorem danych członków jest klub, Vereino przetwarza je na podstawie umowy powierzenia. Klub może w każdej chwili pobrać swoje dane.'],
   ['Kod źródłowy', 'Kod źródłowy Vereino jest dostępny publicznie na GitHubie. Klub może sprawdzić, co aplikacja robi z danymi, i uruchomić ją na własnym serwerze.'],
   ['Kto za tym stoi', 'Władysław Kuć, wiceprezes klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino powstaje razem z klubami, które biorą udział w pilotażu.'],
   ['Stan', 'Grudzień 2026: pilotaż z klubami z Małopolski. Nowe kluby mogą dołączyć do pilotażu.'],
 ]
 const features = [
-  ['Rodzic', ['kalendarz wszystkich dzieci i sekcji w jednym miejscu, także gdy dzieci są w kilku klubach', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie obecności z linku, bez hasła', 'zgłoszenie nieobecności albo kontuzji z telefonu', 'wspólne dojazdy na mecze i zapisy na dyżury', 'status składek, płatność online i wiadomości od trenera', 'powiadomienia push na telefonie, z ciszą nocną']],
-  ['Trener', ['lista obecności na boisku, ze zgłoszonymi nieobecnościami i kontuzjami', 'frekwencja grupy za miesiąc i sezon, ze znacznikiem dziecka, które przychodzi coraz rzadziej', 'skład ze znacznikiem kończących się badań lekarskich', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy w aplikacji i e-mailem', 'konspekty treningów z biblioteką ćwiczeń, także na cały cykl, i plik do systemu akademii PZPN']],
-  ['Koordynator', ['sekcje, grupy i roczniki, każda sekcja z własną dyscypliną', 'zastępstwa i przejęcie terminu', 'jednostki trenerów liczone automatycznie', 'zaproszenia rodzin przez link i kod QR', 'dyżury rodziców przy meczach i turniejach', 'deklaracje uczestnictwa potwierdzane w aplikacji']],
+  ['Rodzic', ['kalendarz wszystkich dzieci i sekcji w jednym miejscu, także gdy dzieci są w kilku klubach', 'terminy klubu we własnym kalendarzu telefonu', 'powiadomienie o powołaniu na mecz', 'frekwencja dziecka w każdej grupie', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie obecności z linku, bez hasła', 'zgłoszenie nieobecności albo kontuzji z telefonu', 'wspólne dojazdy na mecze i zapisy na dyżury', 'status składek, płatność online i wiadomości od trenera', 'powiadomienia push na telefonie, z ciszą nocną']],
+  ['Trener', ['lista obecności na boisku, ze zgłoszonymi nieobecnościami i kontuzjami', 'frekwencja grupy za miesiąc i sezon, ze znacznikiem dziecka, które przychodzi coraz rzadziej', 'powołania na mecz i skład ze znacznikiem kończących się badań lekarskich', 'plan sezonu grupy i zestawienie konspektów na kontrolę', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy w aplikacji i e-mailem', 'konspekty treningów z biblioteką ćwiczeń, także na cały cykl, i plik do systemu akademii PZPN']],
+  ['Koordynator', ['sekcje, grupy i roczniki, każda sekcja z własną dyscypliną', 'zastępstwa i przejęcie terminu', 'jednostki trenerów liczone automatycznie', 'zaproszenia rodzin e-mailem do całej grupy, linkiem i kodem QR', 'terminarz meczów wczytany z pliku', 'dyżury rodziców przy meczach i turniejach', 'deklaracje uczestnictwa potwierdzane w aplikacji']],
   ['Zarząd i skarbnik', ['należności i zaległości', 'import wyciągu bankowego (CSV, MT940) z dopasowaniem wpłat po kodzie płatnika', 'kasa i przekazanie gotówki od trenera z potwierdzeniem', 'zbiórki strojów bez dublowania numerów', 'kursy z opłatą z góry albo w ratach', 'płatności online na koncie Stripe klubu', 'strona klubu z zapisami do sekcji', 'turnieje i obozy otwarte z zapisami spoza klubu', 'obiekt (np. Orlik) w tym samym kalendarzu co treningi']],
+  ['Szkoła albo hala, w której ćwiczycie', ['plan zajęć klubu w jej salach, do wydruku', 'powiadomienia o odwołaniu, przeniesieniu i zmianie prowadzącego', 'zgłoszenie, że sala jest zajęta albo szkoła zamknięta', 'miesięczne rozliczenie sal']],
+  ['Gmina', ['publiczny katalog zajęć z filtrem po roczniku, dyscyplinie i miejscowości', 'oznaczenie zajęć dofinansowanych przez gminę', 'katalog na stronie internetowej gminy']],
   ['W pakiecie, bez dopłat', ['ocena umiejętności z kartą postępów dziecka dla rodzica', 'rozliczanie dotacji z importem faktur z KSeF', 'zaświadczenia o niekaralności (KRK, RPS) z przypomnieniami', 'sprzęt i stroje klubowe z protokołem wydania i kaucjami']],
 ]
 const jsonLd = [
@@ -34,10 +36,10 @@ const jsonLd = [
   },
 ]
 ---
-<Base title="Czym jest Vereino: aplikacja dla klubów sportowych i stowarzyszeń" description="Vereino w faktach: dla kogo jest, co robi, ile kosztuje, gdzie są dane, kto za tym stoi. Aplikacja w przeglądarce dla klubów sportowych, kod źródłowy dostępny publicznie." path="/o-vereino/" jsonLd={jsonLd}>
+<Base title="Czym jest Vereino: aplikacja dla klubów sportowych i stowarzyszeń" description="Najważniejsze informacje o Vereino: dla kogo jest, co robi, ile kosztuje, gdzie są dane, kto za tym stoi. Aplikacja w przeglądarce dla klubów sportowych, kod źródłowy dostępny publicznie." path="/o-vereino/" jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="wrap">
-      <h1>Vereino w faktach</h1>
+      <h1>Czym jest Vereino</h1>
       <p class="lead">Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń. Rodzic, trener, skarbnik i zarząd mają terminy, obecności, składki i wiadomości klubu w jednym miejscu, zamiast grupy na komunikatorze, arkusza i koperty z gotówką.</p>
     </div>
   </section>
@@ -59,11 +61,11 @@ const jsonLd = [
       </div>
       <p class="cznote">Na tej stronie wymieniamy tylko to, co już działa. Plany są na stronie <a href="/pokaz/#w-drodze">demo, w części „W drodze”</a>.</p>
 
-      <h2 class="czh">Czym Vereino różni się od innych sposobów</h2>
+      <h2 class="czh">Vereino a inne sposoby prowadzenia klubu</h2>
       <div class="czdiff">
-        <div class="czd"><h3>Grupa na komunikatorze i arkusz</h3><p>Darmowe, ale terminy giną w czacie, potwierdzeń trzeba szukać, a składki przepisuje się ręcznie. Vereino zostawia czat do rozmów, a terminy, obecności i płatności przenosi w jedno miejsce.</p></div>
-        <div class="czd"><h3>Aplikacje do jednej drużyny</h3><p>Dobre dla jednego zespołu. Vereino obsługuje cały klub z wieloma sekcjami, a rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.</p></div>
-        <div class="czd"><h3>Duże systemy dla akademii</h3><p>Zbudowane dla klubów z biurem i etatami. Vereino jest dla klubu, który prowadzą społecznicy po pracy: rodzic nic nie instaluje, cena jest podana wprost, a kod źródłowy jest dostępny publicznie, a swoje dane klub może zawsze zabrać.</p></div>
+        <div class="czd"><h3>Grupa na komunikatorze i arkusz</h3><p>Są darmowe, ale terminy giną w czacie, potwierdzeń trzeba szukać, a składki przepisuje się ręcznie. Vereino zostawia czat do rozmów, a terminy, obecności i płatności przenosi w jedno miejsce.</p></div>
+        <div class="czd"><h3>Aplikacje do jednej drużyny</h3><p>Sprawdzają się w jednym zespole. Vereino obsługuje cały klub z wieloma sekcjami, a rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.</p></div>
+        <div class="czd"><h3>Duże systemy dla akademii</h3><p>Powstały dla klubów z biurem i etatami. Vereino jest dla klubu, który prowadzą społecznicy po pracy. Rodzic nic nie instaluje, cena jest podana na stronie, kod źródłowy jest dostępny publicznie, a swoje dane klub może zawsze zabrać.</p></div>
       </div>
 
       <h2 class="czh">Linki</h2>

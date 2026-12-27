@@ -12,7 +12,7 @@ export const SERIES = {
   slug: 'postepy-bez-zgadywania',
   path: '/blog/seria/postepy-bez-zgadywania/',
   intro:
-    'Co dwa tygodnie jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach. Do każdego odcinka jest wzór do wydruku i ćwiczenie z dzieckiem na ten tydzień. Metodyki opisujemy własnymi słowami i podajemy źródła.',
+    'Co dwa tygodnie opisujemy jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach. Do każdego odcinka dodajemy wzór do wydruku i ćwiczenie albo zadanie na najbliższy tydzień. Metodyki opisujemy własnymi słowami i podajemy źródła.',
 }
 
 const warsawDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' })

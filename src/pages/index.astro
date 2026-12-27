@@ -3,19 +3,20 @@ import Base from '../layouts/Base.astro'
 import Phones from '../components/Phones.astro'
 import Prices from '../components/Prices.astro'
 
-// Every feature named here was checked on the app's main branch on 2026-12-18 (rule: say "we have it" only when it works).
+// Every feature named here was checked on the app's main branch on 2026-12-27 (rule: say "we have it" only when it works).
 const roles = [
-  { name: 'Rodzic', items: ['kalendarz wszystkich dzieci i sekcji, także w kilku klubach', 'zbiórka osobno od startu, miejsce z mapą', 'potwierdzenie z linku, bez hasła', 'zgłoszenie nieobecności albo kontuzji', 'wspólne dojazdy na mecze i dyżury', 'składki, także online, i wiadomości od trenera', 'powiadomienia push na telefonie'] },
-  { name: 'Trener', items: ['lista obecności na boisku, ze zgłoszonymi nieobecnościami', 'frekwencja grupy i każdego dziecka', 'skład ze znacznikiem kończących się badań', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy: w aplikacji i e-mailem', 'konspekty z biblioteką ćwiczeń, także na cały cykl, i plik do PZPN'] },
-  { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin przez link i kod QR', 'dyżury rodziców przy meczach i turniejach', 'deklaracje i regulaminy potwierdzane w aplikacji'] },
+  { name: 'Rodzic', items: ['kalendarz wszystkich dzieci i sekcji, także w kilku klubach i we własnym kalendarzu telefonu', 'zbiórka osobno od startu, miejsce z mapą', 'powiadomienie o powołaniu na mecz', 'frekwencja i karta postępów dziecka', 'potwierdzenie z linku, bez hasła', 'zgłoszenie nieobecności albo kontuzji', 'wspólne dojazdy na mecze i dyżury', 'składki, także online, i wiadomości od trenera', 'powiadomienia push na telefonie'] },
+  { name: 'Trener', items: ['lista obecności na boisku, ze zgłoszonymi nieobecnościami', 'frekwencja grupy i każdego dziecka', 'powołania na mecz i skład ze znacznikiem kończących się badań', 'plan sezonu grupy', 'sparing i wyjazd z telefonu', 'ogłoszenie do grupy: w aplikacji i e-mailem', 'konspekty z biblioteką ćwiczeń, także na cały cykl, i plik do PZPN'] },
+  { name: 'Koordynator', items: ['sekcje, grupy i roczniki', 'zastępstwa i przejęcie terminu', 'jednostki trenerów policzone same', 'zaproszenia rodzin e-mailem do całej grupy, linkiem i kodem QR', 'terminarz meczów wczytany z pliku', 'dyżury rodziców przy meczach i turniejach', 'deklaracje i regulaminy potwierdzane w aplikacji'] },
   { name: 'Zarząd i skarbnik', items: ['należności i zaległości, płatności online', 'wyciąg z banku (CSV, MT940) dopasowany po kodzie płatnika', 'kasa i przekazanie gotówki od trenera', 'kursy w ratach i rozliczenie przy odejściu', 'zbiórki strojów bez dublowania numerów', 'strona klubu z zapisami do sekcji', 'turnieje i obozy otwarte z zapisami spoza klubu'] },
+  { name: 'Szkoła i gmina', items: ['plan zajęć w salach szkoły i powiadomienia o zmianach', 'zgłoszenie zajętej sali', 'miesięczne rozliczenie sal', 'katalog zajęć w gminie dla mieszkańców, z filtrem po roczniku i dyscyplinie'] },
 ]
 // Shown on the page: four points per role in plain words (test 2026-12-22). The full list above stays in the structured data
 // and on /pokaz/.
 const rolesShort = [
-  { name: 'Rodzic', items: ['Widzi zajęcia wszystkich dzieci w jednym kalendarzu, także w kilku klubach', 'Zna godzinę zbiórki osobno od startu i miejsce z mapą', 'Zgłasza nieobecność albo kontuzję', 'Płaci składki, także online, i dostaje powiadomienia na telefon'] },
-  { name: 'Trener', items: ['Sprawdza obecność na boisku, ze zgłoszonymi nieobecnościami', 'Widzi frekwencję grupy i każdego dziecka', 'Ustala skład i od razu widzi, komu kończą się badania', 'Wysyła ogłoszenie do grupy w aplikacji i e-mailem'] },
-  { name: 'Koordynator', items: ['Układa sekcje, grupy i roczniki', 'Ustawia zastępstwa i przejęcie terminu', 'Nie liczy godzin trenerów ręcznie: liczą się same', 'Zaprasza rodziny linkiem albo kodem QR'] },
+  { name: 'Rodzic', items: ['Widzi zajęcia wszystkich dzieci w jednym kalendarzu, także w kilku klubach', 'Zna godzinę zbiórki osobno od startu i miejsce z mapą', 'Dostaje powiadomienie o zmianach i o powołaniu na mecz', 'Zgłasza nieobecność albo kontuzję i płaci składki online'] },
+  { name: 'Trener', items: ['Sprawdza obecność na boisku, ze zgłoszonymi nieobecnościami', 'Widzi frekwencję grupy i każdego dziecka', 'Wysyła powołania na mecz i widzi, komu kończą się badania', 'Wysyła ogłoszenie do grupy w aplikacji i e-mailem'] },
+  { name: 'Koordynator', items: ['Układa sekcje, grupy i roczniki', 'Ustawia zastępstwa i przejęcie terminu', 'Nie liczy ręcznie godzin trenerów, bo liczą się same', 'Zaprasza rodziny całej grupy naraz i widzi, kto już dołączył'] },
   { name: 'Zarząd i skarbnik', items: ['Widzi należności i zaległości, płatności przyjmuje online', 'Wgrywa wyciąg z banku, a Vereino samo zaznacza, kto zapłacił', 'Rozlicza gotówkę przekazaną przez trenera', 'Ma stronę klubu z zapisami do sekcji'] },
 ]
 const faq = [
@@ -23,10 +24,10 @@ const faq = [
   ['Czy musimy zamknąć grupę na Messengerze albo WhatsAppie?', 'Nie. Czat zostaje do luźnych rozmów. Terminy, obecności, zmiany i płatności mają jedno miejsce, a ogłoszenia z Vereino przychodzą też e-mailem.'],
   ['Mamy wszystko w Excelu. Da się przenieść?', 'Tak. Rodziny i zawodników importujemy z arkusza (CSV albo XLSX) przy uruchomieniu klubu.'],
   ['To tylko dla piłki nożnej?', 'Nie. Klub może mieć wiele sekcji: akademię, basen, taniec, szachy. Każda sekcja ma swoją dyscyplinę i kategorie wiekowe, a poza piłką aplikacja mówi „instruktor” i „uczestnik”. Rodzic widzi zajęcia wszystkich dzieci w jednym kalendarzu.'],
-  ['Czy trener musi pisać konspekty?', 'Nie, to opcja. Przydaje się klubom w certyfikacji PZPN: konspekt można podpiąć pod cały cykl treningów.'],
+  ['Czy trener musi pisać konspekty?', 'Nie musi. Konspekty przydają się klubom przy certyfikacji PZPN, a jeden konspekt można podpiąć pod cały cykl treningów.'],
   ['Czy Vereino jest połączone z systemem PZPN?', 'Nie. Vereino przygotowuje plik z harmonogramem i obecnościami, z którego przepisuje się dane do systemu akademii PZPN.'],
   ['Co, jeśli znikniecie?', 'Kod źródłowy Vereino jest dostępny publicznie, a klub może w każdej chwili pobrać swoje dane.'],
-  ['Ile to kosztuje po okresie bez opłat?', 'Z VAT, miesięcznie: 49 zł do 60 zawodników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczymy aktywnych zawodników, bez rodziców i trenerów. Ponad 400 zawodników: wycenimy razem.'],
+  ['Ile to kosztuje po okresie bez opłat?', 'Miesięcznie, z VAT: 49 zł do 60 uczestników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400. To cena pilotażowa, gwarantowana przez rok. Liczymy aktywnych uczestników, bez rodziców i trenerów. Jeśli Twój klub ma ponad 400 uczestników, wycenimy to razem.'],
 ]
 // For search engines and AI assistants: what Vereino is, what it costs, and the FAQ below as structured data.
 const jsonLd = [
@@ -43,11 +44,11 @@ const jsonLd = [
     publisher: { '@id': 'https://vereino.org/#organizacja' },
     offers: [
       { '@type': 'Offer', name: 'Pilotaż', price: '0', priceCurrency: 'PLN', description: 'Pierwsze 3 miesiące bez opłat.' },
-      { '@type': 'Offer', name: 'Klub do 60 zawodników', price: '49', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
-      { '@type': 'Offer', name: 'Klub do 100 zawodników', price: '90', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
-      { '@type': 'Offer', name: 'Klub do 150 zawodników', price: '119', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
-      { '@type': 'Offer', name: 'Klub do 250 zawodników', price: '169', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
-      { '@type': 'Offer', name: 'Klub do 400 zawodników', price: '239', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 60 uczestników', price: '49', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 100 uczestników', price: '90', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 150 uczestników', price: '119', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 250 uczestników', price: '169', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
+      { '@type': 'Offer', name: 'Klub do 400 uczestników', price: '239', priceCurrency: 'PLN', description: 'Miesięcznie, z VAT. Cena pilotażowa, gwarantowana przez rok.' },
     ],
   },
   {
@@ -78,15 +79,15 @@ const jsonLd = [
   <section class="band">
     <div class="wrap stack" style="gap:32px">
       <div class="stack">
-        <span class="eyebrow">Jak jest dziś</span>
+        <span class="eyebrow">Jak to wygląda dziś</span>
         <h2>Grupa na Messengerze, Excel i koperta z gotówką</h2>
-        <p class="lead">Tak działa większość klubów, z którymi rozmawialiśmy. Działa, dopóki ktoś nie przewinie czatu za daleko.</p>
+        <p class="lead">Tak działa większość klubów, z którymi rozmawialiśmy. Zwykle to wystarcza, ale ważne informacje łatwo giną w czacie.</p>
       </div>
       <div class="grid pain" data-reveal>
-        <div class="card"><span class="tag">8:30 czy 9:30?</span><p>W poście jedna godzina zbiórki, w ankiecie druga. Rodzic sprawdza dzień wcześniej, przewijając historię czatu.</p></div>
-        <div class="card"><span class="tag">Nie ten Orlik</span><p>Adres zamiast pinezki i rodzina jedzie na boisko w sąsiedniej gminie. Pół godziny spóźnienia na mecz.</p></div>
-        <div class="card"><span class="tag">Kto zapłacił?</span><p>Gotówka u trenera, lista na kopercie, przelewy przepisywane ręcznie. Zaległości widać dopiero na koniec miesiąca.</p></div>
-        <div class="card"><span class="tag">4 z 6</span><p>Trener planuje trening dla sześciorga, przychodzi czworo. Nieobecności zgłaszane prywatnie albo wcale.</p></div>
+        <div class="card"><span class="tag">8:30 czy 9:30?</span><p>W poście jest jedna godzina zbiórki, a w ankiecie inna. Dzień przed meczem rodzic przewija czat i szuka, która jest aktualna.</p></div>
+        <div class="card"><span class="tag">Nie ten Orlik</span><p>Trener podał adres bez pinezki na mapie i rodzina pojechała na boisko w sąsiedniej gminie. Na mecz spóźniła się pół godziny.</p></div>
+        <div class="card"><span class="tag">Kto zapłacił?</span><p>Część rodziców płaci gotówką u trenera, który zapisuje wpłaty na kopercie, a przelewy skarbnik przepisuje ręcznie. Zaległości widać dopiero na koniec miesiąca.</p></div>
+        <div class="card"><span class="tag">4 z 6</span><p>Trener przygotował trening dla sześciorga dzieci, a przyszło czworo. O nieobecności rodzice piszą do niego prywatnie albo wcale.</p></div>
       </div>
     </div>
   </section>
@@ -99,7 +100,7 @@ const jsonLd = [
         <p class="lead">Dlatego rodzic klika jak najmniej.</p>
         <ul class="dots">
           <li><strong>Cisza znaczy obecność.</strong> Na zwykły trening rodzic nic nie klika. Zgłasza tylko nieobecność, gdy dziecko jest chore. Na mecz klub może wymagać potwierdzenia z terminem.</li>
-          <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR. Przypomnienie e-mailem ma osobisty link: rodzic klika i od razu wybiera „Będzie” albo „Nie będzie”.</li>
+          <li><strong>Bez konta i hasła.</strong> Trener wysyła zaproszenie linkiem albo kodem QR. W przypomnieniu e-mailem jest osobisty link, więc rodzic klika i od razu wybiera „Będzie” albo „Nie będzie”.</li>
           <li><strong>Grupa na WhatsAppie zostaje.</strong> Vereino trzyma terminy, obecności i płatności, a czat zostaje do luźnych rozmów.</li>
         </ul>
       </div>
@@ -109,7 +110,7 @@ const jsonLd = [
           <strong>Potwierdź do czw., 26 lis, 12:00: Sparing, sob., 28 lis</strong>
           <span style="font-size:15px">Antek jest powołany na sparing. Zbiórka 8:30, Orlik, ul. Szkolna 4.</span>
           <div class="btns"><span class="btn btn-ink" style="flex:1">Będzie</span><span class="btn btn-ghost" style="flex:1">Nie będzie</span></div>
-          <span class="muted" style="font-size:13px">Bez logowania: link jest osobisty dla tej rodziny.</span>
+          <span class="muted" style="font-size:13px">Link jest osobisty dla tej rodziny, więc nie trzeba się logować.</span>
         </div>
       </div>
     </div>
@@ -151,15 +152,29 @@ const jsonLd = [
       <div class="stack">
         <span class="eyebrow">Twój klub ma własny obiekt?</span>
         <h2>Obiekt w tym samym kalendarzu co treningi</h2>
-        <p class="lead">Publiczny grafik boiska, zgłoszenia rezerwacji bez telefonów do klubu, przerwy na konserwację murawy w kalendarzu obiektu i raport dla gminy.</p>
+        <p class="lead">Klub, który prowadzi Orlik albo halę, ma w Vereino publiczny grafik, rezerwacje online, przerwy na konserwację murawy i raport dla gminy.</p>
       </div>
       <div class="pitch-tiles" data-draw>
         <span class="pl pl-top" aria-hidden="true"></span><span class="pl pl-bottom" aria-hidden="true"></span><span class="pl pl-left" aria-hidden="true"></span><span class="pl pl-right" aria-hidden="true"></span><span class="pl pl-mid" aria-hidden="true"></span>
         <svg class="pl-circle" viewBox="0 0 114 114" aria-hidden="true"><circle cx="57" cy="57" r="55" pathLength="1"></circle></svg>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"></rect><path d="M4 12h24M10 3v6M22 3v6"></path><path class="ic-draw" pathLength="1" d="M9 18h14"></path><path class="ic-draw ic-d2" pathLength="1" d="M9 23h9"></path></svg><b>Grafik publiczny</b><span>Kalendarz boiska z godzinami otwarcia i cennikiem, bez logowania.</span></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"></rect><path d="M14 25h4"></path><path class="ic-draw" pathLength="1" d="M13 16l2.5 2.5L20 13"></path></svg><b>Rezerwacje online</b><span>Zgłoszenie z formularza, ważne po akceptacji klubu. Bez telefonów.</span></div>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26"></path><g class="ic-sway"><path d="M7 26c0-6 2-10 4-13M12 26c0-8 2-13 5-17M18 26c0-5 1-9 3-12M24 26c0-4 1-7 3-9"></path></g></svg><b>Przerwy na murawę</b><span>Konserwacja w kalendarzu obiektu, obok treningów i rezerwacji.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"></rect><path d="M4 12h24M10 3v6M22 3v6"></path><path class="ic-draw" pathLength="1" d="M9 18h14"></path><path class="ic-draw ic-d2" pathLength="1" d="M9 23h9"></path></svg><b>Grafik publiczny</b><span>Kalendarz boiska z godzinami otwarcia i cennikiem, który każdy może zobaczyć bez logowania.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"></rect><path d="M14 25h4"></path><path class="ic-draw" pathLength="1" d="M13 16l2.5 2.5L20 13"></path></svg><b>Rezerwacje online</b><span>Mieszkaniec wysyła zgłoszenie z formularza, a klub je akceptuje. Nikt nie musi dzwonić.</span></div>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26"></path><g class="ic-sway"><path d="M7 26c0-6 2-10 4-13M12 26c0-8 2-13 5-17M18 26c0-5 1-9 3-12M24 26c0-4 1-7 3-9"></path></g></svg><b>Przerwy na murawę</b><span>Konserwację wpisujesz do kalendarza obiektu, obok treningów i rezerwacji.</span></div>
         <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"></path><path d="M19 3v6h6"></path><path class="ic-draw" pathLength="1" d="M12 16h9"></path><path class="ic-draw ic-d2" pathLength="1" d="M12 21h9"></path></svg><b>Raport dla gminy</b><span>Godziny, wynajmy, wpłaty, incydenty i konserwacja w jednym zestawieniu.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="szkola-i-gmina">
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack">
+        <span class="eyebrow">Szkoła, hala i gmina</span>
+        <h2>Vereino dla tych, u których prowadzisz zajęcia</h2>
+        <p class="lead">Klub często ćwiczy w szkole, a część zajęć dofinansowuje gmina. Oni też mogą zobaczyć w Vereino to, co ich dotyczy.</p>
+      </div>
+      <div class="two-cards">
+        <div class="card"><h3>Gospodarz sali</h3><p>Dyrektor albo woźny widzi plan zajęć w swoich salach i dostaje powiadomienie, gdy coś się zmieni. Może zgłosić zajętą salę i napisać do trenera, a na koniec miesiąca dostaje rozliczenie.</p><a href="/pokaz/#gospodarz">Co widzi gospodarz</a></div>
+        <div class="card"><h3>Gmina</h3><p>Mieszkaniec znajduje zajęcia w gminie po roczniku dziecka, dyscyplinie i miejscowości. Katalog można wstawić na stronę gminy, a każdy klub sam decyduje, co w nim pokazuje.</p><a href="/pokaz/#gmina">Jak działa katalog</a></div>
       </div>
     </div>
   </section>
@@ -168,11 +183,11 @@ const jsonLd = [
     <div class="wrap stack" style="gap:28px">
       <div class="stack">
         <span class="eyebrow">Pilotaż i cena</span>
-        <h2>Najpierw sprawdź, potem płać</h2>
-        <p class="lead">Nie sprzedajemy gotowego pudełka. Zapraszamy kluby do pilotażu: testujesz Vereino i mówisz nam, co uprościć.</p>
+        <h2>Przez pierwsze 3 miesiące nie płacisz</h2>
+        <p class="lead">Vereino rozwijamy razem z klubami. W pilotażu korzystasz z aplikacji i mówisz nam, co trzeba uprościć.</p>
       </div>
       <Prices />
-      <div class="cena-note"><p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Ponad 400 uczestników: <a href="/kontakt/">napisz, wycenimy razem</a>. W cenie: utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p></div>
+      <div class="cena-note"><p><strong>Cena pilotażowa, gwarantowana przez rok.</strong> Jeśli Twój klub ma ponad 400 uczestników, <a href="/kontakt/">napisz, wycenimy to razem</a>. W cenie są utrzymanie, kopie zapasowe, aktualizacje i pomoc. <a href="/pilotaz/">Jak wygląda pilotaż</a></p></div>
     </div>
   </section>
 
@@ -180,8 +195,8 @@ const jsonLd = [
     <div class="wrap trio" data-reveal>
       <div class="card">
         <span class="eyebrow">Dane i RODO</span>
-        <h2>Dane dzieci pod kontrolą klubu</h2>
-        <p>Serwery w Unii Europejskiej, umowa powierzenia danych z każdym klubem, kopie zapasowe. O zdrowiu tylko data ważności badań (za zgodą) i to, czy nieobecność to choroba czy kontuzja: bez diagnoz i skanów. Rodzic może poprosić o usunięcie danych przy odejściu z klubu.</p>
+        <h2>O danych dzieci decyduje klub</h2>
+        <p>Dane są na serwerach w Unii Europejskiej, z każdym klubem podpisujemy umowę powierzenia danych i codziennie robimy kopię zapasową. O zdrowiu zapisujemy tylko datę ważności badań (za zgodą) i to, czy nieobecność wynika z choroby, czy z kontuzji. Nie zapisujemy diagnoz ani skanów. Rodzic, który odchodzi z klubu, może poprosić o usunięcie danych.</p>
         <p class="more"><a href="/bezpieczenstwo-danych/">Jak chronimy dane</a></p>
       </div>
       <div class="card">
@@ -192,8 +207,8 @@ const jsonLd = [
       </div>
       <div class="card">
         <span class="eyebrow">Kto za tym stoi</span>
-        <h2>Zbudowane z klubowej ławki</h2>
-        <p>Władysław Kuć jest wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Na co dzień widzi, ile pracy kosztują listy, składki i ganianie za rodzicami, a gotowe systemy były za drogie albo przeładowane.</p>
+        <h2>Vereino powstało w klubie</h2>
+        <p>Władysław Kuć jest wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Na co dzień widzi, ile czasu zabierają listy, składki i dopytywanie rodziców. Gotowe systemy były dla takiego klubu za drogie albo zbyt rozbudowane.</p>
         <p class="more"><a href="/kontakt/">Napisz do Władka</a></p>
       </div>
     </div>
