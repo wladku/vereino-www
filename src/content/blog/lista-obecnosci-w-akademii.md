@@ -4,30 +4,30 @@ description: "Po co klubowi lista obecności, czym różnią się trzy sposoby j
 date: 2026-11-30
 ---
 
-Lista obecności w akademii to nie biurokracja dla samej siebie. Klub potrzebuje jej z kilku powodów naraz: do rozliczenia trenera, do sprawozdań z dotacji, do certyfikacji, a trener po prostu musi wiedzieć, dla ilu dzieci planuje zajęcia.
+Z listy obecności korzysta w klubie kilka osób naraz. Koordynator rozlicza na jej podstawie trenera, a zarząd pisze z niej sprawozdanie z dotacji. Przydaje się też przy certyfikacji. Trener chce z kolei wiedzieć, dla ilu dzieci przygotować zajęcia.
 
 ## Trzy sposoby, które widzimy w klubach
 
-**Papier i długopis.** Zeszyt albo kartka na tablicy. Szybko się zaznacza, ale potem ktoś musi to przepisać, a zeszyt bywa mokry, zgubiony albo został w aucie trenera. Podsumowania na koniec miesiąca to wieczór liczenia kresek.
+Najczęściej jest to zeszyt albo kartka. Zaznacza się szybko, ale potem ktoś musi wszystko przepisać, a zeszyt potrafi zmoknąć, zgubić się albo zostać w aucie trenera. Na koniec miesiąca ktoś spędza wieczór na liczeniu kresek.
 
-**Wspólny arkusz.** Lepiej: wszyscy widzą to samo, łatwo zrobić sumę. Problem zaczyna się na boisku, bo arkusz na telefonie to przewijanie w prawo i w dół, małe pola i łatwo zaznaczyć nie ten wiersz. Do tego arkusz nie wie nic o zgłoszonych nieobecnościach, bo te przychodzą na czacie.
+Wspólny arkusz jest wygodniejszy, bo wszyscy widzą to samo, a sumę łatwo policzyć. Gorzej jest na boisku. Na telefonie arkusz trzeba przewijać w prawo i w dół, pola są małe i łatwo zaznaczyć nie ten wiersz. Arkusz nie wie też o nieobecnościach, które rodzice zgłosili na czacie.
 
-**Aplikacja w telefonie.** Lista zna skład grupy na dany dzień, pokazuje, kto zgłosił nieobecność, i zapisuje się sama. Podsumowanie miesiąca jest gotowe bez przepisywania.
+Trzeci sposób to aplikacja w telefonie. Lista zna skład grupy na dany dzień i pokazuje, kto zgłosił nieobecność. Podsumowania miesiąca nikt nie musi przepisywać.
 
-## Najważniejsze: kto ma klikać
+## Kto ma klikać
 
-Największy błąd to kazać rodzicom potwierdzać każdy trening. Po dwóch tygodniach nikt tego nie robi, a trener i tak nie wie, ile dzieci przyjdzie.
+Najtrudniej jest wtedy, gdy klub każe rodzicom potwierdzać każdy trening. Po dwóch tygodniach mało kto to robi, a trener dalej nie wie, ile dzieci przyjdzie.
 
-Lepiej działa zasada **„cisza znaczy obecność”**: na zwykły trening rodzic nic nie robi, a zgłasza tylko nieobecność, gdy dziecko jest chore. Potwierdzenia z terminem zostawiamy na mecze, sparingi i wyjazdy, gdzie trener naprawdę musi znać skład dzień wcześniej.
+Lepiej sprawdza się zasada „cisza znaczy obecność”. Na zwykły trening rodzic nic nie robi i zgłasza tylko nieobecność, na przykład gdy dziecko jest chore. Potwierdzenia z terminem warto zostawić na mecze, sparingi i wyjazdy, bo wtedy trener naprawdę musi znać skład dzień wcześniej.
 
-## Ile czasu powinno to zajmować trenerowi
+## Ile czasu ma to zajmować trenerowi
 
-Jeśli zaznaczenie obecności grupy kilkunastu dzieci zajmuje dłużej niż pół minuty, trener przestanie to robić albo zrobi to wieczorem z pamięci. Dlatego lista powinna od razu pokazywać, kto zgłosił nieobecność, a obecnych da się zaznaczyć jednym ruchem i poprawić tylko wyjątki.
+Jeśli zaznaczenie obecności kilkunastu dzieci trwa dłużej niż pół minuty, trener przestanie to robić na boisku i uzupełni listę wieczorem z pamięci. Dlatego na liście powinno być od razu widać, kto zgłosił nieobecność. Pozostałe dzieci trener zaznacza jednym ruchem jako obecne i poprawia tylko wyjątki.
 
-## Krótka lista kontrolna
+## Na co zwrócić uwagę przy wyborze
 
-- Lista zna skład grupy w dniu zajęć, także zawodników dopisanych w trakcie sezonu.
-- Nieobecności zgłoszone przez rodziców widać na liście, a nie tylko na czacie.
-- Trener zaznacza obecność na boisku, w telefonie, w kilkanaście sekund.
-- Podsumowanie miesiąca dla koordynatora i do rozliczenia trenera robi się samo.
-- Da się z niej przygotować zestawienie do sprawozdania albo certyfikacji, bez przepisywania.
+- Czy lista zna skład grupy w dniu zajęć, także dzieci dopisane w trakcie sezonu?
+- Czy nieobecności zgłoszone przez rodziców widać na liście, a nie tylko na czacie?
+- Czy trener zaznaczy obecność na boisku, w telefonie, w kilkanaście sekund?
+- Czy podsumowanie miesiąca dla koordynatora i do rozliczenia trenera robi się samo?
+- Czy da się z niej przygotować zestawienie do sprawozdania albo certyfikacji bez przepisywania?

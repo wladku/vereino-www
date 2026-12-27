@@ -9,6 +9,10 @@ const fmt = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', ye
 // A post without a picture gets a green pitch.
 const covers: Record<string, { src: string; drawn?: boolean }> = {
   'jak-oceniac-postepy-w-plywaniu': { src: '/blog/plywanie.jpg' },
+  'co-obserwowac-u-pilkarza-7-10-lat': { src: '/blog/karta-pilka.jpg' },
+  'jak-zapytac-trenera-o-postepy-dziecka': { src: '/blog/rozmowa.jpg' },
+  'kwestionariusz-przy-zapisie-dziecka': { src: '/blog/zapisy.jpg' },
+  'jak-przeniesc-dziecko-do-innej-grupy': { src: '/blog/nowa-grupa.jpg' },
   'lista-obecnosci-w-akademii': { src: '/blog/lista.jpg' },
   'rodzice-na-whatsappie': { src: '/blog/telefon.jpg' },
   'skladki-w-malym-klubie': { src: '/blog/monety.jpg' },
@@ -17,9 +21,9 @@ const covers: Record<string, { src: string; drawn?: boolean }> = {
 <Base title="Poradniki dla klubów · Vereino" description="Praktyczne poradniki dla trenerów, koordynatorów i skarbników klubów i stowarzyszeń sportowych: obecności, składki, kontakt z rodzicami." path="/blog/">
   <section class="page-hero">
     <div class="wrap">
-      <h1>Dla trenerów, koordynatorów i skarbników</h1>
-      <p class="lead">Krótko i praktycznie, z tego, co usłyszeliśmy w klubach.</p>
-      <p class="lead">Seria <a href={SERIES.path}>„{SERIES.name}”</a>: co dwa tygodnie jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach.</p>
+      <h1>Poradniki dla trenerów, koordynatorów i skarbników</h1>
+      <p class="lead">Piszemy krótko i praktycznie o tym, co usłyszeliśmy w klubach.</p>
+      <p class="lead">W serii <a href={SERIES.path}>„{SERIES.name}”</a> co dwa tygodnie opisujemy jeden temat o tym, jak oceniać i pokazywać rozwój dzieci na zajęciach.</p>
     </div>
   </section>
 

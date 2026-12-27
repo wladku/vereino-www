@@ -4,7 +4,7 @@ import PilotForm from '../components/PilotForm.astro'
 
 // Walkthrough for coaches and boards, sent by Władek after a conversation (vereino-team marketing/pokaz-dla-trenerow.md).
 // The site's main call to action since 2026-12-11 ("Zobacz demo"): in the menu and the sitemap, indexed. Every item under „Działa dziś” is merged on the app's main branch
-// (checked 2026-12-18 against merged PRs); „W drodze” lists open epics without dates.
+// (checked 2026-12-27 against merged PRs); „W drodze” lists open epics without dates.
 type Part = {
   id: string
   eyebrow: string
@@ -18,54 +18,64 @@ const parts: Part[] = [
   {
     id: 'trener',
     eyebrow: 'Trener',
-    title: 'Trening prowadzisz z telefonu',
-    lead: 'Na zwykły trening rodzic nic nie klika: cisza znaczy obecność. Na mecz potwierdza jednym dotknięciem z e-maila.',
+    title: 'Na treningu wystarczy Ci telefon',
+    lead: 'Na zwykły trening rodzic nic nie klika, bo cisza znaczy obecność. Udział w meczu potwierdza jednym dotknięciem w e-mailu.',
     video: { src: '/pokaz/r08.mp4', poster: '/pokaz/r08.jpg' },
     items: [
       { t: 'Ekran „Dziś” z Twoimi zajęciami i liczbą zapowiedzianych osób' },
       { t: 'Lista obecności jednym dotknięciem, podsumowanie przed zamknięciem' },
       { t: 'Wynik meczu wpisany na telefonie' },
+      { t: 'Powołania na mecz, sparing i turniej: wybierasz skład, a powołane rodziny dostają powiadomienie', star: true },
       { t: 'Sparing, wyjazd albo jednorazowe wydarzenie z wpisanym miejscem' },
       { t: 'Przesunięcie jednego treningu z serii, odwołanie zajęć z powiadomieniem rodziców' },
       { t: 'Zgłoszenie swojej nieobecności, a koordynator wyznacza zastępstwo' },
       { t: 'Status badań lekarskich na liście grupy: ważne, kończą się, brak' },
       { t: 'Zgłoszone nieobecności i kontuzje dzieci widoczne na liście obecności', star: true },
-      { t: 'Frekwencja grupy za miesiąc i sezon, przy każdym dziecku, ze znacznikiem „Słabnie”', star: true },
+      { t: 'Frekwencja grupy za miesiąc i sezon, przy każdym dziecku, ze znacznikiem „Słabnie” i listą nierozliczonych zajęć', star: true },
       { t: 'Prośba o zastępstwo do innych trenerów, otwarta do 2 godzin przed zajęciami' },
       { t: 'Konspekt treningu przy zajęciach, PDF w układzie PZPN, wspólna biblioteka konspektów z ocenami', star: true },
-      { t: 'Biblioteka ćwiczeń: własne i klubowe ćwiczenia wstawiane do konspektu' },
+      { t: 'Biblioteka ćwiczeń: własne, klubowe i udostępnione przez inne kluby, a do tego baza startowa Vereino dla piłki, pływania i zajęć ogólnych', star: true },
+      { t: 'Konspekt z pliku: PDF albo zdjęcie kartki przypięte do zajęć' },
+      { t: 'Plan sezonu grupy tydzień po tygodniu, z informacją, które zajęcia mają już konspekt', star: true },
+      { t: 'Zestawienie „Na kontrolę”: wszystkie zajęcia grupy w miesiącu z konspektami, gotowe do wydruku' },
+      { t: 'Zajęcia Twoich grup i zastępstwa we własnym kalendarzu telefonu' },
       { t: 'Widok „Do SZSP” dla szkółek z certyfikatem PZPN: obecności w kolejności systemu PZPN i przypomnienia o terminach', star: true },
       { t: 'Gotówka od rodzica z numerowanym potwierdzeniem i przekazanie jej skarbnikowi', star: true },
       { t: 'Zakładka „Transport”: kto jedzie z kim na mecz (gdy klub włączy podwózki)' },
       { t: 'Kod QR grupy, który prowadzi nowych rodziców do formularza zapisu' },
-      { t: 'Kontakt do rodziców, którzy się na to zgodzili' },
+      { t: 'Telefon do rodziców, którzy się na to zgodzili, na liście obecności i na stronie grupy' },
     ],
   },
   {
     id: 'rodzic',
     eyebrow: 'Rodzic',
     title: 'Wszystkie dzieci i sekcje w jednym kalendarzu',
-    lead: 'Piłka, basen, taniec: rodzic widzi zajęcia wszystkich swoich dzieci w jednym miejscu i od razu wie o każdej zmianie.',
+    lead: 'Rodzic widzi w jednym miejscu zajęcia wszystkich swoich dzieci, czy to piłka, basen, czy taniec, i od razu wie o każdej zmianie.',
     video: { src: '/pokaz/r05.mp4', poster: '/pokaz/r05.jpg' },
     items: [
       { t: 'Jeden kalendarz wszystkich dzieci ze wszystkich sekcji, widok dnia, tygodnia i miesiąca', star: true },
+      { t: 'Terminy klubu we własnym kalendarzu telefonu: dodajesz link raz, a zmiany pojawiają się same, choć nie od razu', star: true },
+      { t: 'Najbliższe zajęcia każdego dziecka na ekranie „Dziś”, z datą, godziną i miejscem' },
       { t: 'Potwierdzenie obecności z osobistego linku w e-mailu, bez konta, hasła i instalowania', star: true },
       { t: 'Zgłoszenie nieobecności albo kontuzji z telefonu, z planowanym powrotem', star: true },
       { t: 'Godzina zbiórki osobno od startu, miejsce z mapą' },
+      { t: 'Powiadomienie, gdy trener powoła dziecko na mecz, i lista pozostałych powołanych, za zgodą ich rodziców', star: true },
       { t: 'Powiadomienie w aplikacji albo e-mailem przy każdym przesunięciu lub odwołaniu' },
       { t: 'Powiadomienia push na telefonie, z ciszą nocną i wyborem tematów' },
       { t: 'Wiadomości od trenera i do trenera w aplikacji' },
       { t: 'Jedno konto w kilku klubach: przełącznik klubów i wspólny widok „Wszystkie kluby”', star: true },
-      { t: 'Frekwencja swojego dziecka' },
-      { t: 'Regulaminy i deklaracje klubu potwierdzane w aplikacji, bez papieru' },
+      { t: 'Frekwencja swojego dziecka w każdej grupie: ten miesiąc, poprzedni i cały sezon' },
+      { t: 'Regulaminy i deklaracje klubu potwierdzane w aplikacji albo od razu przy zapisie' },
       { t: 'Dyżury przy meczach i turniejach: zapis jednym dotknięciem, zamiana i przypomnienia (gdy klub włączy dyżury)' },
       { t: 'Należności z kodem płatnika do przelewu, opłata za kurs od razu albo w ratach' },
+      { t: 'Karta postępów dziecka z oceną trenera i ćwiczeniem do zrobienia razem (gdy klub ocenia umiejętności)', star: true },
       { t: 'Płatność online za składki w dwóch dotknięciach, także za resztę częściowo opłaconej należności (gdy klub podłączy konto płatności)', star: true },
       { t: 'Zamówienie stroju: rozmiar, nadruk, numer bez dublowania w grupie, śledzenie odbioru', star: true },
       { t: 'Wspólne dojazdy na mecze: oferty miejsc i prośby, za zgodą rodziny', star: true },
       { t: 'Przypomnienie o kończącym się badaniu lekarskim' },
-      { t: 'Zgoda na wizerunek dla każdego dziecka, z historią zmian' },
+      { t: 'Zgody dla każdego dziecka w jednym miejscu, z historią zmian i znacznikiem, gdy któraś czeka na odpowiedź' },
       { t: 'Ikona klubu na ekranie telefonu, z nazwą i logo klubu' },
+      { t: 'Zaproszenie od klubu z nazwą i logo, po którym rodzic ustawia hasło i od razu widzi zajęcia dzieci' },
       { t: 'Samodzielne usunięcie konta w profilu' },
     ],
   },
@@ -73,7 +83,7 @@ const parts: Part[] = [
     id: 'strona-klubu',
     eyebrow: 'Strona klubu',
     title: 'Strona klubu bez logowania',
-    lead: 'Każdy klub dostaje publiczną stronę pod własnym adresem. Rodzic, który szuka zajęć dla dziecka, widzi sekcje, grupy, godziny i składki, a zapis wysyła prosto do koordynatora. Bez konta i bez instalowania.',
+    lead: 'Każdy klub dostaje publiczną stronę pod własnym adresem. Rodzic, który szuka zajęć dla dziecka, widzi sekcje, grupy, godziny i składki, a zapis wysyła prosto do koordynatora. Nie musi zakładać konta ani niczego instalować.',
     image: { src: '/pokaz/strona-klubu.jpg', alt: 'Publiczna strona sekcji fikcyjnego klubu Victoria na telefonie: opis akademii, grupa Kids z wiekiem, godzinami, wymaganiami, składką i zniżką dla rodzeństwa', note: 'Fikcyjny klub demonstracyjny, widok z telefonu.' },
     items: [
       { t: 'Własny adres klubu: nazwaklubu.vereino.org', star: true },
@@ -95,7 +105,7 @@ const parts: Part[] = [
     id: 'koordynator',
     eyebrow: 'Koordynator sekcji',
     title: 'Sekcje, grupy i sezon bez arkusza',
-    lead: 'Grupy, roczniki, serie zajęć i zastępstwa w jednym miejscu, także z telefonu.',
+    lead: 'Grupy, roczniki, serie zajęć i zastępstwa ustawiasz w jednym miejscu, także z telefonu.',
     items: [
       { t: 'Grupy i drużyny z historią członkostwa, kategorie wiekowe PZPN z rocznikami' },
       { t: 'Serie zajęć z wykrywaniem kolizji' },
@@ -112,14 +122,17 @@ const parts: Part[] = [
       { t: 'Poza piłką słowa sekcji: instruktor i uczestnik zamiast trenera i zawodnika' },
       { t: 'Zawody z wynikami uczestników i serie zajęć codziennych, np. na obozie' },
       { t: 'Turniej klubowy prowadzony z telefonu' },
-      { t: 'Zaproszenia rodzin linkiem albo kodem QR', star: true },
+      { t: 'Zaproszenia rodzin linkiem, kodem QR albo e-mailem do całej grupy naraz, z licznikiem, ile rodzin już dołączyło', star: true },
+      { t: 'Terminarz meczów z pliku: podgląd przed zapisem, ponowny import po zmianach i cofnięcie', star: true },
+      { t: 'Frekwencja wszystkich grup sekcji na jednej liście' },
+      { t: 'Przegląd planów sezonu: które drużyny mają plan i konspekty na najbliższe tygodnie' },
     ],
   },
   {
     id: 'skarbnik',
     eyebrow: 'Skarbnik',
     title: 'Widać od razu, kto zapłacił',
-    lead: 'Wyciąg z banku sam dopasowuje wpłaty, a gotówka od trenera ma potwierdzenie. W podstawowej cenie.',
+    lead: 'Wpłaty z wyciągu bankowego dopasowują się same, a gotówka od trenera ma potwierdzenie. Wszystko to jest w podstawowej cenie.',
     video: { src: '/pokaz/r02.mp4', poster: '/pokaz/r02.jpg', note: 'Scena z kobietą wygenerowana przez AI. Ekrany: fikcyjny klub demonstracyjny.' },
     items: [
       { t: 'Import wyciągu (MT940 albo CSV) z dopasowaniem wpłat po kodzie płatnika i decyzją jednym przyciskiem', star: true },
@@ -139,11 +152,13 @@ const parts: Part[] = [
     id: 'zarzad',
     eyebrow: 'Zarząd i administrator',
     title: 'Twój klub w jednym miejscu',
-    lead: 'Ludzie, umowy, stroje i strona klubu. Każda rola widzi tylko to, czego potrzebuje.',
+    lead: 'Kartoteka osób, umowy trenerów, stroje i strona klubu są w jednej aplikacji, a każda rola widzi tylko to, czego potrzebuje.',
     items: [
       { t: 'Jedna kartoteka osoby z rodziną, rolami i zgodami, z wykrywaniem duplikatów' },
-      { t: 'Import rodzin z arkusza (CSV, XLSX) z podglądem', star: true },
-      { t: 'Umowy trenerów i miesięczny raport jednostek szkoleniowych' },
+      { t: 'Lista „Start klubu”, która prowadzi krok po kroku od ustawień do pierwszych zajęć', star: true },
+      { t: 'Import rodzin z arkusza (CSV, XLSX) z podglądem i szablonem pliku', star: true },
+      { t: 'Zaproszenie wszystkich rodzin po imporcie i jedno automatyczne przypomnienie dla tych, które nie dołączyły' },
+      { t: 'Umowy trenerów z notatkami i miesięczny raport jednostek szkoleniowych z godzinami' },
       { t: 'Nowy trener z jednej listy kontrolnej, odchodzący przekazuje zajęcia i rozlicza gotówkę' },
       { t: 'Zbiórka strojów: formularz, etapy i zestawienie dla dostawcy', star: true },
       { t: 'Pulpity dla każdej roli, z ostrzeżeniami (np. sekcja bez koordynatora)' },
@@ -153,7 +168,7 @@ const parts: Part[] = [
   },
   {
     id: 'obiekt',
-    eyebrow: 'Obiekt i Orlik',
+    eyebrow: 'Własny obiekt',
     title: 'Boisko w tym samym kalendarzu co treningi',
     lead: 'Klub, który prowadzi Orlik albo halę, ma wynajmy, rezerwacje i raport dla gminy w tej samej aplikacji.',
     items: [
@@ -170,21 +185,58 @@ const parts: Part[] = [
     ],
   },
   {
+    // host_venue module (Enterprise, D-067): all merged phases up to 3a, checked 2026-12-27.
+    id: 'gospodarz',
+    eyebrow: 'Szkoła i hala',
+    title: 'Szkoła wie, kto i kiedy ćwiczy w jej salach',
+    lead: 'Prowadzisz zajęcia w szkole albo wynajętej hali? Dyrektor, wychowawczyni albo woźny widzi na telefonie plan zajęć w swoich salach i od razu wie o zmianach.',
+    items: [
+      { t: 'Plan zajęć w swoich salach: godzina, sala, grupa i trener, także do wydruku na cały tydzień', star: true },
+      { t: 'Rano lista zajęć na dziś, raz w tygodniu plan na kolejny tydzień', star: true },
+      { t: 'Powiadomienie, gdy zajęcia są odwołane, przeniesione albo prowadzi je ktoś inny', star: true },
+      { t: 'Dostęp do całej szkoły albo tylko do wybranych sal i grup' },
+      { t: 'Lista dzieci na zajęciach dla wychowawczyni, jeśli klub ją włączy, bez danych kontaktowych i zdrowotnych' },
+      { t: 'Link do planu na tablet w pokoju nauczycielskim, bez logowania i bez nazwisk' },
+      { t: 'Zgłoszenie, że sala jest zajęta, szkoła zamknięta albo klasa wyjeżdża. Klub odwołuje lub przenosi zajęcia, a rodzice dostają wiadomość', star: true },
+      { t: 'Wiadomości między szkołą a trenerem i koordynatorem' },
+      { t: 'Miesięczne rozliczenie sal według ustalonych stawek, które szkoła potwierdza albo odsyła z uwagami', star: true },
+      { t: 'Opłaty za zajęcia przyjmowane w szkole, gdy klub tak ustali. Rodzic nadal może zapłacić online' },
+    ],
+  },
+  {
+    // municipality_view module (Enterprise, D-070), phase 1: account and profile, partnership page, public catalogue and embed.
+    id: 'gmina',
+    eyebrow: 'Gmina',
+    title: 'Katalog zajęć dla mieszkańców gminy',
+    lead: 'Gmina, która współpracuje z klubami, może pokazać mieszkańcom ich zajęcia w jednym miejscu. O tym, co klub udostępnia, decyduje klub.',
+    items: [
+      { t: 'Publiczny katalog zajęć w gminie, bez logowania', star: true },
+      { t: 'Wyszukiwanie po roczniku dziecka, dyscyplinie i miejscowości', star: true },
+      { t: 'Oznaczenie zajęć dofinansowanych przez gminę i filtr tylko na nie', star: true },
+      { t: 'Katalog pod własnym adresem albo wstawiony na stronę internetową gminy' },
+      { t: 'Nazwa, wstęp do katalogu i lista miejscowości ustawiane przez gminę' },
+      { t: 'Deklaracja dostępności katalogu' },
+      { t: 'Klub sam łączy się z gminą, widzi podgląd swoich zajęć i w każdej chwili może przestać je udostępniać', star: true },
+      { t: 'W katalogu są tylko publiczne informacje o grupach, bez danych dzieci i rodziców' },
+    ],
+  },
+  {
     // Vereino Enterprise modules (private repository), in the price for every club (B-006). Shown as working since the
     // owner's decision of 2026-12-18, after a check on staging with the Enterprise image.
     id: 'w-pakiecie',
     eyebrow: 'W pakiecie',
     title: 'Oceny, dotacje, sprzęt i zaświadczenia',
-    lead: 'Dla klubów, które oceniają postępy dzieci, rozliczają dotacje i wydają sprzęt. W cenie, bez dopłat za moduły.',
+    lead: 'Dla klubów, które oceniają postępy dzieci, rozliczają dotacje i wydają sprzęt. Te moduły są w cenie, bez dopłat.',
     items: [
       { t: 'Ocena umiejętności: karty umiejętności, ocena na telefonie trenera, karta postępów dziecka dla rodzica', star: true },
       { t: 'Przypomnienia o cyklu ocen, postęp ocen w każdej grupie, strzelcy i asysty z meczów' },
       { t: 'Ankieta przy zapisie i planowanie grup według poziomu' },
       { t: 'Rozliczanie dotacji: rejestr dotacji i kosztów, blokada podwójnego rozliczenia tego samego kosztu', star: true },
       { t: 'Zestawienie do dotacji: dofinansowane zajęcia, uczestnicy i obecności, wkład niefinansowy, eksport CSV i wydruk' },
+      { t: 'Umowa dotacji i zdjęcia faktur przypięte do pozycji' },
       { t: 'Import faktur kosztowych z KSeF' },
       { t: 'Zaświadczenia o niekaralności (KRK, RPS) osób pracujących z dziećmi: rejestr, status przy osobie, przypomnienia o terminie', star: true },
-      { t: 'Sprzęt i stroje klubowe: katalog, stan magazynu, protokół wydania z potwierdzeniem rodziny', star: true },
+      { t: 'Sprzęt i stroje klubowe: katalog, stan magazynu, protokół wydania z potwierdzeniem rodziny, także dla zamówionych strojów', star: true },
       { t: 'Kaucje, straty i zbiórka zwrotów sprzętu' },
     ],
   },
@@ -194,11 +246,11 @@ const inPrice = [
   'Wyciąg z banku i przekazanie gotówki od trenera',
   'Rodzic bez konta i bez instalowania',
   'Wiele sekcji w jednym klubie',
-  'Obiekt i Orlik z rezerwacjami',
+  'Własny obiekt z rezerwacjami i widok dla szkoły, w której klub prowadzi zajęcia',
   'Strona klubu z zapisami do sekcji',
   'Oceny umiejętności, rozliczanie dotacji, sprzęt i zaświadczenia o niekaralności',
   'Eksport wszystkich danych klubu',
-  'Kod źródłowy dostępny publicznie: każdy może go sprawdzić',
+  'Kod źródłowy dostępny publicznie, każdy może go sprawdzić',
   'Bez umowy na lata i bez dopłat za moduły',
 ]
 
@@ -208,16 +260,15 @@ const data = [
   'Drugi składnik logowania dla administratorów i skarbników.',
   'Eksport danych całego klubu w każdej chwili, eksport i anonimizacja danych osoby na wniosek RODO.',
   'Zdjęcia dzieci publicznie tylko za zgodą rodzica, bez lokalizacji GPS z aparatu.',
-  'Na piśmie: rejestr 22 czynności przetwarzania, ocena skutków (DPIA) z 17 ryzykami i 30 zasad przechowywania danych; przekażemy je do przeglądu prawnikowi.',
-  'Kod źródłowy jest dostępny publicznie na GitHubie: każdy może sprawdzić, co aplikacja robi z danymi.',
+  'Mamy na piśmie rejestr 22 czynności przetwarzania, ocenę skutków (DPIA) z 17 ryzykami i 30 zasad przechowywania danych. Przekażemy je do przeglądu prawnikowi.',
+  'Kod źródłowy jest dostępny publicznie na GitHubie, więc każdy może sprawdzić, co aplikacja robi z danymi.',
 ]
 
 const roadmap = [
   { t: 'Logowanie przez Facebooka', d: 'logowanie kontem Google już działa; Facebooka włączamy po weryfikacji aplikacji Vereino w Meta' },
   { t: 'Vereino w Google Play', d: 'aplikacja na Androida dla tych, którzy wolą sklep; w przeglądarce telefonu wszystko działa już dziś' },
-  { t: 'Wspólna biblioteka ćwiczeń', d: 'ćwiczenia z opublikowanych konspektów i baza startowa Vereino, z podaniem autora' },
-  { t: 'Frekwencja dla koordynatora i zarządu', d: 'na pulpicie grupy i dzieci, którym spada frekwencja' },
-  { t: 'Widok dla obiektu, który użycza sal', d: 'szkoła albo hala widzi, kto prowadzi zajęcia w jej salach' },
+  { t: 'Uwagi koordynatora do konspektów', d: 'koordynator czyta konspekty trenerów i dopisuje do nich uwagi' },
+  { t: 'Sprawozdania dla gminy', d: 'gmina widzi zestawienie dofinansowanych zajęć; zakres ustalamy najpierw z gminami' },
 ]
 const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => ({ id: p.id, label: p.eyebrow })), { id: 'cena', label: 'Cena' }, { id: 'dane', label: 'Dane' }, { id: 'w-drodze', label: 'W drodze' }]
 ---
@@ -225,7 +276,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
   <section class="page-hero">
     <div class="wrap">
       <h1>Vereino w 5 minut</h1>
-      <p class="lead">Krótkie filmy i pełna lista tego, co działa w aplikacji dziś: dla trenera, rodzica, koordynatora, skarbnika i zarządu, a do tego publiczna strona klubu. Na ekranach fikcyjny klub demonstracyjny.</p>
+      <p class="lead">Krótkie filmy i pełna lista tego, co działa w aplikacji dziś: dla trenera, rodzica, koordynatora, skarbnika i zarządu, a także dla szkoły, w której odbywają się zajęcia, i dla gminy. Na ekranach widać fikcyjny klub demonstracyjny.</p>
       <nav class="chips" aria-label="Części pokazu">
         {toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}
       </nav>
@@ -240,7 +291,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
       <div class="dtx">
         <span class="eyebrow">Na początek</span>
         <h2>Kim jestem i skąd się wzięło Vereino</h2>
-        <p class="lead">Jestem wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino robię razem z klubami, które biorą udział w pilotażu.</p>
+        <p class="lead">Jestem wiceprezesem klubu z akademią piłkarską i Orlikiem pod Krakowem. Vereino tworzę razem z klubami, które biorą udział w pilotażu.</p>
         <p>Władysław Kuć</p>
       </div>
     </div>
@@ -250,8 +301,8 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
     <div class="wrap">
       <div class="dhead">
         <span class="eyebrow">Cała aplikacja</span>
-        <h2>90 sekund przez całą aplikację</h2>
-        <p class="lead">Kalendarz rodziny, obecności, potwierdzenie z e-maila, wspólne dojazdy, wyciąg z banku, gotówka od trenera, stroje, Orlik z rezerwacjami, konspekty i strona klubu z zapisami. Szczegóły dla każdej roli niżej.</p>
+        <h2>Cała aplikacja w 90 sekund</h2>
+        <p class="lead">W filmie zobaczysz kalendarz rodziny, obecności, potwierdzenie z e-maila, wspólne dojazdy, wyciąg z banku, gotówkę od trenera, stroje, Orlik z rezerwacjami, konspekty i stronę klubu z zapisami. Szczegóły dla każdej roli są niżej.</p>
       </div>
       <figure class="vimg wide">
         <video controls playsinline preload="none" poster="/pokaz/r00.jpg" src="/pokaz/r00.mp4" data-clip="r00"></video>
@@ -298,7 +349,7 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
     <div class="wrap dsec">
       <div class="dhead">
         <span class="eyebrow">Cena</span>
-        <h2>Ile to kosztuje</h2>
+        <h2>Ile to kosztuje?</h2>
       </div>
       <div class="dmd">
         <figure class="vimg">
@@ -308,8 +359,8 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
       <div class="dtx">
         <ul class="ok plain">
           <li><strong>0 zł przez 3 miesiące</strong> od uruchomienia w klubie.</li>
-          <li>Potem miesięcznie z VAT: <strong>49 zł</strong> do 60 zawodników, <strong>90 zł</strong> do 100, <strong>119 zł</strong> do 150, <strong>169 zł</strong> do 250 i <strong>239 zł</strong> do 400. Ponad 400: wycenimy razem.</li>
-          <li>To <strong>cena pilotażowa, gwarantowana przez rok</strong>. Liczymy aktywnych zawodników, bez rodziców i trenerów.</li>
+          <li>Potem miesięcznie z VAT: <strong>49 zł</strong> do 60 uczestników, <strong>90 zł</strong> do 100, <strong>119 zł</strong> do 150, <strong>169 zł</strong> do 250 i <strong>239 zł</strong> do 400. Powyżej 400 wycenimy to razem.</li>
+          <li>To <strong>cena pilotażowa, gwarantowana przez rok</strong>. Liczymy aktywnych uczestników, bez rodziców i trenerów.</li>
         </ul>
         <h3 class="dz" style="margin-top:26px">W cenie, bez dopłat</h3>
         <ul class="ok">
@@ -338,8 +389,8 @@ const toc = [{ id: 'cala-aplikacja', label: '90 sekund' }, ...parts.map((p) => (
     <div class="wrap dsec nov">
       <div class="dhead">
         <span class="eyebrow">W drodze</span>
-        <h2>Co budujemy teraz</h2>
-        <p class="lead">Najbliższe wersje. Bez dat: kolejność ustalamy z klubami z pilotażu, a to, co zgłosisz, trafia do planu prac.</p>
+        <h2>Nad czym teraz pracujemy</h2>
+        <p class="lead">Nie podajemy dat, bo kolejność ustalamy z klubami z pilotażu. To, co zgłosisz, trafia do planu prac.</p>
       </div>
       <ul class="soon">
         {roadmap.map((r) => <li><strong>{r.t}</strong><span>{r.d}</span></li>)}

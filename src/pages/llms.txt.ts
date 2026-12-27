@@ -6,14 +6,14 @@ import { getPublishedPosts, getSeriesEpisodes, inSeries, SERIES, type Post } fro
 
 const intro = `# Vereino
 
-> Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń w Polsce: terminy, obecności, składki i wiadomości klubu w telefonie trenera i rodzica. Pilotaż: 3 miesiące bez opłat, potem miesięcznie z VAT: 49 zł do 60 zawodników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400 (cena pilotażowa, gwarantowana przez rok; ponad 400: wycena indywidualna). Kod źródłowy dostępny publicznie, dane na serwerach w UE.
+> Vereino to aplikacja w przeglądarce dla klubów sportowych i stowarzyszeń w Polsce: terminy, obecności, składki i wiadomości klubu w telefonie trenera i rodzica. Pilotaż: 3 miesiące bez opłat, potem miesięcznie z VAT: 49 zł do 60 uczestników, 90 zł do 100, 119 zł do 150, 169 zł do 250 i 239 zł do 400 (cena pilotażowa, gwarantowana przez rok; ponad 400: wycena indywidualna). Kod źródłowy dostępny publicznie, dane na serwerach w UE.
 
-Vereino (vereino.org) is a web app for sports clubs and associations in Poland: schedules, attendance, membership fees and club messages on the coach's and parent's phone, no installation. Pilot: first 3 months free, then per month incl. VAT: PLN 49 up to 60 players, PLN 90 up to 100, PLN 119 up to 150, PLN 169 up to 250 and PLN 239 up to 400; above 400 priced individually. Source code publicly available, data hosted in the EU. Run by Władysław Kuć, vice-president of a club with a football academy.
+Vereino (vereino.org) is a web app for sports clubs and associations in Poland: schedules, attendance, membership fees and club messages on the coach's and parent's phone, no installation. Pilot: first 3 months free, then per month incl. VAT: PLN 49 up to 60 participants, PLN 90 up to 100, PLN 119 up to 150, PLN 169 up to 250 and PLN 239 up to 400; above 400 priced individually. Source code publicly available, data hosted in the EU. Run by Władysław Kuć, vice-president of a club with a football academy.
 
 ## Najważniejsze strony
 
 - [Czym jest Vereino](https://vereino.org/o-vereino/): fakty w punktach — dla kogo, co działa, cena, dane, kto za tym stoi
-- [Strona główna](https://vereino.org/): funkcje dla rodzica, trenera, koordynatora, skarbnika i zarządu, pytania i odpowiedzi
+- [Strona główna](https://vereino.org/): funkcje dla rodzica, trenera, koordynatora, skarbnika i zarządu, a także dla szkoły i gminy, pytania i odpowiedzi
 - [Pilotaż i cena](https://vereino.org/pilotaz/): jak klub dołącza do pilotażu i ile płaci po nim
 - [Dane i RODO](https://vereino.org/bezpieczenstwo-danych/): gdzie są dane, kto za nie odpowiada, co zapisujemy o dzieciach
 - [Demo](https://vereino.org/pokaz/): krótkie filmy i lista funkcji, które działają dziś; formularz zgłoszenia klubu testowego na przykładowych danych

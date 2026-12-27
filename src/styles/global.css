@@ -58,9 +58,16 @@ a:hover { color: var(--ink); }
 .band-pitch a:not(.btn), .band-deep a:not(.btn) { color: var(--chalk); }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .stack > * { margin: 0; }
+.two-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.two-cards .card > * + * { margin-top: 10px; }
 .prose { max-width: 68ch; }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { margin-top: 1.6em; }
+/* tables in posts: scroll inside themselves on a phone, never the page */
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; min-width: 118px; }
+.prose th { background: var(--card-bg); }
+.prose blockquote { margin-inline: 0; padding-left: 16px; border-left: 3px solid var(--pitch); }
 
 .eyebrow { display: block; font: 700 14px/1.3 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--bib-ink); }
 .band-pitch .eyebrow, .band-deep .eyebrow { color: var(--chalk); }

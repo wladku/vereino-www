@@ -31,7 +31,10 @@ const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_ter
 // template can be added here before its PDF is ready.
 const WZORY = [
     'postepy-p01-4-modele.pdf' => 'Ściąga „4 modele oceny postępów na jednej stronie” (P01)',
+    'postepy-p04-karta-obserwacji.pdf' => 'Karta obserwacji piłkarza w wieku 7–10 lat (P04)',
+    'postepy-p12-pytania-do-trenera.pdf' => 'Pięć pytań do trenera, kartka dla rodzica (P12)',
     'postepy-p02-kwestionariusz.pdf' => 'Kwestionariusz przy zapisie dla pływania i piłki (P02)',
+    'postepy-p05-poziomy-i-grupy.pdf' => 'Arkusz „Poziomy i grupy” (P05)',
     'postepy-p03-karta-postepu.pdf' => 'Karta postępu A4 (P03)',
 ];
 
