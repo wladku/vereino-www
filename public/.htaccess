@@ -20,6 +20,8 @@ RewriteRule ^yt/?$ /?utm_source=youtube&utm_medium=social&utm_campaign=organic [
 RewriteRule ^qr/?$ /?utm_source=qr&utm_medium=offline&utm_campaign=ulotka [R=302,L,NE]
 # Facebook groups (Władek's own posts and comments in coach groups), separate from the page's organic posts.
 RewriteRule ^grupy/?$ /?utm_source=facebook&utm_medium=groups&utm_campaign=grupy-2027-01 [R=302,L,NE]
+# Władek's direct messages to clubs met at a tournament; goes to the pilot page. Change the campaign for the next event.
+RewriteRule ^turniej/?$ /pilotaz/?utm_source=facebook&utm_medium=dm&utm_campaign=gramy-razem-2026-12 [R=302,L,NE]
 
 ErrorDocument 404 /404.html
 
