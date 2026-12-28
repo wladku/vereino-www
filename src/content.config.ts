@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
@@ -18,7 +19,7 @@ const blog = defineCollection({
     // Older marker for the series „Postępy bez zgadywania”: the article ends with the newsletter sign-up.
     seria: z.literal('postepy').optional(),
     // Listed under "Źródła" at the end of the article and as citation in its JSON-LD.
-    sources: z.array(z.object({ name: z.string(), url: z.string().url() })).optional(),
+    sources: z.array(z.object({ name: z.string(), url: z.url() })).optional(),
     // Expert who checked the article; shown only when set.
     reviewedBy: z.object({ name: z.string(), role: z.string() }).optional(),
   }),
